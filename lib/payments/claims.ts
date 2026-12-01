@@ -147,6 +147,10 @@ export interface RecordPaymentInput {
   network?: PaymentNetwork | null
   claim?: ClaimSnapshot | null
   adminNotes?: string
+  /** Which tier and period the payer bought — set by the pricing ladder, not the browser. */
+  tier?: string
+  period?: string
+  planDays?: number
   /**
    * The consent record this payment was started under. Stored on the payment so
    * the accepted versions can always be traced back to what was shown at checkout.
@@ -211,6 +215,9 @@ export async function recordPayment(input: RecordPaymentInput): Promise<RecordRe
         amount: input.amount,
         currency: input.currency,
         plan: 'signals_group',
+        tier: input.tier || '',
+        period: input.period || '',
+        planDays: input.planDays || 0,
         method: input.method,
         provider: input.provider,
         network: input.network || '',

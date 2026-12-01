@@ -20,6 +20,8 @@ export type PaymentNetwork = 'tron' | 'bnb' | 'sol'
 
 export type PaymentAsset = 'USDT' | 'USDC'
 
+export type TierId = 'lite' | 'standard' | 'pro'
+
 export interface PaymentsConfig {
   plan: {
     usd: number
@@ -27,6 +29,12 @@ export interface PaymentsConfig {
     days: number
     graceDays: number
   }
+  /**
+   * Monthly list price per tier. The ladder is three prices — 30,000 / 50,000 /
+   * 100,000 NGN — and a period multiplies the monthly figure (see `tiers.ts`).
+   * `plan.ngn`/`plan.usd` stay as the legacy single-price fallback.
+   */
+  tiers: Record<TierId, { ngn: number; usd: number }>
   addresses: Record<PaymentNetwork, string>
   methods: {
     crypto: { enabled: boolean; note: string }
@@ -95,6 +103,11 @@ export const SOLANA_USDC_ADDRESS = '4jqTsSGsgwPdN6su8RMgrXTBXj5F2erU8BT2kqF7zzyo
 
 export const DEFAULT_PAYMENTS_CONFIG: PaymentsConfig = {
   plan: { usd: 40, ngn: 50000, days: 30, graceDays: 5 },
+  tiers: {
+    lite: { ngn: 30000, usd: 24 },
+    standard: { ngn: 50000, usd: 40 },
+    pro: { ngn: 100000, usd: 80 },
+  },
   addresses: { tron: '', bnb: '', sol: SOLANA_USDC_ADDRESS },
   methods: {
     crypto: { enabled: true, note: 'Send the exact amount. Copy the address — never type it.' },
@@ -106,7 +119,7 @@ export const DEFAULT_PAYMENTS_CONFIG: PaymentsConfig = {
       routingNumber: '101019644',
       accountType: 'Personal checking',
       clevaTag: '@l2signals',
-      instructions: 'Send the exact USD amount and include the email on your L2 account in the reference.',
+      instructions: 'Send the exact amount. Put the email you paid with in the transfer memo so we can match it.',
     },
     ngn: { enabled: true, bankName: '', accountName: '', accountNumber: '', instructions: '' },
   },
@@ -124,6 +137,20 @@ export function withPaymentDefaults(raw: unknown): PaymentsConfig {
       ngn: num(r.plan?.ngn, d.plan.ngn),
       days: num(r.plan?.days, d.plan.days),
       graceDays: num(r.plan?.graceDays, d.plan.graceDays),
+    },
+    tiers: {
+      lite: {
+        ngn: num(r.tiers?.lite?.ngn, d.tiers.lite.ngn),
+        usd: num(r.tiers?.lite?.usd, d.tiers.lite.usd),
+      },
+      standard: {
+        ngn: num(r.tiers?.standard?.ngn, d.tiers.standard.ngn),
+        usd: num(r.tiers?.standard?.usd, d.tiers.standard.usd),
+      },
+      pro: {
+        ngn: num(r.tiers?.pro?.ngn, d.tiers.pro.ngn),
+        usd: num(r.tiers?.pro?.usd, d.tiers.pro.usd),
+      },
     },
     // Explicit pick, not a spread: retired rails (btc/eth) must not resurface from
     // an old config doc. Every live network is listed here by hand.

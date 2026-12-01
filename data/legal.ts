@@ -84,7 +84,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
   published({
     slug: 'subscription-terms',
     title: 'Subscription Terms & Conditions',
-    short: 'Access period, the fee at checkout, payment methods, activation, renewal, cancellation and refunds.',
+    short: 'Tiers, access periods, the fee at checkout, payment methods, activation, renewal, cancellation and refunds.',
     category: 'subscription',
     href: '/policies/subscription-terms',
     pdf: '/policies/l2-signals-subscription-terms-and-conditions.pdf',

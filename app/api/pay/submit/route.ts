@@ -8,6 +8,7 @@ import {
   recordPayment,
 } from '@/lib/payments/claims'
 import { getPaymentsConfig } from '@/lib/payments/config'
+import { isPeriodId, isTierId, tierPrice } from '@/lib/payments/tiers'
 import { verifyWithBot } from '@/lib/payments/bot-verify'
 import { attachConsentPayment, consumeConsent, type ConsentFailureCode } from '@/lib/payments/consent'
 import { clientKey, rateLimit } from '@/lib/payments/rate-limit'
@@ -62,9 +63,18 @@ export async function POST(req: NextRequest) {
 
   const config = await getPaymentsConfig()
 
+  // Tier and period are priced here, never in the browser. The consent record
+  // was created against the same price, so switching tier after accepting the
+  // documents is refused as `plan_changed`.
+  const tier = isTierId(body.tier) ? body.tier : 'standard'
+  const period = isPeriodId(body.period) ? body.period : 'monthly'
+  const price = tierPrice(config, tier, period)
+
   let network: PaymentNetwork | null = null
   let reference = ''
   let adminNotes = ''
+  let amount = price.ngn
+  let currency: 'NGN' | 'USD' = 'NGN'
 
   if (method === 'crypto') {
     const requested = str(body.network)
@@ -79,6 +89,8 @@ export async function POST(req: NextRequest) {
       )
     }
     network = requested as PaymentNetwork
+    amount = price.usd
+    currency = 'USD'
 
     reference = str(body.txHash, 120)
     if (!reference) {
@@ -94,11 +106,27 @@ export async function POST(req: NextRequest) {
       )
     }
   } else {
-    if (!config.methods.ngn.enabled) {
-      return NextResponse.json(
-        { ok: false, error: 'Bank transfer is not available right now. Use online checkout or crypto.' },
-        { status: 400 }
-      )
+    // Two rails, two currencies. The browser says which one it used; the price
+    // for that currency is still read from the config.
+    const bankCurrency = body.bankCurrency === 'USD' ? 'USD' : 'NGN'
+    if (bankCurrency === 'USD') {
+      if (!config.methods.usd.enabled || !config.methods.usd.accountNumber) {
+        return NextResponse.json(
+          { ok: false, error: 'USD transfer is not available right now. Use crypto or the NGN account.' },
+          { status: 400 }
+        )
+      }
+      amount = price.usd
+      currency = 'USD'
+    } else {
+      if (!config.methods.ngn.enabled) {
+        return NextResponse.json(
+          { ok: false, error: 'Bank transfer is not available right now. Use crypto.' },
+          { status: 400 }
+        )
+      }
+      amount = price.ngn
+      currency = 'NGN'
     }
     reference = str(body.reference, 120)
     if (reference.length < 6) {
@@ -129,7 +157,7 @@ export async function POST(req: NextRequest) {
     id: consentId,
     email,
     mode: 'submit',
-    expectedPlan: { ngn: config.plan.ngn, usd: config.plan.usd, days: config.plan.days },
+    expectedPlan: { ngn: price.ngn, usd: price.usd, days: price.days },
   })
   if (!consent.ok) {
     return NextResponse.json(
@@ -181,7 +209,7 @@ export async function POST(req: NextRequest) {
           ok: true,
           verified: true,
           paymentId: verification.paymentId,
-          amount: verification.amount ?? config.plan.usd,
+          amount: verification.amount ?? price.usd,
           currency: verification.asset || 'USD',
           inviteLink: verification.inviteLink || null,
           telegramVerified: Boolean(claim?.telegramId),
@@ -199,12 +227,15 @@ export async function POST(req: NextRequest) {
       email,
       method,
       provider: 'manual',
-      amount: isCrypto ? config.plan.usd : config.plan.ngn,
-      currency: isCrypto ? 'USD' : 'NGN',
+      amount,
+      currency,
       reference,
       network,
       claim,
       adminNotes,
+      tier,
+      period,
+      planDays: price.days,
       consentId: consent.record.id,
       consentVersions: consent.record.accepted,
       consentAcceptedAt: consent.record.createdAt,
@@ -229,8 +260,11 @@ export async function POST(req: NextRequest) {
       ok: true,
       verified: false,
       paymentId: result.paymentId,
-      amount: isCrypto ? config.plan.usd : config.plan.ngn,
-      currency: isCrypto ? 'USD' : 'NGN',
+      amount,
+      currency,
+      tier,
+      period,
+      planDays: price.days,
       telegramVerified: Boolean(claim?.telegramId),
     })
   } catch (error) {

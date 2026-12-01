@@ -3,6 +3,7 @@ import { hasAdminCredentials } from '@/lib/firebase-admin'
 import { OFFER } from '@/data/business'
 import { createConsent } from '@/lib/payments/consent'
 import { getPaymentsConfig } from '@/lib/payments/config'
+import { isPeriodId, isTierId, tierPrice } from '@/lib/payments/tiers'
 import { clientKey, rateLimit } from '@/lib/payments/rate-limit'
 import { looksLikeBot, normalizeEmail } from '@/lib/payments/validate'
 
@@ -49,15 +50,22 @@ export async function POST(req: NextRequest) {
 
   const config = await getPaymentsConfig()
 
+  // The selection is priced here, from `config/payments`, and stored on the
+  // consent record. A member who accepts the documents on Lite and then submits
+  // a Pro reference is refused by the `plan_changed` check in `/api/pay/submit`.
+  const tier = isTierId(body.tier) ? body.tier : 'standard'
+  const period = isPeriodId(body.period) ? body.period : 'monthly'
+  const price = tierPrice(config, tier, period)
+
   // `foundingApplicable` is decided server-side from the offer being sold. A
   // tampered page cannot drop the founding consent requirement.
   const result = await createConsent({
     email,
     accepted: body.accepted,
     plan: {
-      ngn: config.plan.ngn,
-      usd: config.plan.usd,
-      days: config.plan.days,
+      ngn: price.ngn,
+      usd: price.usd,
+      days: price.days,
       graceDays: config.plan.graceDays,
     },
     productId: OFFER.productId,
@@ -87,10 +95,12 @@ export async function POST(req: NextRequest) {
     accepted: result.accepted,
     expiresAt: result.expiresAt,
     product: OFFER.product,
+    tier,
+    period,
     plan: {
-      ngn: config.plan.ngn,
-      usd: config.plan.usd,
-      days: config.plan.days,
+      ngn: price.ngn,
+      usd: price.usd,
+      days: price.days,
     },
   })
 }

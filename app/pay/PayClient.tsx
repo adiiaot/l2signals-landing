@@ -12,6 +12,15 @@ import {
   type PaymentNetwork,
 } from '@/lib/payments/types'
 import type { PublicPayConfig } from '@/lib/payments/config'
+import {
+  PERIOD_META,
+  TIER_IDS,
+  TIER_META,
+  periodLabel,
+  tierPrice,
+  type PeriodId,
+  type TierId,
+} from '@/lib/payments/tiers'
 import { PROOF_EMAIL, TELEGRAM_PROOF_HANDLE, TELEGRAM_PROOF_URL } from '@/lib/payments/links'
 import { OFFER } from '@/data/business'
 import { LEGAL_VERSION, legalVersion, requiredConsentVersions } from '@/data/legal'
@@ -99,26 +108,45 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
   const params = useSearchParams()
   const returnReference = params.get('reference') || params.get('trxref')
 
+  // ── The selection drives everything below ─────────────────────────────────
+  const [tier, setTier] = useState<TierId>('standard')
+  const [period, setPeriod] = useState<PeriodId>('monthly')
+  const [bankCurrency, setBankCurrency] = useState<'NGN' | 'USD'>('NGN')
+
   const networks = useMemo(
     () => PAYMENT_NETWORKS.filter((network) => Boolean(config.addresses[network])),
     [config.addresses]
   )
 
+  const price = tierPrice(config, tier, period)
+
+  const ngnBankAvailable = config.methods.ngn.enabled && Boolean(config.methods.ngn.accountNumber)
+  const usdBankAvailable = config.methods.usd.enabled && Boolean(config.methods.usd.accountNumber)
+  const bankAvailable = ngnBankAvailable || usdBankAvailable
+
+  // Paystack is sunset until a plan code exists for this exact tier and period
+  // (`lib/payments/paystack-plans.ts`). The old single-price checkout must never
+  // charge a member the wrong amount.
+  const onlineAvailable = config.paystackEnabled && Boolean(config.paystackPlans[`${tier}:${period}`])
+
   const tabs = useMemo(() => {
     const list: { key: Method; label: string; hint: string }[] = []
-    const onlinePrice = config.paystackCurrency === 'USD' ? config.plan.usd : config.plan.ngn
-    if (config.paystackEnabled && onlinePrice > 0) {
+    if (onlineAvailable) {
       list.push({ key: 'card', label: 'Pay online', hint: 'Paystack · card · transfer · USSD' })
     }
     if (config.methods.crypto.enabled && networks.length > 0) {
       list.push({ key: 'crypto', label: 'Crypto', hint: 'USDT · TRON/BSC · USDC · Solana' })
     }
     // A bank tab without account details is a dead end — hide it until configured.
-    if (config.methods.ngn.enabled && config.methods.ngn.accountNumber) {
-      list.push({ key: 'bank', label: 'Bank transfer', hint: 'Nigeria · NGN' })
+    if (bankAvailable) {
+      list.push({
+        key: 'bank',
+        label: 'Bank transfer',
+        hint: ngnBankAvailable && usdBankAvailable ? 'NGN or USD' : ngnBankAvailable ? 'Nigeria · NGN' : 'International · USD',
+      })
     }
     return list
-  }, [config, networks.length])
+  }, [onlineAvailable, bankAvailable, ngnBankAvailable, usdBankAvailable, config.methods.crypto.enabled, networks.length])
 
   const [method, setMethod] = useState<Method>(tabs[0]?.key ?? 'bank')
   const [email, setEmail] = useState('')
@@ -143,21 +171,23 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
 
   const emailValid = EMAIL_RE.test(email.trim())
 
-  const onlinePriceLabel =
-    config.paystackCurrency === 'USD' ? usd(config.plan.usd) : naira(config.plan.ngn)
+  const onlinePriceLabel = config.paystackCurrency === 'USD' ? usd(price.usd) : naira(price.ngn)
 
-  const onlineAvailable =
-    config.paystackEnabled &&
-    (config.paystackCurrency === 'USD' ? config.plan.usd : config.plan.ngn) > 0
-
-  const bankAvailable = config.methods.ngn.enabled && Boolean(config.methods.ngn.accountNumber)
+  // If only one bank rail is configured, the selection cannot contradict it.
+  const shownBankCurrency: 'NGN' | 'USD' = ngnBankAvailable
+    ? usdBankAvailable
+      ? bankCurrency
+      : 'NGN'
+    : 'USD'
 
   const headlinePrice =
-    tabs[0]?.key === 'crypto'
-      ? usd(config.plan.usd)
-      : tabs[0]?.key === 'card'
+    method === 'crypto'
+      ? usd(price.usd)
+      : method === 'card'
         ? onlinePriceLabel
-        : naira(config.plan.ngn)
+        : shownBankCurrency === 'USD'
+          ? usd(price.usd)
+          : naira(price.ngn)
 
   const consentComplete = consent.terms && consent.risk && (!OFFER.foundingApplicable || consent.founding)
 
@@ -243,7 +273,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
   }
 
   // Stablecoins are 1:1 with USD, so the amount never needs re-quoting.
-  const cryptoAmount = config.plan.usd
+  const cryptoAmount = price.usd
 
   const submit = async () => {
     setError(null)
@@ -283,6 +313,8 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
         body: JSON.stringify({
           email: email.trim(),
           accepted: acceptedVersions,
+          tier,
+          period,
           company: honeypot,
         }),
       })
@@ -312,8 +344,18 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
 
       const payload =
         method === 'crypto'
-          ? { email: email.trim(), method, network, txHash: txHash.trim(), consentId, company: honeypot }
-          : { email: email.trim(), method, reference: bankRef.trim(), note, consentId, company: honeypot }
+          ? { email: email.trim(), method, network, txHash: txHash.trim(), consentId, tier, period, company: honeypot }
+          : {
+              email: email.trim(),
+              method,
+              reference: bankRef.trim(),
+              note,
+              consentId,
+              tier,
+              period,
+              bankCurrency: shownBankCurrency,
+              company: honeypot,
+            }
 
       const res = await fetch('/api/pay/submit', {
         method: 'POST',
@@ -489,7 +531,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
               You get a single-use invite to the private group — on Telegram, or by email if you asked
               for that.
             </li>
-            <li>Your access starts from the date you paid, for {config.plan.days} days.</li>
+            <li>Your access starts from the date you paid, for {price.days} days.</li>
           </ol>
           <p className="text-[11px] text-text-muted mt-3">
             Usually within a few hours. Nothing after 24h? Message{' '}
@@ -560,30 +602,92 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
 
   return (
     <div className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4">
+      {/* Tier + period */}
+      <div className="card">
+        <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Choose your tier</p>
+        <h2 className="text-base sm:text-lg font-bold mt-1">What each tier includes</h2>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          {TIER_IDS.map((id) => {
+            const meta = TIER_META[id]
+            const active = tier === id
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setTier(id)}
+                aria-pressed={active}
+                className="rounded-xl p-3 text-left transition-colors"
+                style={{
+                  border: `1px solid ${active ? 'rgb(var(--accent-gold-rgb) / 0.55)' : 'var(--glass-border)'}`,
+                  background: active ? 'rgb(var(--accent-gold-rgb) / 0.08)' : 'var(--surface-overlay)',
+                }}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold">{meta.label}</span>
+                  {active && (
+                    <span className="text-[9px] uppercase tracking-[0.12em] text-accent-gold">Selected</span>
+                  )}
+                </div>
+                <p className="text-[10px] text-text-muted mt-0.5">{meta.blurb}</p>
+                <ul className="mt-2 space-y-0.5">
+                  {meta.features.map((f) => (
+                    <li key={f} className="text-[10px] text-text-secondary leading-snug">
+                      · {f}
+                    </li>
+                  ))}
+                </ul>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          {PERIOD_META.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => setPeriod(p.id)}
+              aria-pressed={period === p.id}
+              className={
+                period === p.id
+                  ? 'btn-primary rounded-full px-3 py-1.5 text-[11px]'
+                  : 'btn-secondary rounded-full px-3 py-1.5 text-[11px]'
+              }
+            >
+              {p.label}
+              {p.id === 'quarterly' ? ' · 3 months' : p.id === 'annual' ? ' · 2 months free' : ''}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Price */}
       <div className="card text-center">
-        <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">L2 Signals subscription</p>
+        <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">
+          {TIER_META[tier].label} · {periodLabel(period)}
+        </p>
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mt-2 leading-tight">
-          {consentComplete ? `${headlinePrice} / ${config.plan.days} days` : 'Fee shown after you accept the documents'}
+          {consentComplete ? `${headlinePrice} / ${price.days} days` : 'Fee shown after you accept the documents'}
         </h1>
         <p className="text-xs sm:text-sm text-text-muted mt-2">
-          {config.plan.days} days of access · {config.plan.graceDays}-day grace period · XAU/USD intraday signals
+          {price.days} days of access · {config.plan.graceDays}-day grace period
         </p>
         <p className="text-[11px] text-text-muted mt-3">
           {consentComplete ? (
             <>
               {onlineAvailable ? `${onlinePriceLabel} online · ` : ''}
-              {bankAvailable ? `${naira(config.plan.ngn)} bank · ` : ''}
-              {config.methods.crypto.enabled && networks.length > 0 ? `${usd(config.plan.usd)} crypto` : ''}
+              {ngnBankAvailable ? `${naira(price.ngn)} bank (NGN) · ` : ''}
+              {usdBankAvailable ? `${usd(price.usd)} bank (USD) · ` : ''}
+              {config.methods.crypto.enabled && networks.length > 0 ? `${usd(price.usd)} crypto` : ''}
             </>
           ) : (
             'Read the documents below and confirm the three statements. Nothing is charged and no payment method is shown until then.'
           )}
         </p>
         <p className="text-[11px] text-text-muted mt-2 leading-relaxed">
-          Pay here. Online payments are verified against Paystack. For crypto or bank transfer, submit your
-          reference on this page and send proof to {TELEGRAM_PROOF_HANDLE} on Telegram or{' '}
-          <a href={`mailto:${PROOF_EMAIL}`} className="text-accent-gold hover:underline break-all">
+          For crypto or bank transfer, submit your reference on this page and send proof to{' '}
+          {TELEGRAM_PROOF_HANDLE} on Telegram or{' '}
+          <a href={`mailto:${PROOF_EMAIL}`} className="text-accent-gold hover:underline break-words">
             {PROOF_EMAIL}
           </a>
           . Access is added after verification — usually within a few hours.
@@ -599,8 +703,9 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
           <div className="rounded-xl p-3 bg-surface-overlay" style={{ border: '1px solid var(--glass-border)' }}>
             <p className="text-[10px] uppercase tracking-[0.14em] text-text-muted">Product &amp; period</p>
             <p className="text-[11px] text-text-secondary mt-1 leading-relaxed">
-              L2 Signals subscription — rule-based intraday XAU/USD signals delivered to a private Telegram
-              group for {config.plan.days} days from a verified payment. No automatic renewal.
+              L2 Signals — {TIER_META[tier].label} tier, {periodLabel(period).toLowerCase()}, delivered to the
+              private Telegram group and the member app for {price.days} days from a verified payment. No
+              automatic renewal.
             </p>
           </div>
           <div className="rounded-xl p-3 bg-surface-overlay" style={{ border: '1px solid var(--glass-border)' }}>
@@ -609,15 +714,16 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
               {consentComplete ? (
                 <>
                   {onlineAvailable ? `Pay online: ${onlinePriceLabel} · ` : ''}
-                  {bankAvailable ? `Bank transfer: ${naira(config.plan.ngn)} · ` : ''}
-                  {config.methods.crypto.enabled && networks.length > 0 ? `Crypto: ${usd(config.plan.usd)}. ` : ''}
-                  Charged once for the {config.plan.days}-day period; the amount is set by the server, never by
+                  {ngnBankAvailable ? `Bank (NGN): ${naira(price.ngn)} · ` : ''}
+                  {usdBankAvailable ? `Bank (USD): ${usd(price.usd)} · ` : ''}
+                  {config.methods.crypto.enabled && networks.length > 0 ? `Crypto: ${usd(price.usd)}. ` : ''}
+                  Charged once for the {price.days}-day period; the amount is set by the server, never by
                   your browser.
                 </>
               ) : (
                 <>
                   Hidden until you confirm the three statements below. Charged once for the{' '}
-                  {config.plan.days}-day period; the amount is set by the server, never by your browser.
+                  {price.days}-day period; the amount is set by the server, never by your browser.
                 </>
               )}
             </p>
@@ -955,10 +1061,31 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
               </div>
             ) : (
               <>
-            {config.methods.ngn.bankName || config.methods.ngn.accountNumber ? (
+            {ngnBankAvailable && usdBankAvailable && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[10px] uppercase tracking-[0.14em] text-text-muted">Pay in</span>
+                {(['NGN', 'USD'] as const).map((currency) => (
+                  <button
+                    key={currency}
+                    type="button"
+                    onClick={() => setBankCurrency(currency)}
+                    aria-pressed={shownBankCurrency === currency}
+                    className={
+                      shownBankCurrency === currency
+                        ? 'btn-primary rounded-full px-3 py-1 text-[11px]'
+                        : 'btn-secondary rounded-full px-3 py-1 text-[11px]'
+                    }
+                  >
+                    {currency === 'NGN' ? 'Naira (NGN)' : 'Dollar (USD)'}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {shownBankCurrency === 'NGN' && ngnBankAvailable ? (
               <div className="rounded-xl p-3 bg-surface-overlay space-y-2" style={{ border: '1px solid var(--glass-border)' }}>
                 <p className="text-[10px] uppercase tracking-[0.14em] text-text-muted">Transfer exactly</p>
-                <p className="text-base font-bold font-mono">{naira(config.plan.ngn)}</p>
+                <p className="text-base font-bold font-mono">{naira(price.ngn)}</p>
                 {config.methods.ngn.bankName && (
                   <p className="text-xs">
                     <span className="text-text-muted">Bank: </span>
@@ -978,11 +1105,49 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
                   <p className="text-[11px] text-text-muted leading-relaxed">{config.methods.ngn.instructions}</p>
                 )}
               </div>
+            ) : shownBankCurrency === 'USD' && usdBankAvailable ? (
+              <div className="rounded-xl p-3 bg-surface-overlay space-y-2" style={{ border: '1px solid var(--glass-border)' }}>
+                <p className="text-[10px] uppercase tracking-[0.14em] text-text-muted">Transfer exactly</p>
+                <p className="text-base font-bold font-mono">{usd(price.usd)}</p>
+                {config.methods.usd.bankName && (
+                  <p className="text-xs">
+                    <span className="text-text-muted">Bank: </span>
+                    {config.methods.usd.bankName}
+                  </p>
+                )}
+                {config.methods.usd.accountName && (
+                  <p className="text-xs">
+                    <span className="text-text-muted">Name: </span>
+                    {config.methods.usd.accountName}
+                  </p>
+                )}
+                {config.methods.usd.accountNumber && (
+                  <CopyField label="Account number" value={config.methods.usd.accountNumber} />
+                )}
+                {config.methods.usd.routingNumber && (
+                  <CopyField label="Routing number (ABA)" value={config.methods.usd.routingNumber} />
+                )}
+                {config.methods.usd.accountType && (
+                  <p className="text-xs">
+                    <span className="text-text-muted">Account type: </span>
+                    {config.methods.usd.accountType}
+                  </p>
+                )}
+                {config.methods.usd.clevaTag && (
+                  <p className="text-xs">
+                    <span className="text-text-muted">Paying from the Cleva app: </span>
+                    <b>{config.methods.usd.clevaTag}</b>
+                  </p>
+                )}
+                {config.methods.usd.instructions && (
+                  <p className="text-[11px] text-text-muted leading-relaxed">{config.methods.usd.instructions}</p>
+                )}
+              </div>
             ) : (
               <div className="rounded-xl p-3 bg-surface-overlay" style={{ border: '1px solid var(--glass-border)' }}>
                 <p className="text-xs font-semibold">Bank details are being set up</p>
                 <p className="text-[11px] text-text-muted mt-1">
-                  Use online checkout or crypto for now, or message{' '}
+                  Use crypto for now, or message{' '}
                   <a
                     href={TELEGRAM_PROOF_URL}
                     target="_blank"
@@ -1096,12 +1261,6 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
           <li>Signals are research, not financial advice. You trade your own account and keep your own funds.</li>
           <li>We never ask for your broker or MT5 password, and we never manage money for you.</li>
           <li>One payment covers one subscription. Reusing a transaction reference is refused automatically.</li>
-          {config.methods.usd.enabled && (config.methods.usd.instructions || config.methods.usd.clevaTag) && (
-            <li>
-              Paying from outside Nigeria in USD: {config.methods.usd.instructions}
-              {config.methods.usd.clevaTag ? ` Cleva users can pay to ${config.methods.usd.clevaTag}.` : ''}
-            </li>
-          )}
         </ul>
         <p className="text-[10px] text-text-muted mt-3 leading-relaxed">
           L2 Signals is a product of L2 Signals Services, a technology business. Your acceptance of the{' '}

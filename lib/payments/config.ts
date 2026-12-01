@@ -1,4 +1,5 @@
 import { PaymentsConfig, withPaymentDefaults } from './types'
+import { hasAnyPaystackPlan, PAYSTACK_PLANS } from './paystack-plans'
 
 /**
  * Plan price + deposit instructions live in ONE place: `config/payments` in
@@ -38,10 +39,17 @@ export async function getPaymentsConfig(): Promise<PaymentsConfig> {
 /** Public, client-safe slice of the config. No secrets live here by design. */
 export interface PublicPayConfig {
   plan: PaymentsConfig['plan']
+  tiers: PaymentsConfig['tiers']
   addresses: PaymentsConfig['addresses']
   methods: PaymentsConfig['methods']
-  /** Online payments are hidden until the Paystack secret key is set. */
+  /**
+   * Online payments are hidden until BOTH a Paystack key exists AND a plan code
+   * exists for the selected tier and period. The ladder was never created in
+   * Paystack, so the rail is currently off by design.
+   */
   paystackEnabled: boolean
+  /** `tier:period` → Paystack plan code. Empty while the ladder is not built. */
+  paystackPlans: Record<string, string>
   /** Currency Paystack will actually charge — shown on the checkout button. */
   paystackCurrency: 'NGN' | 'USD'
   /** Bot deep-link base, e.g. https://t.me/l2signals_bot — null hides Telegram verification. */
@@ -52,9 +60,11 @@ export function toPublicConfig(config: PaymentsConfig): PublicPayConfig {
   const botUrl = (process.env.NEXT_PUBLIC_TELEGRAM_BOT_URL || '').trim()
   return {
     plan: config.plan,
+    tiers: config.tiers,
     addresses: config.addresses,
     methods: config.methods,
-    paystackEnabled: isPaystackConfigured(),
+    paystackEnabled: isPaystackConfigured() && hasAnyPaystackPlan(),
+    paystackPlans: PAYSTACK_PLANS as Record<string, string>,
     paystackCurrency: process.env.PAYSTACK_USD_ENABLED === 'true' ? 'USD' : 'NGN',
     telegramBotUrl: botUrl || null,
   }

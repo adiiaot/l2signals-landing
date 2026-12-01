@@ -10,6 +10,7 @@ import {
 import { getPaymentsConfig } from '@/lib/payments/config'
 import { attachConsentPayment, resolvePaystackConsent } from '@/lib/payments/consent'
 import { isValidWebhookSignature, verifyTransaction } from '@/lib/payments/paystack'
+import { isPeriodId, isTierId, tierPrice } from '@/lib/payments/tiers'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -59,10 +60,21 @@ export async function POST(req: NextRequest) {
 
     const config = await getPaymentsConfig()
     const currency = transaction.currency === 'USD' ? 'USD' : 'NGN'
-    const expected = currency === 'USD' ? config.plan.usd : config.plan.ngn
+    const metadata = transaction.metadata as
+      | { claimId?: string; consentId?: string; tier?: string; period?: string }
+      | null
+      | undefined
+
+    // Same rule as `/api/pay/paystack/verify`: price the charge from the tier and
+    // period the checkout was opened for. No tier in metadata falls back to
+    // Standard monthly, which is the retired single price — old references still
+    // reconcile exactly as they did before the ladder existed.
+    const tier = isTierId(metadata?.tier) ? metadata.tier : 'standard'
+    const period = isPeriodId(metadata?.period) ? metadata.period : 'monthly'
+    const ladder = tierPrice(config, tier, period)
+    const expected = currency === 'USD' ? ladder.usd : ladder.ngn
     const paid = transaction.amount / 100
 
-    const metadata = transaction.metadata as { claimId?: string; consentId?: string } | null | undefined
     let claim = await findClaimByPaystackReference(reference)
     if (!claim && metadata?.claimId) claim = await findClaimById(metadata.claimId)
     const usable = claim && claimIsUsable(claim) ? claim : null
@@ -90,6 +102,9 @@ export async function POST(req: NextRequest) {
       reference,
       claim: usable,
       adminNotes: notes.join(' · '),
+      tier,
+      period,
+      planDays: ladder.days,
       consentId: consent?.id || '',
       consentVersions: consent?.accepted || {},
       consentAcceptedAt: consent?.createdAt || null,

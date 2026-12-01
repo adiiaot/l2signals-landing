@@ -4,7 +4,7 @@ import { POLICIES } from '../../../data/policies'
 
 export const metadata: Metadata = {
   title: 'Subscription Terms & Conditions',
-  description: 'Payment methods, activation, the calendar-month performance cycle, renewal, cancellation and refunds for invited L2 Signals members.',
+  description: 'Tiers, access periods, payment methods, activation, the calendar-month performance cycle, renewal, cancellation and refunds for invited L2 Signals members.',
 }
 
 const pdf = POLICIES.find(p => p.slug === 'subscription-terms')?.pdf
@@ -36,47 +36,58 @@ export default function SubscriptionTermsPage() {
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">3. Access period and fee</h2>
-        <p>L2 Signals is offered by invitation. The access period and the fee for that period are shown on the payment page, and only after the reader has accepted these terms, the Trading Risk Disclosure and the associated subscription documents. The amount is set server-side for the payment method selected; it is never taken from the browser.</p>
-        <p className="mt-2">One payment covers one access period. Nothing renews automatically: a further period requires a further payment. Fees are fixed at the amount displayed when a payment is made, and a change applies to future periods rather than retroactively to a completed payment. Where a price change is intended, it is communicated before it takes effect.</p>
-        <p className="mt-2">The fee purchases access for the stated period. It does not purchase the software, the strategy, the brand or any ownership interest, and it does not guarantee profits.</p>
+        <h2 className="text-sm font-bold text-text-primary">3. Tiers and what each one includes</h2>
+        <p>Access is sold in three tiers. The tier is chosen on the payment page and determines the volume of signals and the tools available to the member. It does not change the instrument, the strategy rules, the analysis behind a signal or its direction: a Lite and a Pro member are shown the same analysis of the same setup, and the difference is how many setups they receive and what they can do with them.</p>
+        <p className="mt-2"><strong>Lite</strong> — the signal feed, capped at two intraday signals a day; access to the private Telegram group; the public performance record.</p>
+        <p className="mt-2"><strong>Standard</strong> — up to eight intraday signals a day; two swing setups a month; two print-desk predictions a month; prop-firm account management; the sizing and risk calculator; the official historical records.</p>
+        <p className="mt-2"><strong>Pro</strong> — unlimited intraday, swing and print-desk access; a personal dashboard; editable personal records; a trade journal with R:R tracking; personal metrics and analytics.</p>
+        <p className="mt-2">Delivery is a single private group shared by every tier. Anything published there is available to all tiers, including Lite, and no tier receives information that another tier is prevented from seeing. Tier-specific volume and tools are delivered through the L2 application, not through the group.</p>
+        <p className="mt-2">A member may move to a higher tier at any time. The change is priced at the list rate for the new tier, less a credit for the unused days of the current period at the current rate, and a new period begins; a rate granted by an access code is not carried across an upgrade. Moving to a lower tier takes effect at renewal. Where L2 Signals issues an access code, the code carries the tier, rate and duration it was issued for, and the tier follows from the price.</p>
+        <p className="mt-2">Tier entitlements describe the service as offered at the date of these terms. They may be adjusted as the platform develops, and a change applies prospectively.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">4. Accepted payment methods</h2>
+        <h2 className="text-sm font-bold text-text-primary">4. Access period and fee</h2>
+        <p>L2 Signals is offered by invitation. A subscription is sold for a fixed access period: monthly is 31 days, quarterly is 90 days and annual is 365 days, measured from the date a verified payment is applied. The price of the tier and period selected is shown on the payment page, and only after the reader has accepted these terms, the Trading Risk Disclosure and the associated subscription documents. The amount is set server-side for the selected tier, period and payment method; it is never taken from the browser.</p>
+        <p className="mt-2">One payment covers one access period. Nothing renews automatically: a further period requires a further payment, and no card mandate or recurring charge is created. Fees are fixed at the amount displayed when a payment is made, and a change applies to future periods rather than retroactively to a completed payment. Where a price change is intended, it is communicated before it takes effect.</p>
+        <p className="mt-2">The fee purchases access for the stated tier and period. It does not purchase the software, the strategy, the brand or any ownership interest, and it does not guarantee profits.</p>
+      </section>
+
+      <section>
+        <h2 className="text-sm font-bold text-text-primary">5. Accepted payment methods</h2>
         <p>L2 Signals may accept payments in Nigerian naira (NGN), United States dollars (USD), and supported cryptocurrencies. Specific methods, supported networks, wallet addresses and instructions are communicated through official channels.</p>
         <p className="mt-2">Subscribers are responsible for verifying instructions before sending funds and, for crypto, must use the exact asset and network specified. L2 Signals is not responsible for losses resulting from payments sent to incorrect addresses, unsupported networks, incorrect assets or unauthorised third-party addresses. Transaction and network fees are the subscriber&apos;s responsibility. A payment is complete only when L2 Signals has verified receipt of the required amount; sending a payment without successful verification does not automatically activate access.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">5. Subscription activation and access</h2>
+        <h2 className="text-sm font-bold text-text-primary">6. Subscription activation and access</h2>
         <p>Access begins once payment is received, verified, and the subscription is activated. Subscribers receive access to the designated members-only channel or other delivery method. Access is personal and may not be transferred, resold, or shared. L2 Signals may restrict or revoke access where there is evidence of unauthorised sharing, abuse, fraud, or material breach.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">6. Calendar-month performance measurement</h2>
+        <h2 className="text-sm font-bold text-text-primary">7. Calendar-month performance measurement</h2>
         <p>Official performance is measured using calendar months. Each period begins at 00:00 on the first day and ends at 23:59:59 on the final day of the month, using West Africa Time (WAT, UTC+1). Monthly net R resets to zero at the start of each calendar month.</p>
-        <p className="mt-2">This calendar is independent of individual subscription dates and payment timing. A subscriber who joins mid-month falls under that month&apos;s official record; renewing early, or paying late, does not shift or create a separate measurement period. The official result is determined by the signal engine&apos;s recorded outcomes under its documented rules — never by an individual&apos;s balance, profit, loss or personal net R. The full methodology is in the Performance Measurement Policy.</p>
+        <p className="mt-2">This calendar is independent of individual subscription dates, tiers and payment timing. A subscriber who joins mid-month falls under that month&apos;s official record; renewing early, or paying late, does not shift or create a separate measurement period. The official result is determined by the signal engine&apos;s recorded outcomes under its documented rules — never by an individual&apos;s balance, profit, loss or personal net R. The full methodology is in the Performance Measurement Policy.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">7. Signal performance and individual trading responsibility</h2>
+        <h2 className="text-sm font-bold text-text-primary">8. Signal performance and individual trading responsibility</h2>
         <p>Each subscriber is responsible for their own trading decisions and account management, and for following published instructions, including entry conditions, stop-loss, take-profit and official updates. A subscriber may obtain a different result from the official outcome because of entering at a different price or time, widening or removing the stop-loss, moving the take-profit, closing early, ignoring an update or cancellation, broker pricing, spreads, slippage, delays, fees, position sizing or leverage.</p>
         <p className="mt-2">These differences do not change the official outcome. Official performance is measured from the signal engine, not the founder&apos;s or any subscriber&apos;s trading account. This provision does not excuse errors in L2 Signals&apos; official records or misrepresentations of reported performance.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">8. No guarantee of profitability</h2>
+        <h2 className="text-sm font-bold text-text-primary">9. No guarantee of profitability</h2>
         <p>L2 Signals does not guarantee that subscribers will make profits, avoid losses, achieve a particular win rate, or receive a minimum number of signals. Trading involves risk, including the possibility of losing some or all of the capital allocated to trading. Historical, backtested, forward-tested or previously reported performance does not guarantee future results. The subscription fee purchases access to the service — not guaranteed profits.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">9. Founding Members Programme</h2>
+        <h2 className="text-sm font-bold text-text-primary">10. Founding Members Programme</h2>
         <p>The Founding Members Programme is a closed, invitation-based subscription programme. It is limited and closes when L2 Signals decides, is subject to availability and confirmation, and creates no entitlement to a place. Unless stated otherwise in writing, founding members remain subject to the applicable fee and these terms. Founding-member status does not guarantee preferential trading outcomes, a minimum number of signals, or permanent access regardless of subscription status.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">10. One-time founding-member extension</h2>
+        <h2 className="text-sm font-bold text-text-primary">11. One-time founding-member extension</h2>
         <p>Eligible founding members may qualify for one additional month of access under the extension policy. It applies only in relation to the calendar month in which the first paid subscription period begins, once per eligible member, and is determined by the official calendar-month net R (see the table below). It is based exclusively on the signal engine&apos;s official performance — not the subscriber&apos;s personal account, net R, balance, or profit/loss. The extension is additional access; it is not a cash refund or reimbursement of losses.</p>
         <div className="mt-2 overflow-hidden rounded-xl" style={{ border: '1px solid var(--glass-border)' }}>
           <div className="grid grid-cols-2 text-xs">
@@ -93,27 +104,27 @@ export default function SubscriptionTermsPage() {
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">11. Renewal and late payment</h2>
-        <p>Subscriptions are prepaid for a fixed access period (currently 30 days). Subscribers who wish to continue must renew according to the communicated instructions. Where a subscription expires without successful renewal, access may be suspended until payment is received and verified. Late payment does not alter the official calendar-month performance cycle or create a new period, and payment alone does not guarantee uninterrupted access until it is verified.</p>
+        <h2 className="text-sm font-bold text-text-primary">12. Renewal and late payment</h2>
+        <p>Subscriptions are prepaid for a fixed access period — 31 days for monthly, 90 days for quarterly and 365 days for annual, measured from the date a verified payment is applied. A renewal extends from the later of the current end date and the payment date, so renewing early does not forfeit the days that remain. Subscribers who wish to continue must renew according to the communicated instructions. Where a subscription expires without successful renewal, access may be suspended until payment is received and verified; a short grace period may apply before access is removed. Late payment does not alter the official calendar-month performance cycle or create a new period, and payment alone does not guarantee uninterrupted access until it is verified.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">12. Cancellation</h2>
+        <h2 className="text-sm font-bold text-text-primary">13. Cancellation</h2>
         <p>Subscribers may choose not to renew. Because the subscription does not renew automatically, no cancellation action is required to stop a future charge. A subscriber may also ask to be removed from the private group or ask for confirmation that access will not be extended. Unless a separate written agreement provides otherwise, cancellation stops future access but does not automatically entitle the subscriber to a refund for a period already paid; refund requests are handled under the Refunds &amp; Cancellations policy. A qualifying extension is governed by the extension policy. Cancellation does not alter the official performance records for a calendar month.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">13. Refunds and service extensions</h2>
+        <h2 className="text-sm font-bold text-text-primary">14. Refunds and service extensions</h2>
         <p>Requests for a refund are reviewed individually under the Refunds &amp; Cancellations policy. A duplicate or erroneous payment is corrected once verified, and nothing in these terms excludes a consumer right that cannot lawfully be excluded. The founding-member extension is a separate programme benefit and is not a monetary refund; it does not reimburse personal trading losses, broker fees, spreads or commissions.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">14. Service availability and maintenance</h2>
+        <h2 className="text-sm font-bold text-text-primary">15. Service availability and maintenance</h2>
         <p>L2 Signals may perform maintenance, updates, strategy adjustments or technical work. Temporary interruptions may occur due to technical failures, connectivity issues, market-data availability, third-party services or other operational circumstances. Material interruptions are communicated where reasonably practical, but uninterrupted or error-free operation is not guaranteed. Technical interruptions do not automatically entitle subscribers to refunds or extensions unless required by law or provided under a written agreement.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">15. Acceptable use</h2>
+        <h2 className="text-sm font-bold text-text-primary">16. Acceptable use</h2>
         <ul className="list-disc ml-4 space-y-1">
           <li>Do not share members-only signals or access credentials with unauthorised individuals.</li>
           <li>Do not resell, redistribute or commercially exploit content without written permission.</li>
@@ -126,38 +137,38 @@ export default function SubscriptionTermsPage() {
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">16. Intellectual property</h2>
+        <h2 className="text-sm font-bold text-text-primary">17. Intellectual property</h2>
         <p>The L2 Signals name, branding, platform, signal engine, software, proprietary strategy logic, documentation and other original materials are owned by L2 Signals or used under authorisation. Subscription access does not transfer ownership. Subscribers may use signals for their own trading decisions but may not copy, reverse-engineer, redistribute or commercially exploit proprietary components without written permission.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">17. Privacy and member information</h2>
+        <h2 className="text-sm font-bold text-text-primary">18. Privacy and member information</h2>
         <p>L2 Signals may collect and process information necessary to administer subscriptions, verify payments, provide access, communicate with members, maintain records and address support requests. Members should not submit unnecessary sensitive personal or financial information through public channels. See the <a href="/privacy" className="text-accent-gold hover:underline">Privacy Policy</a> for details.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">18. Changes to the service or terms</h2>
+        <h2 className="text-sm font-bold text-text-primary">19. Changes to the service or terms</h2>
         <p>L2 Signals may update service features, technical systems, documentation and procedures. Material changes are communicated through official channels and, unless required by law or agreed otherwise, apply prospectively without retroactively altering completed performance calculations or previously determined extension eligibility.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">19. Limitation of responsibility</h2>
+        <h2 className="text-sm font-bold text-text-primary">20. Limitation of responsibility</h2>
         <p>To the extent permitted by law, L2 Signals is not responsible for losses arising from subscribers&apos; individual trading decisions, execution deviations, broker conditions, market movements, leverage, or other factors outside its reasonable control, and does not guarantee that signals suit every subscriber. Nothing here excludes liability where doing so would be unlawful.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">20. Governing law and disputes</h2>
+        <h2 className="text-sm font-bold text-text-primary">21. Governing law and disputes</h2>
         <p>Governing law and dispute-resolution arrangements will be specified in the final published terms, taking account of the operating jurisdiction and applicable legal requirements. Raise questions or disputes through the designated official channel; L2 Signals reviews them using subscription records, published instructions and applicable policies.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">21. Related policies</h2>
+        <h2 className="text-sm font-bold text-text-primary">22. Related policies</h2>
         <p>Read these terms alongside the Founding Members Programme, Performance Measurement Policy, Founding Member Extension Policy, Signal Access &amp; Delivery Policy, Trading Risk Disclosure, and Privacy &amp; Acceptable Use Policy.</p>
       </section>
 
       <section>
-        <h2 className="text-sm font-bold text-text-primary">22. Acceptance of terms</h2>
-        <p>By subscribing, paying, or accessing the members-only service you acknowledge that: subscription access does not guarantee profits; official performance is measured using the signal engine&apos;s recorded outcomes; monthly net R resets each calendar month independently of payment dates; personal account results do not determine official performance or extension eligibility; you are responsible for your own decisions and execution; changes you make to entries, stops, targets or instructions may produce different results; the extension is conditional, applies once, and is determined by the official monthly net R; signal generation depends on market conditions and the engine&apos;s rules; and you should read the relevant policies before subscribing.</p>
+        <h2 className="text-sm font-bold text-text-primary">23. Acceptance of terms</h2>
+        <p>By subscribing, paying, or accessing the members-only service you acknowledge that: the tier you choose sets how many signals you receive and which tools you can use, and does not change the analysis behind them; subscription access does not guarantee profits; official performance is measured using the signal engine&apos;s recorded outcomes; monthly net R resets each calendar month independently of payment dates; personal account results do not determine official performance or extension eligibility; you are responsible for your own decisions and execution; changes you make to entries, stops, targets or instructions may produce different results; the extension is conditional, applies once, and is determined by the official monthly net R; signal generation depends on market conditions and the engine&apos;s rules; and you should read the relevant policies before subscribing.</p>
       </section>
     </PolicyShell>
   )

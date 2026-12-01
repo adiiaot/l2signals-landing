@@ -10,6 +10,7 @@ import { getPaymentsConfig } from '@/lib/payments/config'
 import { attachConsentPayment, resolvePaystackConsent } from '@/lib/payments/consent'
 import { verifyTransaction } from '@/lib/payments/paystack'
 import { clientKey, rateLimit } from '@/lib/payments/rate-limit'
+import { isPeriodId, isTierId, tierPrice } from '@/lib/payments/tiers'
 import { str } from '@/lib/payments/validate'
 
 export const dynamic = 'force-dynamic'
@@ -50,7 +51,15 @@ export async function GET(req: NextRequest) {
 
     const config = await getPaymentsConfig()
     const currency = transaction.currency === 'USD' ? 'USD' : 'NGN'
-    const expected = currency === 'USD' ? config.plan.usd : config.plan.ngn
+
+    // Price the charge from the tier and period the checkout was opened for, not
+    // from the retired single price. A charge with no tier in its metadata falls
+    // back to Standard monthly, which is the old plan price — so historical
+    // references still reconcile exactly as they did before the ladder existed.
+    const tier = isTierId(transaction.metadata?.tier) ? transaction.metadata.tier : 'standard'
+    const period = isPeriodId(transaction.metadata?.period) ? transaction.metadata.period : 'monthly'
+    const ladder = tierPrice(config, tier, period)
+    const expected = currency === 'USD' ? ladder.usd : ladder.ngn
     const paid = transaction.amount / 100
 
     const claim = await findClaimByPaystackReference(reference)
@@ -82,6 +91,9 @@ export async function GET(req: NextRequest) {
       reference,
       claim: usable,
       adminNotes: notes.join(' · '),
+      tier,
+      period,
+      planDays: ladder.days,
       consentId: consent?.id || '',
       consentVersions: consent?.accepted || {},
       consentAcceptedAt: consent?.createdAt || null,

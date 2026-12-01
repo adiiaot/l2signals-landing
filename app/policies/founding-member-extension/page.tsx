@@ -73,7 +73,7 @@ export default function FoundingMemberExtensionPage() {
 
       <section>
         <h2 className="text-sm font-bold text-text-primary">7. Extension benefit</h2>
-        <p>An eligible founding member receives one additional month of access to the designated members-only service. For clarity, that additional access period equals the current standard subscription period (currently 30 days), unless the applicable programme terms state otherwise. The extension provides additional access without an additional charge for that period, does not constitute a cash refund, does not reimburse personal trading losses, does not guarantee that future signals will be profitable, does not guarantee a minimum number of signals during the period, and does not create a recurring entitlement to additional free months.</p>
+        <p>An eligible founding member receives one additional month of access to the designated members-only service. For clarity, that additional access period is one calendar month (31 days) regardless of the subscription period purchased — monthly, quarterly or annual — unless the applicable programme terms state otherwise. The extension provides additional access without an additional charge for that period, does not constitute a cash refund, does not reimburse personal trading losses, does not guarantee that future signals will be profitable, does not guarantee a minimum number of signals during the period, and does not create a recurring entitlement to additional free months.</p>
       </section>
 
       <section>

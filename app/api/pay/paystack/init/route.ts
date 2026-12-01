@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { hasAdminCredentials } from '@/lib/firebase-admin'
 import { attachPaystackReference, claimIsUsable, findClaimByToken } from '@/lib/payments/claims'
 import { getPaymentsConfig, isPaystackConfigured } from '@/lib/payments/config'
+import { paystackPlanFor } from '@/lib/payments/paystack-plans'
+import { isPeriodId, isTierId, tierPrice } from '@/lib/payments/tiers'
 import { attachConsentReference, consumeConsent, type ConsentFailureCode } from '@/lib/payments/consent'
 import { initializeTransaction, newReference, paystackCurrency } from '@/lib/payments/paystack'
 import { clientKey, rateLimit } from '@/lib/payments/rate-limit'
@@ -64,11 +66,27 @@ export async function POST(req: NextRequest) {
 
   const config = await getPaymentsConfig()
 
+  // Sunset gate (2026-11-27): no plan code for this tier and period means online
+  // checkout is closed for it. Without this the old single-price checkout would
+  // charge a Pro member the retired fee.
+  const tier = isTierId(body?.tier) ? body.tier : 'standard'
+  const period = isPeriodId(body?.period) ? body.period : 'monthly'
+  if (!paystackPlanFor(tier, period)) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: 'Online checkout is not open for this plan yet. Pay by bank transfer or crypto — both are verified the same way.',
+      },
+      { status: 503 }
+    )
+  }
+  const price = tierPrice(config, tier, period)
+
   const consent = await consumeConsent({
     id: consentId,
     email,
     mode: 'init',
-    expectedPlan: { ngn: config.plan.ngn, usd: config.plan.usd, days: config.plan.days },
+    expectedPlan: { ngn: price.ngn, usd: price.usd, days: price.days },
   })
   if (!consent.ok) {
     return NextResponse.json(
@@ -83,7 +101,7 @@ export async function POST(req: NextRequest) {
   }
 
   const currency = paystackCurrency()
-  const amountMajor = currency === 'NGN' ? config.plan.ngn : config.plan.usd
+  const amountMajor = currency === 'NGN' ? price.ngn : price.usd
   const amountMinor = Math.round(amountMajor * 100)
 
   if (!Number.isFinite(amountMinor) || amountMinor < 100) {
@@ -110,6 +128,9 @@ export async function POST(req: NextRequest) {
         claimId: usableClaim?.id || '',
         email,
         plan: 'signals_group',
+        tier,
+        period,
+        planDays: price.days,
         consentId,
         accepted: consent.record.accepted,
         consentAt: consent.record.createdAt?.toDate().toISOString() || '',
