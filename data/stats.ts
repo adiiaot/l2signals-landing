@@ -27,17 +27,19 @@ export const propStats = {
 /** Back-tested study — the primary evidence. Never mixed with live figures. */
 export const engineStats = {
   label: 'BACK-TESTED',
-  // 5.4-year run on broker M15/H1/H4/D1 candles (Jul 2021 → Nov 2026), current
-  // config (TP 1.3R, SL 1.5× ATR, mean-reversion book on, opening-range breakout
-  // on at its own 0.5× ATR stop, fallback leg off), scored the way the live
-  // ledger scores it: a full win pays the trade's own target rather than a fixed
-  // figure, and spread + slippage are deducted.
-  // Derived by `l2signal_web/scripts/pooled-study-stats.cjs`. Restated
-  // 2026-11-23 after the opening-range candle fix and ORB_SL_ATR_MULTIPLE.
-  studyYears: 5.4,
-  studyTrades: 5691,
-  studyWR: 50.3,
-  studyAvgR: 0.14,
-  studyNetR: 782.5,
-  studyPF: 1.28,
+  // 5-year run on broker M15/H1/H4/D1 candles (2022 → 2026), current validated
+  // config (TP 3.0R, hold 3 trading days, mean-reversion book OFF — it was a
+  // look-ahead artifact — DOWN correction, EMA-slope filter, macro-agreement gate
+  // on for the trend modules), scored the way the live ledger scores it: a full
+  // win pays the trade's own target rather than a fixed figure, and spread +
+  // slippage are deducted.
+  // Derived by `l2signal_web/scripts/e023-full-study.ts` on the look-ahead-fixed
+  // backtester. Restated 2026-12-02 after the look-ahead fix; the prior
+  // 4,749-trade / +875.4R study was inflated by that bug and is superseded.
+  studyYears: 5.0,
+  studyTrades: 6120,
+  studyWR: 51.4,
+  studyAvgR: 0.39,
+  studyNetR: 2386,
+  studyPF: 1.81,
 }

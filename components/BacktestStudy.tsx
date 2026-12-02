@@ -3,34 +3,33 @@ import StudyChart from './StudyChart'
 
 const CARD = { background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid var(--glass-border)' } as const
 
-// Measured by scripts/pooled-study-stats.cjs from the per-year audit runs.
-// Combined book (directional + mean reversion), live cadence, spread and
-// slippage deducted, a full win credited its OWN target.
+// Measured by l2signal_web/scripts/e023-full-study.ts on the look-ahead-fixed
+// backtester, live cadence, spread and slippage deducted, a full win credited its
+// OWN target (TP 3.0R). Trend book only — the mean-reversion book was removed on
+// 2026-12-02 because its measured edge turned out to be a look-ahead artifact.
 const YEARS = [
-  { y: '2021 (H2)', n: '401', wr: '49.3%', pf: '1.24', r: '+0.10', net: '+41.4R' },
-  { y: '2022', n: '891', wr: '53.0%', pf: '1.45', r: '+0.19', net: '+165.0R' },
-  { y: '2023', n: '1,024', wr: '47.8%', pf: '1.13', r: '+0.06', net: '+58.1R' },
-  { y: '2024', n: '1,171', wr: '51.5%', pf: '1.35', r: '+0.15', net: '+170.5R' },
-  { y: '2025', n: '1,180', wr: '51.3%', pf: '1.42', r: '+0.17', net: '+202.3R' },
-  { y: '2026', n: '1,024', wr: '48.3%', pf: '1.34', r: '+0.14', net: '+145.1R' },
+  { y: '2022', n: '1,142', wr: '51.9%', pf: '1.98', r: '+0.46', net: '+531R' },
+  { y: '2023', n: '1,231', wr: '48.0%', pf: '1.47', r: '+0.24', net: '+296R' },
+  { y: '2024', n: '1,318', wr: '50.9%', pf: '1.71', r: '+0.35', net: '+459R' },
+  { y: '2025', n: '1,385', wr: '52.5%', pf: '1.88', r: '+0.42', net: '+577R' },
+  { y: '2026', n: '1,044', wr: '54.1%', pf: '2.12', r: '+0.50', net: '+523R' },
 ]
 
 // Same figures as the table above, cumulative, for the chart. Kept beside the
 // table rather than derived from it so a typo in one is visible in the other.
 const STUDY_POINTS = [
-  { label: '’21 H2', netR: 41.4, cumulativeR: 41.4 },
-  { label: '’22', netR: 165.0, cumulativeR: 206.3 },
-  { label: '’23', netR: 58.1, cumulativeR: 264.5 },
-  { label: '’24', netR: 170.5, cumulativeR: 435.0 },
-  { label: '’25', netR: 202.3, cumulativeR: 637.4 },
-  { label: '’26', netR: 145.1, cumulativeR: 782.5 },
+  { label: '’22', netR: 531, cumulativeR: 531 },
+  { label: '’23', netR: 296, cumulativeR: 827 },
+  { label: '’24', netR: 459, cumulativeR: 1286 },
+  { label: '’25', netR: 577, cumulativeR: 1863 },
+  { label: '’26', netR: 523, cumulativeR: 2386 },
 ]
 
 const POOLED = [
-  { k: '5,691', label: 'trades studied' },
-  { k: '50.3%', label: 'win rate on decided' },
-  { k: '+0.14R', label: 'per trade' },
-  { k: '5.4 yrs', label: 'Jul 2021 → Nov 2026' },
+  { k: '6,120', label: 'trades studied' },
+  { k: '51.4%', label: 'win rate on decided' },
+  { k: '+0.39R', label: 'per trade' },
+  { k: '5 yrs', label: '2022 → 2026' },
 ]
 
 /**
@@ -40,8 +39,8 @@ const POOLED = [
  * execution ledger, and it is never presented as a live result or as a promise.
  *
  * The figures are what the CURRENT rule set produces when it is scored the way
- * the live ledger scores it: a full win pays the trade's own target (typically
- * 1.3R) rather than a fixed number, and costs are deducted. That is why they are
+ * the live ledger scores it: a full win pays the trade's own target (capped at
+ * 3.0R) rather than a fixed number, and costs are deducted. That is why they are
  * lower than a fixed-payoff run of the same engine would report — and why they
  * are the ones worth publishing.
  */
@@ -54,17 +53,17 @@ export default function BacktestStudy() {
             <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">
               Back-tested study · separate from the live ledger
             </p>
-            <h2 className="text-lg sm:text-xl font-bold mt-1">Five and a half years of broker data</h2>
+            <h2 className="text-lg sm:text-xl font-bold mt-1">Five years of broker data, replayed year by year</h2>
           </div>
           <span className="badge-info text-[9px]">BACK-TESTED — not a live result</span>
         </div>
 
         <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
           The engine was replayed over native M15, H1, H4 and D1 data exported from a MetaTrader 5 broker feed
-          (Exness, XAU/USD), July 2021 to November 2026 — a rally, a bear market and two years of chop, with every
-          year measured separately so a single good period cannot carry the result. Trades were taken at the same
-          cadence the live engine uses (30-minute cooldown, eight a day), so what is counted is the daily working
-          book rather than every setup the rules could theoretically fire.
+          (Exness, XAU/USD), January 2022 to November 2026 — a bear market, a two-year rally and two years of chop,
+          with every year measured separately so a single good period cannot carry the result. Trades were taken at
+          the same cadence the live engine uses (30-minute cooldown, eight a day), so what is counted is the daily
+          working book rather than every setup the rules could theoretically fire.
         </p>
 
         <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -110,7 +109,7 @@ export default function BacktestStudy() {
           <ul className="text-[11px] text-text-secondary leading-relaxed space-y-1">
             <li>
               <span className="text-text-primary">A win pays its own target.</span> A full win is credited the R
-              multiple the trade was actually planned for — typically 1.3R — not a fixed figure. A loss is −1.00R.
+              multiple the trade was actually planned for — with a 3.0R fallback/cap — not a fixed figure. A loss is −1.00R.
             </li>
             <li>
               <span className="text-text-primary">Costs are deducted.</span> $0.40 spread and $0.10 slippage come out
@@ -122,21 +121,28 @@ export default function BacktestStudy() {
               triggers is recorded and excluded from the win rate, never scored as a win.
             </li>
             <li>
-              <span className="text-text-primary">Two books, not one.</span> A directional book plus a
-              mean-reversion book that only trades when directional energy is low. They are measured together
-              because they are traded together.
+              <span className="text-text-primary">One book.</span> The directional modules only: EMA bounce,
+              opening-range breakout and trend continuation. A mean-reversion book was measured too, and removed on
+              2026-12-02 — once the look-ahead bug was fixed its edge was gone, so it is not in these numbers.
+            </li>
+            <li>
+              <span className="text-text-primary">Trend setups must agree with the daily.</span> A bounce or a
+              continuation is refused when its direction fights the daily trend, because those setups were worth
+              about −0.10R each across the record.
             </li>
           </ul>
         </div>
 
         <p className="text-[10px] text-text-muted mt-3 leading-relaxed">
-          The edge is in the payoff ratio, not the hit rate: at a 1.26:1 average payoff the break-even win rate is
-          44.2%, so a 50% book earns and a 44% book does not. The worst period in the table is 2023 — 47.8% win rate,
-          a 31-loss run, a 67R drawdown — and it still finished +58R, because the book was sized to sit through it.
-          That is the operating shape: long flat stretches, small average gains, and a drawdown deep enough that
-          position size determines survival. The data is native history from a demo broker server — real bars and
-          real cadence, but not an audited statement, and it has not been repeated on a live account. A fixed rule
-          set applied to historical data cannot be reproduced on demand and does not predict the next month.
+          The measured record is 51.4% WR, +0.39R per trade and PF 1.81; no single break-even win rate is quoted
+          because targets and realized outcomes vary. The bad stretches are long — the deepest drawdown was 68R in
+          2025 and the longest run of losses was 56 trades — and all five years still finished
+          positive in this historical sample, with 49 of 59 months positive. That does not remove drawdown risk: position size determines the actual
+          account impact. The operating shape is long flat stretches, small average gains, and a drawdown deep enough
+          to matter. The data is native
+          history from a demo broker server — real bars and real cadence, but not an audited statement, and it has
+          not been repeated on a live account. A fixed rule set applied to historical data cannot be reproduced on
+          demand and does not predict the next month.
         </p>
 
         <p

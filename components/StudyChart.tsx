@@ -11,7 +11,7 @@ export type StudyPoint = { label: string; netR: number; cumulativeR: number }
  *
  * Two panels, each with its own scale and its own label — one period at a time,
  * then the same numbers accumulated. They are deliberately NOT one chart with a
- * shared axis: a 202.3R period and a 782.5R total cannot share a scale without
+ * shared axis: a 296R period and a 2,386R total cannot share a scale without
  * making the bars look like noise, and two scales on one axis is how a chart
  * lies without a single false number in it.
  *
@@ -19,11 +19,15 @@ export type StudyPoint = { label: string; netR: number; cumulativeR: number }
  * easier to read than a bar that is simply there; it never animates a number it
  * does not finish on.
  */
+/** Fixed grouping so server and client paint the same label. */
+const withCommas = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+
 export default function StudyChart({ points }: { points: StudyPoint[] }) {
   const reduce = useReducedMotion()
 
   const barMax = Math.max(...points.map((p) => Math.abs(p.netR)))
   const cumMax = Math.max(...points.map((p) => p.cumulativeR))
+  const totalLabel = withCommas(points[points.length - 1].cumulativeR)
 
   // Bar panel geometry
   const BW = 620
@@ -54,7 +58,7 @@ export default function StudyChart({ points }: { points: StudyPoint[] }) {
           <span className="font-mono text-[9px] text-text-muted">back-tested</span>
         </figcaption>
 
-        <svg viewBox={`0 0 ${BW} ${BH}`} className="mt-1 w-full" role="img" aria-label="Back-tested net R for each period, from 2021 H2 to 2026">
+        <svg viewBox={`0 0 ${BW} ${BH}`} className="mt-1 w-full" role="img" aria-label="Back-tested net R for each year, 2022 to 2026">
           <line x1="0" x2={BW} y1={baseY} y2={baseY} stroke="rgba(255,255,255,0.12)" strokeDasharray="3 4" />
           {points.map((point, i) => {
             const h = Math.max(2, (Math.abs(point.netR) / barMax) * plotH)
@@ -115,10 +119,10 @@ export default function StudyChart({ points }: { points: StudyPoint[] }) {
       <figure className="rounded-xl p-3" style={{ background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid var(--glass-border)' }}>
         <figcaption className="flex items-baseline justify-between gap-2">
           <span className="text-[10px] uppercase tracking-[0.12em] text-text-muted">Cumulative net R</span>
-          <span className="font-mono text-[9px] text-text-muted">{points[points.length - 1].cumulativeR.toFixed(1)}R</span>
+          <span className="font-mono text-[9px] text-text-muted">{totalLabel}R</span>
         </figcaption>
 
-        <svg viewBox={`0 0 ${LW} ${LH}`} className="mt-1 w-full" role="img" aria-label="Cumulative back-tested net R, ending at 782.5R">
+        <svg viewBox={`0 0 ${LW} ${LH}`} className="mt-1 w-full" role="img" aria-label={`Cumulative back-tested net R, ending at ${totalLabel}R`}>
           <line x1="0" x2={LW} y1={lBase} y2={lBase} stroke="rgba(255,255,255,0.12)" strokeDasharray="3 4" />
           <motion.path
             d={areaPath}
