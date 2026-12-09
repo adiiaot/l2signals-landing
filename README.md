@@ -37,6 +37,14 @@ This repo is separate from `l2signal_web` (private dashboard / signal engine) an
 | `/api/ledger` | Server-side proxy that reads the operator ledger; the browser never calls the private app origin |
 | `/robots.txt` | Public crawl rules; checkout and API routes are excluded |
 
+## Search visibility
+
+- The public origin is `https://l2signals.com`; canonical URLs, the sitemap, robots.txt and social metadata derive from `NEXT_PUBLIC_SITE_URL`.
+- `/signals` has its own title, description, social preview and JSON-LD entities for the L2 Signals product page. The site-wide JSON-LD identifies L2 Signals Services and its public profiles. Structured data does not expose a membership price or claim ratings.
+- The homepage and Services page describe L2 Signals Services as a software development company working in trading technology. The founder section and Person entity use the public name Oluwadare Taye Ayo (AOT) and only the already-public professional profiles.
+- Public content is crawlable; `/pay` and `/api/` are excluded from crawling. `/signals` is included in `sitemap.xml` and linked from the site navigation and homepage.
+- For Google indexing, verify `l2signals.com` as a Domain property in Search Console using a DNS TXT record, submit `https://l2signals.com/sitemap.xml`, then use URL Inspection to request a crawl of `https://l2signals.com/signals`. Alternatively, set `GOOGLE_SITE_VERIFICATION` in the Vercel environment to the token from a URL-prefix property's HTML-tag method and redeploy. Google controls whether and when a page is indexed or ranked; this setup does not guarantee placement.
+
 `/legal/terms`, `/legal/refunds`, `/legal/risk-disclosure` and the other `/legal/*` aliases
 redirect to the canonical routes in `next.config.js`. Do not duplicate the documents.
 

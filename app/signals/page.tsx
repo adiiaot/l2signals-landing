@@ -9,18 +9,34 @@ import BacktestStudy from '@/components/BacktestStudy'
 import Methodology from '@/components/Methodology'
 import HowItWorks from '@/components/HowItWorks'
 import Pricing from '@/components/Pricing'
+import JsonLd from '@/components/JsonLd'
 import { BUSINESS, RISK_NOTICE } from '@/data/business'
+import { SIGNALS_DESCRIPTION, SIGNALS_STRUCTURED_DATA, SIGNALS_TITLE } from '@/lib/seo'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/signals' },
-  title: 'L2 Signals — private, by invitation',
-  description:
-    'L2 Signals is a private product of L2 Signals Services: systematic XAU/USD research across intraday and swing desks, plus a pre-release macro research desk. Live execution records and back-tested studies are labelled separately. Access is by invitation.',
+  title: SIGNALS_TITLE,
+  description: SIGNALS_DESCRIPTION,
+  openGraph: {
+    title: SIGNALS_TITLE,
+    description: SIGNALS_DESCRIPTION,
+    url: '/signals',
+    siteName: 'L2 Signals Services',
+    type: 'website',
+    images: [{ url: '/images/l2signals_cover_banner.jpg', alt: 'L2 Signals XAU/USD research product' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SIGNALS_TITLE,
+    description: SIGNALS_DESCRIPTION,
+    images: ['/images/l2signals_cover_banner.jpg'],
+  },
 }
 
 export default function SignalsPage() {
   return (
     <div className="signals-page">
+      <JsonLd data={SIGNALS_STRUCTURED_DATA} />
       <SignalsHero />
       <SignalsTechnology />
       <SignalsDesks />

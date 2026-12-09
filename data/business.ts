@@ -31,6 +31,17 @@ export const BUSINESS = {
   founderRole: 'Founder — software & trading systems',
 } as const
 
+/** Public founder identity and profiles; private registration/contact details stay out of site metadata. */
+export const FOUNDER = {
+  name: 'Oluwadare Taye Ayo',
+  alternateName: 'AOT',
+  role: 'Founder — software development and trading technology',
+  linkedin: 'https://www.linkedin.com/in/aotayo',
+  x: 'https://x.com/aot_ayo',
+  portfolio: 'https://aot-network-portfolio.vercel.app/',
+  github: 'https://github.com/adiiaot',
+} as const
+
 /**
  * Business registration — verified 2 November 2026.
  *

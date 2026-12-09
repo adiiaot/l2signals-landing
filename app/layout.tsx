@@ -5,6 +5,8 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import MobileStickyCTA from '../components/MobileStickyCTA'
 import { SITE_URL } from '@/lib/site'
+import JsonLd from '@/components/JsonLd'
+import { SITE_STRUCTURED_DATA } from '@/lib/seo'
 
 /**
  * One env var owns the public origin: OG images, canonical URLs and the sitemap
@@ -12,27 +14,30 @@ import { SITE_URL } from '@/lib/site'
  * NEXT_PUBLIC_SITE_URL in Vercel to override it for a deployment.
  */
 const DESCRIPTION =
-  'L2 Signals Services is a software development business: software, IT support, algorithmic trading tools and technology consultancy. It also builds and runs L2 Signals, a private invite-only trading product, as proof of work. No profit is guaranteed.'
+  'L2 Signals Services is a software development company working in trading technology, IT support and algorithmic trading tools. L2 Signals is its private XAU/USD research product and proof of work.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: '/' },
+  ...(process.env.GOOGLE_SITE_VERIFICATION?.trim()
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION.trim() } }
+    : {}),
   title: {
-    default: 'L2 Signals Services — Software, IT & Trading Technology',
+    default: 'L2 Signals Services — Software Development Company',
     template: '%s | L2 Signals Services',
   },
   description: DESCRIPTION,
   openGraph: {
-    title: 'L2 Signals Services — Software, IT & Trading Technology',
+    title: 'L2 Signals Services — Software Development Company',
     description: DESCRIPTION,
     url: SITE_URL,
     siteName: 'L2 Signals Services',
     type: 'website',
-    images: ['/images/l2signals_cover_banner.jpg'],
+    images: [{ url: '/images/l2signals_cover_banner.jpg', alt: 'L2 Signals Services — software and trading technology' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'L2 Signals Services — Software, IT & Trading Technology',
+    title: 'L2 Signals Services — Software Development Company',
     description: DESCRIPTION,
     images: ['/images/l2signals_cover_banner.jpg'],
   },
@@ -44,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen antialiased">
         <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}>
+          <JsonLd data={SITE_STRUCTURED_DATA} />
           <Navbar />
           <main>{children}</main>
           <Footer />

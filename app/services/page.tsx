@@ -4,9 +4,9 @@ import { TELEGRAM_SUPPORT_URL } from '@/lib/payments/links'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/services' },
-  title: 'Services — Signals API, trading systems & apps',
+  title: 'Software Development Company',
   description:
-    'Signals API access, custom trading systems, business websites and mobile apps. Scoped and quoted per project by L2 Signals Services. Plus hire and partnerships.',
+    'L2 Signals Services is a software development company specializing in trading technology, custom software, IT support and algorithmic trading tools. Work is scoped and quoted per project.',
 }
 
 const cardStyle = { background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid var(--glass-border)' } as const
@@ -18,7 +18,7 @@ export default function ServicesPage() {
       <div className="card text-center">
         <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Services • Contact for a custom quote</p>
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mt-2 leading-tight">Software, IT and trading technology — built per project.</h1>
-        <p className="text-xs sm:text-sm text-text-muted mt-2 sm:mt-3 max-w-2xl mx-auto leading-relaxed">L2 Signals is our first live product. Beyond it we develop software, provide IT support, build algorithmic trading tools and advise on technology decisions. Pick a track below, or describe the problem and we will scope the simplest solution and quote it.</p>
+        <p className="text-xs sm:text-sm text-text-muted mt-2 sm:mt-3 max-w-2xl mx-auto leading-relaxed">L2 Signals Services is a software development company working in trading technology. We build custom software, provide IT support, develop algorithmic trading tools and advise on technology decisions. L2 Signals is our private XAU/USD product and proof of work. Pick a track below, or describe the problem and we will scope the simplest solution and quote it.</p>
         <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 justify-center mt-4 sm:mt-6">
           <Link href="/quote" className="btn-primary rounded-full px-6 py-2.5 text-xs w-full sm:w-auto">Get a custom quote →</Link>
           <a href="mailto:l2signalslab@gmail.com" className="btn-secondary rounded-full px-6 py-2.5 text-xs w-full sm:w-auto">Email us</a>

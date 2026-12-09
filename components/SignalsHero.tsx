@@ -79,7 +79,7 @@ export default function SignalsHero() {
 
           <p className="signals-kicker mt-8">
             <span className="signals-kicker__line" aria-hidden="true" />
-            A private trading technology product
+            L2 Signals · private XAU/USD research
           </p>
 
           <h1 className="signals-hero__title mt-5">

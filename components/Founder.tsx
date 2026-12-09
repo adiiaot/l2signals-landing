@@ -1,4 +1,4 @@
-import { BUSINESS } from '../data/business'
+import { BUSINESS, FOUNDER } from '../data/business'
 
 const CARD = { background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid var(--glass-border)' } as const
 const LINK = 'text-[11px] px-3 py-1.5 rounded-full border hover:border-accent-gold transition'
@@ -13,7 +13,7 @@ export default function Founder() {
             <div className="relative rounded-2xl overflow-hidden border" style={{ borderColor: 'var(--glass-border)' }}>
               <img
                 src="/images/founder-aot.jpg"
-                alt="AOT, founder and builder of L2 Signals Services"
+                alt={`${FOUNDER.name} (AOT), founder of L2 Signals Services`}
                 loading="lazy"
                 className="w-full h-[340px] sm:h-[420px] md:h-auto md:aspect-[4/5] object-cover object-top"
               />
@@ -22,26 +22,27 @@ export default function Founder() {
                 style={{ background: 'linear-gradient(180deg, transparent, rgba(8,12,18,0.88))' }}
               >
                 <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-accent-gold">Founder &amp; builder</p>
-                <p className="text-base font-bold text-white leading-tight">AOT</p>
+                <p className="text-base font-bold text-white leading-tight">{FOUNDER.name}</p>
+                <p className="text-[10px] text-white/75">Also known as {FOUNDER.alternateName}</p>
                 <p className="text-[10px] text-white/75">L2 Signals Services</p>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-2 mt-3">
-              <a href="https://www.linkedin.com/in/aotayo" target="_blank" rel="noopener" className={LINK} style={{ borderColor: 'var(--glass-border)' }}>LinkedIn</a>
-              <a href="https://x.com/aot_ayo" target="_blank" rel="noopener" className={LINK} style={{ borderColor: 'var(--glass-border)' }}>X — aot_ayo</a>
-              <a href="https://aot-network-portfolio.vercel.app/" target="_blank" rel="noopener" className={LINK} style={{ borderColor: 'var(--glass-border)' }}>Portfolio</a>
-              <a href="https://github.com/adiiaot" target="_blank" rel="noopener" className={LINK} style={{ borderColor: 'var(--glass-border)' }}>GitHub</a>
+              <a href={FOUNDER.linkedin} target="_blank" rel="noopener" className={LINK} style={{ borderColor: 'var(--glass-border)' }}>LinkedIn</a>
+              <a href={FOUNDER.x} target="_blank" rel="noopener" className={LINK} style={{ borderColor: 'var(--glass-border)' }}>X — aot_ayo</a>
+              <a href={FOUNDER.portfolio} target="_blank" rel="noopener" className={LINK} style={{ borderColor: 'var(--glass-border)' }}>Portfolio</a>
+              <a href={FOUNDER.github} target="_blank" rel="noopener" className={LINK} style={{ borderColor: 'var(--glass-border)' }}>GitHub</a>
             </div>
           </div>
 
           <div className="md:col-span-3">
-            <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-text-muted uppercase">Behind the business</p>
-            <h2 className="text-lg sm:text-xl font-bold text-text-primary mt-1 leading-tight">
-              GM, I&apos;m AOT.
-            </h2>
-            <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
-              I&apos;m a Cross-Asset Quant and Product Engineer building at the intersection of financial markets,
+              <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-text-muted uppercase">Founder · {FOUNDER.alternateName}</p>
+              <h2 className="text-lg sm:text-xl font-bold text-text-primary mt-1 leading-tight">
+                {FOUNDER.name}
+              </h2>
+              <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
+                I&apos;m AOT, a Cross-Asset Quant and Product Engineer building at the intersection of financial markets,
               software engineering, automation, and AI.
             </p>
             <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
