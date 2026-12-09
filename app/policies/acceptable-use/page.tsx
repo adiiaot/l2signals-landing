@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import PolicyShell from '../../../components/PolicyShell'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/policies/acceptable-use' },
   title: 'Acceptable Use Policy',
   description:
     'Rules for using L2 Signals, the private Telegram group and paid content: no sharing, resale or redistribution, no access-control bypass, no abuse and no misrepresentation.',

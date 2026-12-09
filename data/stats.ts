@@ -30,16 +30,18 @@ export const engineStats = {
   // 5-year run on broker M15/H1/H4/D1 candles (2022 → 2026), current validated
   // config (TP 3.0R, hold 3 trading days, mean-reversion book OFF — it was a
   // look-ahead artifact — DOWN correction, EMA-slope filter, macro-agreement gate
-  // on for the trend modules), scored the way the live ledger scores it: a full
-  // win pays the trade's own target rather than a fixed figure, and spread +
-  // slippage are deducted.
+  // on for the trend modules, TP-source filter ON), scored the way the live ledger
+  // scores it: a full win pays the trade's own target rather than a fixed figure,
+  // and spread + slippage are deducted.
   // Derived by `l2signal_web/scripts/e023-full-study.ts` on the look-ahead-fixed
-  // backtester. Restated 2026-12-02 after the look-ahead fix; the prior
-  // 4,749-trade / +875.4R study was inflated by that bug and is superseded.
+  // backtester. RESTATED 2026-12-09 with `ENABLE_TP_SOURCE_FILTER=true` (refuses
+  // setups whose target sits on a structural swing level) — never hand-typed.
+  // Superseded: 6,120 / 51.4% / +0.39R / PF 1.81 / +2,386R (2026-12-02, pre-TP-filter)
+  // and 4,749 / +875.4R (look-ahead bug).
   studyYears: 5.0,
-  studyTrades: 6120,
-  studyWR: 51.4,
-  studyAvgR: 0.39,
-  studyNetR: 2386,
-  studyPF: 1.81,
+  studyTrades: 4483,
+  studyWR: 50.8,
+  studyAvgR: 0.45,
+  studyNetR: 2031,
+  studyPF: 1.93,
 }

@@ -19,7 +19,7 @@ This repo is separate from `l2signal_web` (private dashboard / signal engine) an
 | Route | Purpose |
 | --- | --- |
 | `/` | Business homepage: hero, about, products, proof of work, how we work, roadmap, FAQ, founder, contact |
-| `/signals` | The private product: scope, live execution ledger, back-tested study, methodology, access terms, invite request |
+| `/signals` | The private product: system story, live execution ledger, back-tested study, methodology, access terms, invite request |
 | `/services` | Services tracks (Signals API, custom systems, apps, hire/partnership) |
 | `/quote` | Scoped quote request (email draft; no server-side payment) |
 | `/pay` | Checkout for an invited member: disclosure, mandatory consent, then the fee; Paystack / crypto / bank transfer |
@@ -35,6 +35,7 @@ This repo is separate from `l2signal_web` (private dashboard / signal engine) an
 | `/policies/acceptable-use` | Permitted use |
 | `/policies/refunds-and-cancellations` | Interim refund/cancellation process |
 | `/api/ledger` | Server-side proxy that reads the operator ledger; the browser never calls the private app origin |
+| `/robots.txt` | Public crawl rules; checkout and API routes are excluded |
 
 `/legal/terms`, `/legal/refunds`, `/legal/risk-disclosure` and the other `/legal/*` aliases
 redirect to the canonical routes in `next.config.js`. Do not duplicate the documents.
@@ -49,8 +50,8 @@ redirect to the canonical routes in `next.config.js`. Do not duplicate the docum
   the three consent statements are ticked. `data/business.ts` `OFFER` mirrors the checkout defaults
   for display; `l2signal_web` → `config/payments` is authoritative for the amount charged.
 - Results are data: wins, losses, unfilled setups and R. Never currency profit, never an income claim.
-  Label every figure: the 5.4-year study (4,749 trades, 52.1% WR, +0.18R, PF 1.39, costed payoff) is
-  **BACK-TESTED**; the execution ledger is **LIVE** and is not merged with it.
+  Label every figure: the 2022–2026 study (4,483 trades, 50.8% WR, +0.45R per trade, PF 1.93,
+  +2,031R net) is **BACK-TESTED**; the execution ledger is **LIVE** and is not merged with it.
 - Do not state a release date, broker, address or integration that is not verified. Product statuses
   are deliberately conservative (“in development” ≠ “available”).
 - **Registration is a verified fact** (business name registered with the CAC on 1 November 2026;
@@ -60,6 +61,18 @@ redirect to the canonical routes in `next.config.js`. Do not duplicate the docum
   licensing or regulatory status is published.
 - The execution ledger (`components/ProofSection.tsx`) reads `/api/ledger` and only shows realised R
   where the record supports it. Planned R is never substituted for realised R.
+
+## L2 Signals product-page experience
+
+`/signals` is composed as a product narrative: `SignalsHero` (an interactive, explicitly illustrative
+system diagram), `SignalsTechnology` (market context → rule evaluation → order plan), and `SignalsDesks`
+(intraday, swing and print-desk scope) lead into the existing live ledger, back-tested study, methodology,
+access and invitation sections. The diagram is decorative and does not request or imply live prices.
+
+The page reuses the site's existing Framer Motion dependency for restrained entrance/reveal transitions;
+its interactive stages are keyboard operable, and motion is disabled when `prefers-reduced-motion` is set.
+Its typography pairs Space Grotesk display headings with Inter body copy and JetBrains Mono system labels.
+No animation dependency, market-data integration, payment flow or public pricing/tier surface is added.
 
 ## Policy PDFs
 
@@ -134,10 +147,11 @@ Copy `.env.example` and set the values in Vercel. Required for real payments:
 - `PAYSTACK_SECRET_KEY` — server-only; online checkout stays hidden without a valid key.
 - `PAYSTACK_USD_ENABLED` — `true` charges USD, otherwise NGN.
 - `FIREBASE_CLIENT_EMAIL` / `FIREBASE_PRIVATE_KEY` — consent and payment records.
-- `L2_WEB_API_URL` (or `NEXT_PUBLIC_L2_WEB_API`) — web dashboard origin used for plan config and the
-  ledger proxy. If it is unset, `/api/ledger` returns `503 ledger_not_configured` rather than a
-  fabricated record.
-- `NEXT_PUBLIC_SITE_URL` — canonical origin, OG URLs and sitemap.
+- `L2_WEB_API_URL` — server-only operator origin used for plan config and the ledger proxy. It
+  defaults to `https://operator.l2signals.com`; if it is
+  unavailable, `/api/ledger` returns an honest unavailable response rather than a fabricated record.
+- `NEXT_PUBLIC_SITE_URL` — canonical origin, OG URLs, canonical tags, `robots.txt` and sitemap;
+  production is `https://l2signals.com`.
 - `NEXT_PUBLIC_TELEGRAM_BOT_URL` — optional bot deep link for identity.
 - `PAYMENTS_AUTO_VERIFY` — `false` by default; manual review.
 - `BOT_API_URL` / `PAYMENT_VERIFY_SECRET` — bot verify bridge, when enabled.
@@ -150,6 +164,7 @@ Copy `.env.example` and set the values in Vercel. Required for real payments:
 npm install --legacy-peer-deps
 npm run dev
 npx tsc --noEmit
+npm run check:site
 npx tsx scripts/check-consent.ts   # pure consent/version contract check
 npm run build
 ```
@@ -160,12 +175,21 @@ type checks. If ESLint is added, run it before shipping.
 ## Deploy
 
 1. Vercel → project → Settings → Environment Variables: add the values above.
-2. Deploy. Verify `/`, `/signals`, `/pay`, `/legal`, `/terms`, `/privacy`, `/policies`,
-   `/api/ledger` and a `/legal/*` redirect.
-3. Paystack dashboard → Webhook URL → `https://<domain>/api/pay/paystack/webhook`.
-4. `l2signal_web` → `/dashboard/payments` → **Payment page URL** → `https://<domain>/pay`.
-5. Bot env `PAY_PAGE_URL` → `https://<domain>/pay`.
-6. Custom domain: set `NEXT_PUBLIC_SITE_URL`, then repeat steps 3–5 for the new origin.
+2. Deploy. Verify `/`, `/signals`, `/pay`, `/legal`, `/terms`, `/privacy`, `/policies`, `/robots.txt`,
+   `/sitemap.xml`, `/api/ledger`, response security headers and a `/legal/*` redirect.
+3. Paystack dashboard → Webhook URL → `https://l2signals.com/api/pay/paystack/webhook`.
+4. `l2signal_web` → `/dashboard/payments` → **Payment page URL** → `https://l2signals.com/pay`.
+5. Bot env `PAY_PAGE_URL` → `https://l2signals.com/pay`.
+6. Custom domain: the landing domain is `https://l2signals.com`. Set `NEXT_PUBLIC_SITE_URL` and
+   server-only `L2_WEB_API_URL` in the landing Vercel project; set `PAY_PAGE_URL`, the dashboard
+   `checkoutUrl`, operator/app origins, CORS allowlists and Paystack webhook from
+   `docs/commercial-product-readiness/08_INFRASTRUCTURE_AND_HOSTING_PLAN.md` §0. DNS, TLS, redirects,
+   Vercel environment values and a live payment round-trip require production-console verification.
+
+The landing does not set authentication, advertising or analytics cookies and does not load optional
+tracking. Theme preference uses local storage; see `/privacy` §5. No cookie-consent banner is shown
+while there are no optional cookies to consent to. Security headers include CSP in report-only mode;
+review reports before considering enforcement.
 
 ## Known gaps
 

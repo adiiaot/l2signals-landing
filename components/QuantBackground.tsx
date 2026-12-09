@@ -193,7 +193,7 @@ export default function QuantBackground() {
             <span key={k} className="flex gap-8">
               <span>λ L2_SIGNALS · 3_STRATEGIES · PENDING_LIMIT_ENTRY · 1–2%_RISK</span>
               <span>EMA20 · ADX · RSI · ATR · 21:00_UTC_CLOSE</span>
-              <span>BACKTEST_6,120_TRADES · 51.4%_WR · +0.39R_AVG · LABELLED_SEPARATELY</span>
+              <span>BACKTEST_4,483_TRADES · 50.8%_WR · +0.45R_AVG · LABELLED_SEPARATELY</span>
               <span>DETERMINISTIC · MT5_FEED · LIVE_LEDGER</span>
             </span>
           ))}

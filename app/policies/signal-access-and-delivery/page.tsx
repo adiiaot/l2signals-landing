@@ -3,6 +3,7 @@ import PolicyShell from '../../../components/PolicyShell'
 import { POLICIES } from '../../../data/policies'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/policies/signal-access-and-delivery' },
   title: 'Signal Access & Delivery Policy',
   description: 'How L2 Signals members receive, interpret and execute signals — order types, the daily 21:00 UTC cutoff, position sizing, the 2% risk ceiling and official updates.',
 }

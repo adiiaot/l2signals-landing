@@ -57,8 +57,9 @@ const FAQS: { q: string; a: React.ReactNode; highlight?: boolean }[] = [
         It is a rules-based intraday XAU/USD engine using three complementary strategy modules — EMA bounce,
         opening-range breakout and trend continuation — with direction-aware routing. Each setup
         states one order type, market or pending, with the entry, stop, target and expiry. Trades run to the daily
-        close window at 21:00 UTC. A trend setup is refused when it would fight the daily trend. The five-year
-        broker-data study covered 6,120 executed trades at 51.4% WR and +0.39R per trade, with a full win credited
+        close window at 21:00 UTC. A trend setup is refused when it would fight the daily trend, and a setup whose
+        target sits on a far structural level is refused too. The five-year
+        broker-data study covered 4,483 executed trades at 50.8% WR and +0.45R per trade, with a full win credited
         its own target and costs deducted; that is a{' '}
         <span className="font-semibold text-text-primary">back-test</span>, not a live result and not a promise.
       </>

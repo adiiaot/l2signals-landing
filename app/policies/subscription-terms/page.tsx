@@ -3,6 +3,7 @@ import PolicyShell from '../../../components/PolicyShell'
 import { POLICIES } from '../../../data/policies'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/policies/subscription-terms' },
   title: 'Subscription Terms & Conditions',
   description: 'Tiers, access periods, payment methods, activation, the calendar-month performance cycle, renewal, cancellation and refunds for invited L2 Signals members.',
 }
@@ -39,7 +40,7 @@ export default function SubscriptionTermsPage() {
         <h2 className="text-sm font-bold text-text-primary">3. Tiers and what each one includes</h2>
         <p>Access is sold in three tiers. The tier is chosen on the payment page and determines the volume of signals and the tools available to the member. It does not change the instrument, the strategy rules, the analysis behind a signal or its direction: a Lite and a Pro member are shown the same analysis of the same setup, and the difference is how many setups they receive and what they can do with them.</p>
         <p className="mt-2"><strong>Lite</strong> — the signal feed, capped at two intraday signals a day; access to the private Telegram group; the public performance record.</p>
-        <p className="mt-2"><strong>Standard</strong> — up to eight intraday signals a day; two swing setups a month; two print-desk predictions a month; prop-firm account management; the sizing and risk calculator; the official historical records.</p>
+        <p className="mt-2"><strong>Standard</strong> — up to five intraday signals a day; two swing setups a month; two print-desk predictions a month; prop-firm account management; the sizing and risk calculator; the official historical records.</p>
         <p className="mt-2"><strong>Pro</strong> — unlimited intraday, swing and print-desk access; a personal dashboard; editable personal records; a trade journal with R:R tracking; personal metrics and analytics.</p>
         <p className="mt-2">Delivery is a single private group shared by every tier. Anything published there is available to all tiers, including Lite, and no tier receives information that another tier is prevented from seeing. Tier-specific volume and tools are delivered through the L2 application, not through the group.</p>
         <p className="mt-2">A member may move to a higher tier at any time. The change is priced at the list rate for the new tier, less a credit for the unused days of the current period at the current rate, and a new period begins; a rate granted by an access code is not carried across an upgrade. Moving to a lower tier takes effect at renewal. Where L2 Signals issues an access code, the code carries the tier, rate and duration it was issued for, and the tier follows from the price.</p>
@@ -116,6 +117,7 @@ export default function SubscriptionTermsPage() {
       <section>
         <h2 className="text-sm font-bold text-text-primary">14. Refunds and service extensions</h2>
         <p>Requests for a refund are reviewed individually under the Refunds &amp; Cancellations policy. A duplicate or erroneous payment is corrected once verified, and nothing in these terms excludes a consumer right that cannot lawfully be excluded. The founding-member extension is a separate programme benefit and is not a monetary refund; it does not reimburse personal trading losses, broker fees, spreads or commissions.</p>
+
       </section>
 
       <section>

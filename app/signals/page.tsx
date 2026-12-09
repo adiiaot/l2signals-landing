@@ -1,57 +1,29 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import SignalsHero from '@/components/SignalsHero'
+import SignalsTechnology from '@/components/SignalsTechnology'
+import SignalsDesks from '@/components/SignalsDesks'
 import SignalsSpotlight from '@/components/SignalsSpotlight'
 import ProofSection from '@/components/ProofSection'
 import BacktestStudy from '@/components/BacktestStudy'
 import Methodology from '@/components/Methodology'
 import HowItWorks from '@/components/HowItWorks'
 import Pricing from '@/components/Pricing'
-import { BUSINESS, POSITIONING, RISK_NOTICE } from '@/data/business'
+import { BUSINESS, RISK_NOTICE } from '@/data/business'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/signals' },
   title: 'L2 Signals — private, by invitation',
   description:
-    'L2 Signals is a private product of L2 Signals Services: rule-based intraday XAU/USD setups delivered to invited members, with a published execution ledger and a back-tested study. Access is by invitation.',
+    'L2 Signals is a private product of L2 Signals Services: systematic XAU/USD research across intraday and swing desks, plus a pre-release macro research desk. Live execution records and back-tested studies are labelled separately. Access is by invitation.',
 }
 
 export default function SignalsPage() {
   return (
-    <div className="space-y-2">
-      <section className="max-w-6xl mx-auto px-4 pt-8 pb-2">
-        <div className="card text-center">
-          <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">
-            A private product of {BUSINESS.name} · by invitation
-          </p>
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mt-2 leading-tight">
-            L2 Signals — the engine the business built, run as proof of work.
-          </h1>
-          <p className="text-xs sm:text-sm text-text-muted mt-3 max-w-2xl mx-auto leading-relaxed">{POSITIONING}</p>
-
-          <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-2 mt-5">
-            <Link href="/" className="btn-secondary rounded-full px-5 py-2.5 text-xs justify-center">
-              ← Back to the business
-            </Link>
-            <Link href="#proof" className="btn-secondary rounded-full px-5 py-2.5 text-xs justify-center">
-              The ledger
-            </Link>
-            <Link href="#backtest" className="btn-secondary rounded-full px-5 py-2.5 text-xs justify-center">
-              The back-test
-            </Link>
-            <a
-              href={`mailto:${BUSINESS.email}?subject=L2%20Signals%20invitation%20request`}
-              className="btn-primary rounded-full px-5 py-2.5 text-xs justify-center break-all"
-            >
-              Request an invite
-            </a>
-          </div>
-
-          <p className="text-[10px] text-text-muted mt-3">
-            Nothing here is financial advice or a promise of profit. Results are shown as data: wins, losses,
-            unfilled setups and R — labelled LIVE or BACK-TESTED.
-          </p>
-        </div>
-      </section>
-
+    <div className="signals-page">
+      <SignalsHero />
+      <SignalsTechnology />
+      <SignalsDesks />
       <SignalsSpotlight />
       <ProofSection />
       <BacktestStudy />

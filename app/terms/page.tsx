@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { BUSINESS, REGISTRATION } from '@/data/business'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms' },
   title: 'Terms of Service',
   description:
     'The agreement between you and L2 Signals Services: products and availability, subscriptions and payments, permitted use, intellectual property, liability, termination, complaints and governing law.',

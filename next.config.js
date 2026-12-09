@@ -1,7 +1,42 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: { unoptimized: true },
-  experimental: { serverActions: { allowedOrigins: ['*'] } },
+  poweredByHeader: false,
+  experimental: { serverActions: { allowedOrigins: ['l2signals.com'] } },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          // Start in report-only mode so payment/provider and framework needs can
+          // be observed before any enforcing policy is considered.
+          {
+            key: 'Content-Security-Policy-Report-Only',
+            value: [
+              "default-src 'self'",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "frame-ancestors 'none'",
+              "form-action 'self' https://*.paystack.com",
+              "script-src 'self' 'unsafe-inline' https://*.paystack.com",
+              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+              "font-src 'self' https://fonts.gstatic.com data:",
+              "img-src 'self' data: blob:",
+              "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss://*.firebaseio.com",
+              "frame-src https://*.paystack.com",
+            ].join('; '),
+          },
+          // This applies to the apex only. Do not add includeSubDomains until
+          // operator.* and app.* HTTPS certificates are independently verified.
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
+        ],
+      },
+    ]
+  },
   /**
    * The legal documents live at their canonical routes (`/terms`, `/policies/*`).
    * These aliases give the requested `/legal/*` address surface without

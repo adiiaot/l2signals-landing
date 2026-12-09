@@ -3,6 +3,7 @@ import PolicyShell from '../../../components/PolicyShell'
 import { POLICIES } from '../../../data/policies'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/policies/trading-risk-disclosure' },
   title: 'Trading Risk Disclosure',
   description: 'The principal risks of trading with L2 Signals: risk of loss, leverage and margin, broker execution, news events, position sizing and individual responsibility.',
 }

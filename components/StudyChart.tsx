@@ -11,7 +11,7 @@ export type StudyPoint = { label: string; netR: number; cumulativeR: number }
  *
  * Two panels, each with its own scale and its own label — one period at a time,
  * then the same numbers accumulated. They are deliberately NOT one chart with a
- * shared axis: a 296R period and a 2,386R total cannot share a scale without
+ * shared axis: a 188R period and a 2,031R total cannot share a scale without
  * making the bars look like noise, and two scales on one axis is how a chart
  * lies without a single false number in it.
  *

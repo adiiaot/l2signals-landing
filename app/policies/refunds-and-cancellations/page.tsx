@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import PolicyShell from '../../../components/PolicyShell'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/policies/refunds-and-cancellations' },
   title: 'Refunds & Cancellations',
   description:
     'How to cancel an L2 Signals subscription, when access ends, how failed and duplicate payments are handled, and the current position on refunds.',

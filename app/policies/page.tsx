@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { POLICIES, POLICY_TAGLINE, POLICY_VERSION, POLICY_EFFECTIVE } from '../../data/policies'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/policies' },
   title: 'Policies & Member Documents',
   description: 'The L2 Signals member framework: subscription terms, signal access & delivery, performance measurement, founding members programme, extension policy, acceptable use, refunds and trading risk disclosure.',
 }

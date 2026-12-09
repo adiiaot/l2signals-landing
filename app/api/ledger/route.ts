@@ -8,8 +8,8 @@ import { NextResponse } from 'next/server'
  * network traffic. This route reads the ledger server-side and returns only the
  * trades, so the browser never talks to the private app.
  *
- * The origin is configuration, not a hardcoded default: set `L2_WEB_API_URL`
- * (server-side) or `NEXT_PUBLIC_L2_WEB_API` in the Vercel project.
+ * The origin is server-only configuration. Set `L2_WEB_API_URL` in the Vercel
+ * project; the operator host is the safe production fallback.
  */
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -17,7 +17,7 @@ export const revalidate = 0
 const ALLOWED_ACCOUNTS = new Set(['demo', 'prop'])
 
 function origin(): string | null {
-  const raw = process.env.L2_WEB_API_URL || process.env.NEXT_PUBLIC_L2_WEB_API || ''
+  const raw = process.env.L2_WEB_API_URL || 'https://operator.l2signals.com'
   const trimmed = raw.trim().replace(/\/$/, '')
   if (!trimmed) return null
   try {

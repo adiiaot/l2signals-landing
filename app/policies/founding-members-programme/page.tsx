@@ -3,6 +3,7 @@ import PolicyShell from '../../../components/PolicyShell'
 import { POLICIES } from '../../../data/policies'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/policies/founding-members-programme' },
   title: 'Founding Members Programme',
   description: 'The L2 Signals Founding Members Programme: an invitation-based membership for a limited group, with the access route, fee display and the performance-based extension rules.',
 }

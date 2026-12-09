@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { TELEGRAM_SUPPORT_URL } from '@/lib/payments/links'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/services' },
   title: 'Services — Signals API, trading systems & apps',
   description:
     'Signals API access, custom trading systems, business websites and mobile apps. Scoped and quoted per project by L2 Signals Services. Plus hire and partnerships.',

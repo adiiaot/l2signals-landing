@@ -8,27 +8,27 @@ const CARD = { background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid
 // OWN target (TP 3.0R). Trend book only — the mean-reversion book was removed on
 // 2026-12-02 because its measured edge turned out to be a look-ahead artifact.
 const YEARS = [
-  { y: '2022', n: '1,142', wr: '51.9%', pf: '1.98', r: '+0.46', net: '+531R' },
-  { y: '2023', n: '1,231', wr: '48.0%', pf: '1.47', r: '+0.24', net: '+296R' },
-  { y: '2024', n: '1,318', wr: '50.9%', pf: '1.71', r: '+0.35', net: '+459R' },
-  { y: '2025', n: '1,385', wr: '52.5%', pf: '1.88', r: '+0.42', net: '+577R' },
-  { y: '2026', n: '1,044', wr: '54.1%', pf: '2.12', r: '+0.50', net: '+523R' },
+  { y: '2022', n: '857', wr: '51.2%', pf: '2.06', r: '+0.51', net: '+438R' },
+  { y: '2023', n: '901', wr: '44.3%', pf: '1.38', r: '+0.21', net: '+188R' },
+  { y: '2024', n: '958', wr: '54.3%', pf: '2.14', r: '+0.52', net: '+496R' },
+  { y: '2025', n: '1,026', wr: '49.6%', pf: '1.89', r: '+0.45', net: '+457R' },
+  { y: '2026', n: '741', wr: '55.3%', pf: '2.41', r: '+0.61', net: '+452R' },
 ]
 
 // Same figures as the table above, cumulative, for the chart. Kept beside the
 // table rather than derived from it so a typo in one is visible in the other.
 const STUDY_POINTS = [
-  { label: '’22', netR: 531, cumulativeR: 531 },
-  { label: '’23', netR: 296, cumulativeR: 827 },
-  { label: '’24', netR: 459, cumulativeR: 1286 },
-  { label: '’25', netR: 577, cumulativeR: 1863 },
-  { label: '’26', netR: 523, cumulativeR: 2386 },
+  { label: '’22', netR: 438, cumulativeR: 438 },
+  { label: '’23', netR: 188, cumulativeR: 626 },
+  { label: '’24', netR: 496, cumulativeR: 1122 },
+  { label: '’25', netR: 457, cumulativeR: 1579 },
+  { label: '’26', netR: 452, cumulativeR: 2031 },
 ]
 
 const POOLED = [
-  { k: '6,120', label: 'trades studied' },
-  { k: '51.4%', label: 'win rate on decided' },
-  { k: '+0.39R', label: 'per trade' },
+  { k: '4,483', label: 'trades studied' },
+  { k: '50.8%', label: 'win rate on decided' },
+  { k: '+0.45R', label: 'per trade' },
   { k: '5 yrs', label: '2022 → 2026' },
 ]
 
@@ -134,10 +134,10 @@ export default function BacktestStudy() {
         </div>
 
         <p className="text-[10px] text-text-muted mt-3 leading-relaxed">
-          The measured record is 51.4% WR, +0.39R per trade and PF 1.81; no single break-even win rate is quoted
-          because targets and realized outcomes vary. The bad stretches are long — the deepest drawdown was 68R in
-          2025 and the longest run of losses was 56 trades — and all five years still finished
-          positive in this historical sample, with 49 of 59 months positive. That does not remove drawdown risk: position size determines the actual
+          The measured record is 50.8% WR, +0.45R per trade and PF 1.93; no single break-even win rate is quoted
+          because targets and realized outcomes vary. The bad stretches are long — the deepest drawdown was 46R and
+          the longest run of losses was 39 trades — and all five years still finished
+          positive in this historical sample, with 50 of 59 months positive. That does not remove drawdown risk: position size determines the actual
           account impact. The operating shape is long flat stretches, small average gains, and a drawdown deep enough
           to matter. The data is native
           history from a demo broker server — real bars and real cadence, but not an audited statement, and it has

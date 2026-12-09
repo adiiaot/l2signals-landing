@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { BUSINESS } from '@/data/business'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy' },
   title: 'Privacy Policy',
   description:
     'What personal data L2 Signals Services collects, why it is processed, which processors are involved, how long it is kept, how it is protected and how to exercise your rights.',
@@ -166,10 +167,13 @@ export default function PrivacyPage() {
       <section>
         <h2 className="text-sm font-bold text-text-primary">5. Cookies and local storage</h2>
         <p>
-          The website uses local storage for preferences such as the light or dark theme. We do not set
-          advertising cookies or sell audience data. Server logs and rate-limit counters are used for security
-          and reliability. If analytics or additional cookies are introduced, this policy and any required
-          consent control will be updated before they are used.
+          This website does not currently set authentication, advertising or analytics cookies and does not
+          load analytics or advertising pixels. It stores display preferences, such as the light or dark theme,
+          in your browser&apos;s local storage. Payment-consent evidence is stored server-side; it is not a browser
+          cookie. When you leave this site for a payment provider, that provider may use its own storage under
+          its privacy terms. Because this site does not use optional cookies, it does not show a cookie-consent
+          banner. If optional analytics or cookies are introduced, this policy and any required consent control
+          will be updated before they are used.
         </p>
       </section>
 

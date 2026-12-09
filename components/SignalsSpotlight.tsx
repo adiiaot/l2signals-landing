@@ -13,13 +13,13 @@ const SIGNAL_FIELDS = [
 
 const FACTS = [
   {
-    k: '6,120',
+    k: '4,483',
     label: 'trades in a five-year study',
-    d: '51.4% WR · +0.39R per trade · PF 1.81 across 2022–2026. BACK-TESTED on broker data — not a live result and not a promise.',
+    d: '50.8% WR · +0.45R per trade · PF 1.93 across 2022–2026. BACK-TESTED on broker data — not a live result and not a promise.',
     tag: 'BACK-TESTED',
   },
-  { k: '21:00 UTC', label: 'daily close', d: 'Open trades exit and unfilled pendings cancel by the end of the trading day.', tag: '' },
-  { k: 'XAU/USD', label: 'one instrument', d: 'Intraday gold setups only — no managed accounts, no copy trading, no account access.', tag: '' },
+  { k: '21:00 UTC', label: 'intraday cutoff', d: 'Intraday trades exit and unfilled orders expire by the end of the trading day.', tag: '' },
+  { k: 'XAU/USD', label: 'one instrument', d: 'Three distinct research desks, each with its own horizon and evidence state.', tag: '' },
 ]
 
 export default function SignalsSpotlight() {
@@ -32,15 +32,15 @@ export default function SignalsSpotlight() {
           </p>
           <h2 className="text-lg sm:text-xl font-bold mt-1">L2 Signals — private trade setups, shared with invited members</h2>
           <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
-            L2 Signals is the signal engine the business built and runs. Rule-based intraday XAU/USD setups are
-            shared with invited members in a private group. The engine decides from predefined conditions — not
-            discretion, not a hunch. Each setup is published with the information needed to execute it, and the
-            daily close window is stated up front.
+            The Intraday desk is the signal engine the business built and runs. It evaluates rule-based XAU/USD
+            setups and publishes explicit order levels. The wider system also has a slower Swing desk and a
+            pre-release Print research desk; each uses a different clock and carries its own evidence status.
           </p>
           <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
             Membership is access to a private service. It is not a managed account, a copy-trading product or a
             transfer of the software, and it is not offered to the public. You place the orders, choose the size
-            and keep control of your funds.
+            and keep control of your funds. The written access terms define what membership includes; this
+            product overview does not imply that every research desk is part of every access period.
           </p>
 
           <div className="grid gap-2 sm:grid-cols-2 mt-4">

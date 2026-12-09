@@ -28,7 +28,7 @@ export const TIER_META: Record<TierId, { label: string; blurb: string; features:
     label: 'Standard',
     blurb: 'The desk, with the tools.',
     features: [
-      '8 intraday signals a day',
+      '5 intraday signals a day',
       '2 swing setups a month',
       '2 print-desk predictions a month',
       'Prop-firm account management',

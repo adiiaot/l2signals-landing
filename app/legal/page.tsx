@@ -12,6 +12,7 @@ import {
 import { BUSINESS, REGISTRATION, RESPONSIBILITIES, RISK_NOTICE, registrationLine } from '@/data/business'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/legal' },
   title: 'Legal & Trust Centre',
   description:
     'Every L2 Signals Services legal document in one place: Terms of Service, Privacy Policy, Trading Risk Disclosure, Subscription Terms, Performance Measurement, Signal Access & Delivery, Acceptable Use, Refunds, the Founding Members Programme and the Extension Policy.',

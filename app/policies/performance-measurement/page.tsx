@@ -3,6 +3,7 @@ import PolicyShell from '../../../components/PolicyShell'
 import { POLICIES } from '../../../data/policies'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/policies/performance-measurement' },
   title: 'Performance Measurement Policy',
   description: 'How L2 Signals records official signal outcomes, calculates calendar-month net R in WAT (UTC+1), and determines founding-member extension eligibility.',
 }

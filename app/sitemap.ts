@@ -1,13 +1,10 @@
 import type { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/site'
 
 /**
  * Sitemap derives from NEXT_PUBLIC_SITE_URL so a domain switch needs no code edit.
  * Payment pages are deliberately excluded — they are transactional, not content.
  */
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://l2signals-landing.vercel.app'
-).replace(/\/$/, '')
-
 const ROUTES: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly' }[] = [
   { path: '', priority: 1, changeFrequency: 'weekly' },
   { path: '/signals', priority: 0.8, changeFrequency: 'weekly' },
@@ -30,7 +27,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: 'weekly' | 'mon
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
   return ROUTES.map((route) => ({
-    url: `${SITE_URL}${route.path}`,
+    url: route.path ? `${SITE_URL}${route.path}` : SITE_URL,
     lastModified: now,
     changeFrequency: route.changeFrequency,
     priority: route.priority,

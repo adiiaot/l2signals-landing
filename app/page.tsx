@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Hero from '../components/Hero'
 import DeskSection from '../components/DeskSection'
 import AboutBusiness from '../components/AboutBusiness'
@@ -9,6 +10,10 @@ import FAQ from '../components/FAQ'
 import Founder from '../components/Founder'
 import Link from 'next/link'
 import { BUSINESS } from '../data/business'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
 
 export default function Page() {
   return (
