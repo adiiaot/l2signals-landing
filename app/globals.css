@@ -203,6 +203,143 @@ body::before {
 @media (max-width: 768px) { .card { @apply p-4; } }
 
 /* ---------------------------------------------------------------------------
+ * Shared editorial system for the business site
+ *
+ * /signals has the richer product-specific story below. The rest of the public
+ * site uses the same quieter language: solid surfaces, readable type, a deep
+ * green-black canvas and one restrained accent. Forms, legal documents and the
+ * business homepage retain their own content and behavior.
+ * ------------------------------------------------------------------------- */
+.site-main {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 64px);
+  background:
+    radial-gradient(ellipse at 86% 0%, rgb(var(--accent-gold-rgb) / 0.075), transparent 38rem),
+    linear-gradient(180deg, rgb(var(--surface-rgb)), rgb(var(--surface-raised-rgb) / 0.38) 46%, rgb(var(--surface-rgb)));
+}
+
+.site-main > :not(.signals-page) { position: relative; }
+
+.site-main > :not(.signals-page) .card,
+.site-main > :not(.signals-page) .card-glow {
+  background: rgb(var(--surface-raised-rgb) / 0.96);
+  border: 1px solid rgb(var(--text-primary-rgb) / 0.09);
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.site-main > :not(.signals-page) .card::before,
+.site-main > :not(.signals-page) .card-glow::before { display: none; }
+
+.site-main > :not(.signals-page) .card:hover {
+  border-color: rgb(var(--accent-gold-rgb) / 0.25);
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.18);
+}
+
+.site-main > :not(.signals-page) h1,
+.site-main > :not(.signals-page) h2,
+.site-main > :not(.signals-page) h3 {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.editorial-page h1 {
+  font-size: clamp(2rem, 4.5vw, 3.35rem);
+  font-weight: 550;
+  line-height: 1.04;
+}
+
+.editorial-page > .card:first-child {
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.editorial-page .btn {
+  min-height: 44px;
+  font-size: 0.8rem;
+  letter-spacing: 0.005em;
+}
+
+.editorial-page--policy .policy-layout > .card {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.editorial-page--policy #legal-body .prose {
+  font-size: 0.9rem;
+  line-height: 1.78;
+}
+
+.editorial-page--policy #legal-body .prose h2 {
+  font-size: 1.06rem;
+  line-height: 1.35;
+  margin-top: 1.75rem;
+}
+
+.editorial-page--policy #legal-body .prose p,
+.editorial-page--policy #legal-body .prose li { max-width: 74ch; }
+
+.site-header {
+  background: rgb(var(--surface-raised-rgb) / 0.9);
+  border-color: var(--glass-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.site-nav-link:hover,
+.site-nav-link:focus-visible {
+  color: rgb(var(--text-primary-rgb));
+  background: rgb(var(--accent-gold-rgb) / 0.08);
+}
+
+.site-header__cta {
+  color: #fff;
+  background: var(--accent-gold);
+}
+
+.site-header__cta:hover { background: rgb(var(--accent-gold-hover-rgb)); }
+
+.site-footer {
+  background: rgb(var(--surface-rgb));
+}
+
+.site-footer > div:first-child {
+  padding-top: clamp(3rem, 7vw, 5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.site-footer a:focus-visible,
+.site-main a:focus-visible,
+.site-main button:focus-visible {
+  outline: 2px solid rgb(var(--accent-gold-rgb));
+  outline-offset: 3px;
+}
+
+.site-main input,
+.site-main select,
+.site-main textarea {
+  color: rgb(var(--text-primary-rgb));
+  background-color: rgb(var(--surface-overlay-rgb));
+  border-color: rgb(var(--text-primary-rgb) / 0.14);
+  border-radius: 12px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.site-main input:focus,
+.site-main select:focus,
+.site-main textarea:focus {
+  border-color: rgb(var(--accent-gold-rgb) / 0.72);
+  outline: 2px solid rgb(var(--accent-gold-rgb) / 0.2);
+  outline-offset: 1px;
+}
+
+@media (max-width: 640px) {
+  .editorial-page h1 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .site-main > :not(.signals-page) .card,
+  .site-main > :not(.signals-page) .card-glow { border-radius: 17px; }
+}
+
+/* ---------------------------------------------------------------------------
  * Metallic headline text (2026-11-19)
  *
  * The hero is one statement in two halves — "Bring the problem." / "We build
@@ -387,7 +524,7 @@ body::before {
 }
 
 .signals-hero {
-  min-height: min(820px, calc(100svh - 56px));
+  min-height: min(820px, calc(100svh - 64px));
   background:
     radial-gradient(ellipse at 68% 42%, rgba(35, 122, 91, 0.18), transparent 42%),
     linear-gradient(132deg, #090d0d 0%, #101a18 54%, #0b1112 100%);

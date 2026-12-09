@@ -55,7 +55,7 @@ function QuoteInner() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4 sm:space-y-6">
+    <div className="editorial-page max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4 sm:space-y-6">
       <div className="card text-center">
         <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Custom quote • Aiming to reply within one business day</p>
         <h1 className="text-xl sm:text-2xl font-bold mt-2 leading-tight">Get a quote — email us</h1>

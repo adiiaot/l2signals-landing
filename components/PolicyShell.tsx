@@ -38,7 +38,7 @@ export default function PolicyShell({
     : []
 
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
+    <div className="editorial-page editorial-page--policy max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
       <div className="mb-3 text-[11px] no-print">
         <Link href="/legal" className="text-text-muted hover:text-accent-gold">
           ← All legal &amp; policy documents

@@ -24,7 +24,7 @@ const ORDER: LegalCategory[] = ['core', 'trading', 'subscription', 'programme']
 
 export default function LegalPage() {
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-10 space-y-4">
+    <div className="editorial-page max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-10 space-y-4">
       <div className="card">
         <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">
           L2 Signals Services — Legal &amp; trust centre

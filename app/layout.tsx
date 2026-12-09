@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}>
           <JsonLd data={SITE_STRUCTURED_DATA} />
           <Navbar />
-          <main>{children}</main>
+          <main className="site-main">{children}</main>
           <Footer />
           <MobileStickyCTA />
         </ThemeProvider>

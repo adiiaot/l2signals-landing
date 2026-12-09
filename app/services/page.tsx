@@ -13,7 +13,7 @@ const cardStyle = { background: 'rgb(var(--surface-overlay-rgb))', border: '1px 
 
 export default function ServicesPage() {
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4 sm:space-y-6">
+    <div className="editorial-page max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4 sm:space-y-6">
       {/* Hero */}
       <div className="card text-center">
         <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Services • Contact for a custom quote</p>

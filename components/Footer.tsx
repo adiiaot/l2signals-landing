@@ -7,7 +7,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t mt-16" style={{ borderColor: 'var(--glass-border)', background: 'var(--glass-bg)' }}>
+    <footer className="site-footer border-t mt-16" style={{ borderColor: 'var(--glass-border)' }}>
       <div className="max-w-6xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-6 text-sm">
         <div className="space-y-3 sm:col-span-2">
           <div className="flex items-center gap-3">

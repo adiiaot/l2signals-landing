@@ -57,37 +57,37 @@ export default function Navbar() {
   }
   return (
     <>
-      <header className="sticky top-0 z-50 border-b backdrop-blur-xl shadow-sm" style={{ background: 'rgb(var(--surface-raised-rgb))', borderColor: 'var(--glass-border)' }}>
-        <div className="max-w-6xl mx-auto px-4 h-[56px] flex items-center justify-between gap-4">
+      <header className="site-header sticky top-0 z-50 border-b backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
           <a href="/" className="flex items-center gap-2.5">
-            <img src="/images/l2signals_logo.jpg" alt="L2 Signals Services" className="w-8 h-8 rounded-lg object-cover border" style={{ borderColor: 'var(--glass-border)' }} />
+            <img src="/images/l2signals_logo.jpg" alt="L2 Signals Services" className="w-9 h-9 rounded-xl object-cover border" style={{ borderColor: 'var(--glass-border)' }} />
             <div className="leading-tight">
-              <p className="text-[13px] font-bold tracking-tight text-accent-gold">L2 Signals Services</p>
-              <p className="text-[9px] tracking-[0.16em] text-text-muted uppercase">Software Development</p>
+              <p className="text-sm font-semibold tracking-tight text-text-primary">L2 Signals Services</p>
+              <p className="text-[9px] tracking-[0.16em] text-text-muted uppercase">Software · Trading Technology</p>
             </div>
           </a>
-          <nav className="hidden lg:flex items-center gap-0.5">
+          <nav className="hidden lg:flex items-center gap-1">
             {LINKS.map(l => (
               l.href.startsWith('/') ? (
-                <a key={l.href} href={l.href} className="px-3 py-1.5 rounded-full text-[11px] font-medium text-text-secondary hover:text-text-primary hover:bg-surface-overlay transition">{l.label}</a>
+                <a key={l.href} href={l.href} className="site-nav-link px-3 py-2 rounded-full text-xs font-medium text-text-secondary transition">{l.label}</a>
               ) : (
-                <button key={l.href} onClick={() => scrollTo(l.href)} className="px-3 py-1.5 rounded-full text-[11px] font-medium text-text-secondary hover:text-text-primary hover:bg-surface-overlay transition">{l.label}</button>
+                <button key={l.href} onClick={() => scrollTo(l.href)} className="site-nav-link px-3 py-2 rounded-full text-xs font-medium text-text-secondary transition">{l.label}</button>
               )
             ))}
           </nav>
           <div className="flex items-center gap-1.5">
-            <a href="https://t.me/l2signals" target="_blank" rel="noopener" className="hidden sm:inline-flex items-center gap-1.5 bg-accent-gold text-white text-[11px] font-semibold px-3.5 py-1.5 rounded-full hover:opacity-90 transition">
-              Public channel
+            <a href="https://t.me/l2signals" target="_blank" rel="noopener" className="site-header__cta hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition">
+              Follow updates
             </a>
             <button
               aria-label="Toggle theme"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="w-8 h-8 rounded-lg flex items-center justify-center border"
+              className="w-9 h-9 rounded-xl flex items-center justify-center border transition-colors"
               style={{ background: 'rgb(var(--surface-overlay-rgb))', borderColor: 'var(--glass-border)' }}
             >
               {mounted && theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
-            <button onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-nav" className="lg:hidden w-8 h-8 rounded-lg flex items-center justify-center border" style={{ background: 'rgb(var(--surface-overlay-rgb))', borderColor: 'var(--glass-border)' }}>
+            <button onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-nav" className="lg:hidden w-9 h-9 rounded-xl flex items-center justify-center border" style={{ background: 'rgb(var(--surface-overlay-rgb))', borderColor: 'var(--glass-border)' }}>
               {open ? <X className="w-3.5 h-3.5" /> : <Menu className="w-3.5 h-3.5" />}
             </button>
           </div>
@@ -112,7 +112,7 @@ export default function Navbar() {
               className="fixed right-0 top-0 h-full w-[85vw] max-w-[300px] z-50 lg:hidden flex flex-col"
               style={{ background: 'rgb(var(--surface-raised-rgb))', borderLeft: '1px solid var(--glass-border)' }}
             >
-              <div className="h-[56px] flex items-center justify-between px-4 border-b" style={{ borderColor: 'var(--glass-border)' }}>
+              <div className="h-16 flex items-center justify-between px-4 border-b" style={{ borderColor: 'var(--glass-border)' }}>
                 <span className="text-sm font-bold">L2 Signals Services</span>
                 <button onClick={() => setOpen(false)} autoFocus aria-label="Close menu" className="w-8 h-8 rounded-lg border flex items-center justify-center" style={{ borderColor: 'var(--glass-border)' }}>
                   <X className="w-4 h-4" />

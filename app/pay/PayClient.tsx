@@ -384,7 +384,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
   // ── States that replace the whole form ────────────────────────────────────
   if (returnState === 'checking') {
     return (
-      <div className="max-w-2xl mx-auto px-3 sm:px-4 py-10">
+      <div className="editorial-page max-w-2xl mx-auto px-3 sm:px-4 py-10">
         <div className="card text-center">
           <p className="text-[11px] tracking-[0.16em] text-accent-gold uppercase">Confirming payment</p>
           <h1 className="text-lg sm:text-xl font-bold mt-2">Checking your charge with Paystack…</h1>
@@ -415,7 +415,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
     )}`
 
     return (
-      <div className="max-w-2xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4">
+      <div className="editorial-page max-w-2xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4">
         <div className="card-glow text-center">
           <p className="text-[11px] tracking-[0.16em] text-accent-gold uppercase">
             {done.channel === 'online' ? 'Payment verified' : 'Payment submitted'}
@@ -574,7 +574,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
 
   if (tabs.length === 0) {
     return (
-      <div className="max-w-2xl mx-auto px-3 sm:px-4 py-10">
+      <div className="editorial-page max-w-2xl mx-auto px-3 sm:px-4 py-10">
         <div className="card text-center">
           <p className="text-[11px] tracking-[0.16em] text-accent-gold uppercase">Checkout</p>
           <h1 className="text-lg sm:text-xl font-bold mt-2">Payments are being set up</h1>
@@ -601,7 +601,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4">
+    <div className="editorial-page max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4">
       {/* Tier + period */}
       <div className="card">
         <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Choose your tier</p>

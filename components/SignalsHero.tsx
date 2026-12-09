@@ -60,7 +60,7 @@ export default function SignalsHero() {
   }
 
   return (
-    <section id="signals-top" className="signals-hero relative isolate overflow-hidden scroll-mt-14">
+    <section id="signals-top" className="signals-hero relative isolate overflow-hidden scroll-mt-16">
       <div className="signals-hero__grid absolute inset-0" aria-hidden="true" />
       <div className="signals-hero__light signals-hero__light--left" aria-hidden="true" />
       <div className="signals-hero__light signals-hero__light--right" aria-hidden="true" />

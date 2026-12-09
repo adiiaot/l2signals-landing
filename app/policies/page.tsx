@@ -21,7 +21,7 @@ const FACTS = [
 
 export default function PoliciesPage() {
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4 sm:space-y-6">
+    <div className="editorial-page max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4 sm:space-y-6">
       <div className="card text-center">
         <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">L2 Signals · Member Documents</p>
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mt-2 leading-tight">Policies &amp; Member Documents</h1>
