@@ -62,7 +62,7 @@ export default function QuantBackground() {
       <div className="absolute inset-0" style={{ background: 'radial-gradient(900px 500px at 18% 8%, rgba(0,201,120,0.14), transparent 62%), radial-gradient(700px 400px at 88% 22%, rgba(0,201,120,0.08), transparent 60%)' }} />
       {/* faint grid */}
       <div
-        className="absolute inset-0 opacity-[0.07]"
+        className="quant-background__grid absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage:
             'linear-gradient(rgba(255,255,255,0.9) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.9) 1px, transparent 1px)',
