@@ -15,11 +15,11 @@ export default function ServicesPage() {
   return (
     <div className="editorial-page max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4 sm:space-y-6">
       {/* Hero */}
-      <div className="card text-center">
+      <div className="services-intro max-w-5xl py-8 sm:py-14">
         <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Services • Contact for a custom quote</p>
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mt-2 leading-tight">Software, IT and trading technology — built per project.</h1>
-        <p className="text-xs sm:text-sm text-text-muted mt-2 sm:mt-3 max-w-2xl mx-auto leading-relaxed">L2 Signals Services is a software development company working in trading technology. We build custom software, provide IT support, develop algorithmic trading tools and advise on technology decisions. L2 Signals is our private XAU/USD product and proof of work. Pick a track below, or describe the problem and we will scope the simplest solution and quote it.</p>
-        <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 justify-center mt-4 sm:mt-6">
+        <p className="text-xs sm:text-sm text-text-muted mt-2 sm:mt-3 max-w-2xl leading-relaxed">L2 Signals Services is a software development company working in trading technology. We build custom software, provide IT support, develop algorithmic trading tools and advise on technology decisions. L2 Signals is our private XAU/USD product and proof of work. Pick a track below, or describe the problem and we will scope the simplest solution and quote it.</p>
+        <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 mt-4 sm:mt-6">
           <Link href="/quote" className="btn-primary rounded-full px-6 py-2.5 text-xs w-full sm:w-auto">Get a custom quote →</Link>
           <a href="mailto:l2signalslab@gmail.com" className="btn-secondary rounded-full px-6 py-2.5 text-xs w-full sm:w-auto">Email us</a>
         </div>

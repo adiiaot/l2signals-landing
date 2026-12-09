@@ -22,7 +22,7 @@ const FACTS = [
 export default function PoliciesPage() {
   return (
     <div className="editorial-page max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4 sm:space-y-6">
-      <div className="card text-center">
+      <div className="member-docs-intro py-6 sm:py-10">
         <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">L2 Signals · Member Documents</p>
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mt-2 leading-tight">Policies &amp; Member Documents</h1>
         <p className="text-xs sm:text-sm text-text-muted mt-2 sm:mt-3 max-w-2xl mx-auto leading-relaxed">
@@ -35,7 +35,7 @@ export default function PoliciesPage() {
           <span className="badge-gold">Effective {POLICY_EFFECTIVE}</span>
           <span className="badge-warn">Applies to all subscribers, incl. founding members</span>
         </div>
-        <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 justify-center mt-4 sm:mt-5">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 mt-4 sm:mt-5">
           <a href="https://t.me/l2signals" target="_blank" rel="noopener" className="btn-primary rounded-full px-6 py-2.5 text-xs w-full sm:w-auto">Public channel</a>
           <a href="mailto:l2signalslab@gmail.com" className="btn-secondary rounded-full px-6 py-2.5 text-xs w-full sm:w-auto">Ask a question</a>
         </div>

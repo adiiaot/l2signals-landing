@@ -56,11 +56,11 @@ function QuoteInner() {
 
   return (
     <div className="editorial-page max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4 sm:space-y-6">
-      <div className="card text-center">
+      <div className="quote-intro max-w-4xl py-8 sm:py-14">
         <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Custom quote • Aiming to reply within one business day</p>
         <h1 className="text-xl sm:text-2xl font-bold mt-2 leading-tight">Get a quote — email us</h1>
-        <p className="text-xs sm:text-sm text-text-muted mt-2 max-w-2xl mx-auto leading-relaxed">No fixed prices — every engagement is scoped and quoted custom. Pick your track below or send details — we aim to reply within one business day with a quote or a short call to scope.</p>
-        <div className="flex flex-col sm:flex-row flex-wrap gap-2 justify-center mt-4">
+        <p className="text-xs sm:text-sm text-text-muted mt-2 max-w-2xl leading-relaxed">No fixed prices — every engagement is scoped and quoted custom. Pick your track below or send details — we aim to reply within one business day with a quote or a short call to scope.</p>
+        <div className="flex flex-col sm:flex-row flex-wrap gap-2 mt-4">
           <a href={TELEGRAM_SUPPORT_URL} target="_blank" rel="noopener" className="btn-secondary rounded-full px-5 py-2.5 text-xs w-full sm:w-auto">Telegram — @aotayoL2</a>
           <a href="mailto:l2signalslab@gmail.com" className="btn-primary rounded-full px-5 py-2.5 text-xs w-full sm:w-auto break-all">l2signalslab@gmail.com</a>
         </div>

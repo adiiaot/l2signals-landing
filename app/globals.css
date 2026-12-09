@@ -4,12 +4,12 @@
 @tailwind utilities;
 
 :root, [data-theme="dark"] {
-  --surface-rgb: 10 14 20;
-  --surface-raised-rgb: 18 24 34;
-  --surface-overlay-rgb: 26 34 48;
-  --text-primary-rgb: 209 212 220;
-  --text-secondary-rgb: 120 123 134;
-  --text-muted-rgb: 93 96 107;
+  --surface-rgb: 10 15 16;
+  --surface-raised-rgb: 17 26 24;
+  --surface-overlay-rgb: 25 37 34;
+  --text-primary-rgb: 229 235 232;
+  --text-secondary-rgb: 164 174 170;
+  --text-muted-rgb: 139 150 146;
   --accent-green-rgb: 0 230 118;
   --accent-gold: #00c978;
   --accent-gold-rgb: 0 201 120;
@@ -29,8 +29,8 @@
   --shadow-card: 0 2px 8px rgba(0,0,0,0.3), 0 1px 3px rgba(0,0,0,0.15);
   --shadow-card-hover: 0 8px 32px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.2), 0 0 0 1px rgba(0,201,120,0.12);
   --shadow-card-glow: 0 4px 20px rgba(0,201,120,0.2), 0 0 60px rgba(0,201,120,0.06);
-  --glass-bg: rgba(18, 24, 34, 0.85);
-  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgb(17, 26, 24);
+  --glass-border: rgba(255, 255, 255, 0.09);
   --glass-shine: rgba(0, 201, 120, 0.04);
   --profit: #00e676;
   --loss: #ff5252;
@@ -45,8 +45,8 @@
   --surface-raised-rgb: 255 255 255;
   --surface-overlay-rgb: 238 240 244;
   --text-primary-rgb: 26 29 43;
-  --text-secondary-rgb: 107 122 143;
-  --text-muted-rgb: 154 168 185;
+  --text-secondary-rgb: 86 103 97;
+  --text-muted-rgb: 111 127 120;
   --accent-gold: #006633;
   --accent-gold-rgb: 0 102 51;
   --accent-gold-hover-rgb: 0 80 38;
@@ -223,20 +223,38 @@ body::before {
 
 .site-main > :not(.signals-page) .card,
 .site-main > :not(.signals-page) .card-glow {
-  background: rgb(var(--surface-raised-rgb) / 0.96);
-  border: 1px solid rgb(var(--text-primary-rgb) / 0.09);
-  border-radius: 20px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgb(var(--text-primary-rgb) / 0.12) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  overflow: visible;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 .site-main > :not(.signals-page) .card::before,
 .site-main > :not(.signals-page) .card-glow::before { display: none; }
 
 .site-main > :not(.signals-page) .card:hover {
-  border-color: rgb(var(--accent-gold-rgb) / 0.25);
-  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.18);
+  border-bottom-color: rgb(var(--accent-gold-rgb) / 0.48) !important;
+  box-shadow: none !important;
+}
+
+.site-main > :not(.signals-page) .card-glow {
+  border-bottom: 2px solid rgb(var(--accent-gold-rgb) / 0.72) !important;
+}
+
+.site-main > :not(.signals-page) div.rounded-xl[style],
+.site-main > :not(.signals-page) a.rounded-xl[style] {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid rgb(var(--text-primary-rgb) / 0.1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 1rem 0 !important;
 }
 
 .site-main > :not(.signals-page) h1,
@@ -252,8 +270,12 @@ body::before {
   line-height: 1.04;
 }
 
+.services-intro h1 { max-width: 18ch; }
+.quote-intro h1 { max-width: 16ch; }
+.member-docs-intro h1 { max-width: 18ch; }
+
 .editorial-page > .card:first-child {
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 4vw, 3.25rem) 0 !important;
 }
 
 .editorial-page .btn {
@@ -263,7 +285,7 @@ body::before {
 }
 
 .editorial-page--policy .policy-layout > .card {
-  padding: clamp(1.25rem, 3vw, 2.25rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) 0 !important;
 }
 
 .editorial-page--policy #legal-body .prose {
@@ -336,7 +358,7 @@ body::before {
 @media (max-width: 640px) {
   .editorial-page h1 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
   .site-main > :not(.signals-page) .card,
-  .site-main > :not(.signals-page) .card-glow { border-radius: 17px; }
+  .site-main > :not(.signals-page) .card-glow { border-radius: 0; }
 }
 
 /* ---------------------------------------------------------------------------
