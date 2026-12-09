@@ -213,6 +213,8 @@ body::before {
 .site-main {
   position: relative;
   isolation: isolate;
+  width: 100%;
+  overflow-x: clip;
   min-height: calc(100vh - 64px);
   background:
     radial-gradient(ellipse at 86% 0%, rgb(var(--accent-gold-rgb) / 0.075), transparent 38rem),
@@ -265,12 +267,20 @@ body::before {
 }
 
 .editorial-page h1 {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   font-size: clamp(2rem, 4.5vw, 3.35rem);
   font-weight: 550;
   line-height: 1.04;
+  overflow-wrap: anywhere;
 }
 
-.services-intro h1 { max-width: 32ch; }
+.editorial-page > * { min-width: 0; }
+.editorial-page .grid > * { min-width: 0; }
+.editorial-page pre { max-width: 100%; overflow-x: auto; }
+.services-intro { width: 100%; min-width: 0; }
+.services-intro h1 { max-width: min(100%, 32ch); }
 .quote-intro h1 { max-width: 16ch; }
 .member-docs-intro h1 { max-width: 18ch; }
 
