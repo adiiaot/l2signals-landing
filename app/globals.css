@@ -270,7 +270,7 @@ body::before {
   line-height: 1.04;
 }
 
-.services-intro h1 { max-width: 18ch; }
+.services-intro h1 { max-width: 32ch; }
 .quote-intro h1 { max-width: 16ch; }
 .member-docs-intro h1 { max-width: 18ch; }
 
