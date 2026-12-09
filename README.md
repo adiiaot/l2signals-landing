@@ -85,11 +85,12 @@ No animation dependency, market-data integration, payment flow or public pricing
 ## Shared public-site design
 
 The business homepage, Services, quote, checkout, legal and policy routes share the editorial design system in
-`app/globals.css`: solid high-contrast panels, Space Grotesk headings, Inter body copy, consistent green accents,
-clear focus states and responsive form controls. `site-main` provides the shared page canvas, `editorial-page`
-styles standalone content and policy reading, and the `/signals` page keeps its own product-specific hero and
-system diagrams while using the same typography and palette. The shared Navbar, Footer and mobile CTA use the
-same surface and spacing tokens. The checkout and consent logic are unchanged by this styling layer.
+`app/globals.css`: open layouts, restrained separators, Space Grotesk headings, Inter body copy, consistent
+green accents, clear focus states and responsive form controls. Panels are reserved for meaningful content such
+as the product preview; nested decorative boxes are flattened. `site-main` provides the shared page canvas,
+`editorial-page` styles standalone content and policy reading, and `/signals` keeps its product-specific hero
+and system diagrams while using the same typography and palette. The shared Navbar, Footer and mobile CTA use
+the same spacing tokens. The checkout and consent logic are unchanged by this styling layer.
 
 ## Policy PDFs
 

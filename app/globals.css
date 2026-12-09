@@ -221,7 +221,17 @@ body::before {
     linear-gradient(180deg, rgb(var(--surface-rgb)), rgb(var(--surface-raised-rgb) / 0.38) 46%, rgb(var(--surface-rgb)));
 }
 
-.site-main > :not(.signals-page) { position: relative; }
+.site-main > :not(.signals-page) {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.editorial-page {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
 
 .site-main > :not(.signals-page) .card,
 .site-main > :not(.signals-page) .card-glow {
