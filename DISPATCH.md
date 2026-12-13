@@ -340,32 +340,40 @@ site cannot change that copy; Brevo owns it.
 | The `L2_*` attributes arrive with the right types | **yes** — `L2_STATUS=Prospect`, `L2_TIER=None`, `L2_SOURCE=Website`, `L2_CONSENT=true` (Boolean), `L2_CONSENT_DATE=2026-12-13` |
 | An existing contact is not overwritten | **yes** — the test submitted `FIRSTNAME=Test`; the contact kept `Ayo`. The blank-only merge is proven, not just intended |
 | `L2_INTERESTS` was not written | **by design** — the account does not declare that attribute, so the schema gate skipped it instead of letting Brevo reject the whole request. Declare `L2_INTERESTS` (text) in Brevo if interest segmentation should be stored there; the selection is recorded in `dispatchConsents.interests` either way |
-| Redirect after confirmation lands on `/dispatch?confirmed=1` | **404 at the time of the test** — `/dispatch` was not deployed. Brevo confirms the address *before* redirecting, so the subscription succeeded and the visitor saw a 404 afterwards. The page was pushed the same day |
+| Redirect after confirmation lands on `/dispatch?confirmed=1` | **404 at the time of the test** — `/dispatch` was not deployed. Brevo confirms the address *before* redirecting, so the subscription succeeded and the visitor saw a 404 afterwards. The page was pushed the same day and `?confirmed=1` now serves 200 |
 | Unsubscribed address refused end to end | not yet exercised |
 | Deliverability (SPF/DKIM/DMARC, spam placement) | not yet measured — the mail arrived, which is not the same as an audit |
 
-**Brevo's authorised-IP restriction blocks production.** The account has
-**Security → Authorised IPs** switched on: the first API call from this machine
-returned `401 … unrecognised IP address … add the new IP address`. That is fine
-for a fixed dev box, but Vercel's serverless egress addresses are not fixed, so
-**production will get `401` → `auth` → 503** unless one of these is done:
+**Brevo's authorised-IP restriction — found, explained, resolved 2026-12-13.** The
+account had **Settings → Security → Authorized IPs** blocking unknown IPs, which
+rejected this dev box's first call (`401 … unrecognised IP address`) and then
+rejected Vercel's egress (`503 unavailable` in production). The traffic light that
+looked like an outage was configuration.
 
-1. Turn the authorised-IP restriction off for this key's security scope (the
-   simple, correct answer for a server-side key that only ever runs on Vercel), or
-2. Issue a **separate API key** for production and allow Vercel's egress ranges,
-   or
-3. Route Brevo calls through a fixed egress IP (a proxy/VPS) — more moving parts
-   than the problem deserves here.
+**Why adding a Vercel IP cannot work:** per Brevo's own help article, *authorising
+an IP is what activates blocking for every other IP*, and Vercel's functions call
+out from a rotating set of addresses, not one fixed IP. Brevo offers fixed egress
+only on paid plans, and nothing in this codebase can pin it.
 
-Do **not** ship to production on the same key while the restriction is on: every
-signup will fail with a message that looks like an outage.
+**Resolution:** the **API keys** row was set to *Deactivate for API* (the SMTP row
+was left alone — it is not used). The key exists only in Vercel's server-side
+environment, never in the browser bundle, and is read by one route, so the
+protection removed was small against a signup path that would otherwise fail
+silently. If both are ever wanted, the correct answer is Vercel's fixed-egress
+add-on or a small proxy with a stable IP, not the same key on this plan.
 
-**The feature is proven end to end on a real inbox**: the email arrived, the
-button confirmed, the contact landed in Prospects (3) with the correct attribute
-types, and an existing `FIRSTNAME` survived. What remains open is the production
-*deployment* (Vercel env vars, plus the IP restriction above) and the two rows in
-the table marked "not yet" (an unsubscribed address being refused, and a real
-deliverability audit).
+If blocking is ever re-enabled, every signup returns `503 "could not start your
+signup"` — which is the intended honest failure, not a bug in the form.
+
+**Production is live and proven reachable.** `https://l2signals.com/dispatch`
+serves 200 with the hero, form, consent checkbox and `/privacy` link;
+`POST /api/dispatch/subscribe` passes the config gate (a field error, not
+`not_ready`), reaches Brevo from Vercel, and answers `state: "already"` for a
+confirmed address — a check that sends no mail.
+
+**Still open** — two rows in the table above: an unsubscribed address being
+refused end to end, and a real SPF/DKIM/DMARC/deliverability audit. Mail arriving
+once is not an audit.
 
 Next live test — the one still outstanding:
 
