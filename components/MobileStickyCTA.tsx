@@ -19,6 +19,7 @@ export default function MobileStickyCTA() {
     pathname === '/legal' ||
     pathname === '/terms' ||
     pathname === '/privacy' ||
+    pathname === '/dispatch' ||
     pathname.startsWith('/policies')
 
   if (!show || suppressed) return null
