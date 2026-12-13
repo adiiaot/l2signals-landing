@@ -322,9 +322,9 @@ site cannot change that copy; Brevo owns it.
 | Brevo down / timeout (12 s) | 503 "try again", no partial state |
 | Consent wording version stored beside the email | `dispatchConsents` |
 
-### Not yet verified — needs real credentials
+### Verified end to end (2026-12-13, real account, real inbox)
 
-**Updated 2026-12-13 after a live run against the real account.** State of play:
+**Confirmed by the account owner clicking the link in the delivered email.**
 
 | Item | State |
 | --- | --- |
@@ -335,11 +335,14 @@ site cannot change that copy; Brevo owns it.
 | DOI template is a real DOI template | **yes** — id 5, but only after tagging it `optin`. A template created with any other tag is rejected by Brevo with `An active DOI template does not exist`, which the route correctly surfaces as 503 |
 | Route accepts a real signup | **yes** — 200 `state: "pending"`, `recorded: true` |
 | Consent evidence written | **yes** — one `dispatchConsents` document: hashed id, `listIds: [3]`, `templateId: 5`, consent wording + version, 16-hex IP fingerprint, **no raw IP** |
-| Confirmation email delivered and rendered | **sent, not yet inspected** — the owner must open the inbox |
-| Link click adds the contact to Prospects (3) with the `L2_*` attributes | **not yet** — needs the click; DOI applies attributes at confirmation, so the contact still shows its old attributes until then |
-| Redirect after confirmation lands on `/dispatch?confirmed=1` | **will 404 today** — `/dispatch` is not deployed yet (`https://l2signals.com/dispatch` → 404). Brevo confirms the address *before* redirecting, so the subscription still succeeds and the visitor sees a 404 afterwards. Deploy before announcing the page |
+| Confirmation email delivered | **yes** — arrived in the inbox and the button worked |
+| Link click adds the contact to Prospects (3) | **yes** — `listIds: [2, 3]`; Brevo also stamps its own `DOUBLE_OPT-IN: "1"` |
+| The `L2_*` attributes arrive with the right types | **yes** — `L2_STATUS=Prospect`, `L2_TIER=None`, `L2_SOURCE=Website`, `L2_CONSENT=true` (Boolean), `L2_CONSENT_DATE=2026-12-13` |
+| An existing contact is not overwritten | **yes** — the test submitted `FIRSTNAME=Test`; the contact kept `Ayo`. The blank-only merge is proven, not just intended |
+| `L2_INTERESTS` was not written | **by design** — the account does not declare that attribute, so the schema gate skipped it instead of letting Brevo reject the whole request. Declare `L2_INTERESTS` (text) in Brevo if interest segmentation should be stored there; the selection is recorded in `dispatchConsents.interests` either way |
+| Redirect after confirmation lands on `/dispatch?confirmed=1` | **404 at the time of the test** — `/dispatch` was not deployed. Brevo confirms the address *before* redirecting, so the subscription succeeded and the visitor saw a 404 afterwards. The page was pushed the same day |
 | Unsubscribed address refused end to end | not yet exercised |
-| Deliverability (SPF/DKIM/DMARC, spam placement) | not yet measured |
+| Deliverability (SPF/DKIM/DMARC, spam placement) | not yet measured — the mail arrived, which is not the same as an audit |
 
 **Brevo's authorised-IP restriction blocks production.** The account has
 **Security → Authorised IPs** switched on: the first API call from this machine
@@ -357,20 +360,19 @@ for a fixed dev box, but Vercel's serverless egress addresses are not fixed, so
 Do **not** ship to production on the same key while the restriction is on: every
 signup will fail with a message that looks like an outage.
 
-**The feature is built, type-checked and proven up to Brevo accepting the
-request.** The confirmation click and the post-click redirect are the two steps
-not yet observed.
+**The feature is proven end to end on a real inbox**: the email arrived, the
+button confirmed, the contact landed in Prospects (3) with the correct attribute
+types, and an existing `FIRSTNAME` survived. What remains open is the production
+*deployment* (Vercel env vars, plus the IP restriction above) and the two rows in
+the table marked "not yet" (an unsubscribed address being refused, and a real
+deliverability audit).
 
-Suggested live test:
+Next live test — the one still outstanding:
 
-1. Submit a real address you control (done once, to the account address).
-2. Open the email, click the confirm button, land on `/dispatch?confirmed=1`.
-3. In Brevo check: contact now in **Prospects (3)**, `L2_STATUS=Prospect`,
-   `L2_TIER=None`, `L2_SOURCE=Website`, `L2_CONSENT=true` (Boolean),
-   `L2_CONSENT_DATE` today — and an existing `FIRSTNAME` left untouched.
-4. In Firestore check one `dispatchConsents` document with the wording stored.
-5. Unsubscribe through the email link, then submit the same address again — it
-   must be refused with "previously unsubscribed".
+1. Unsubscribe through the email link in Brevo.
+2. Submit the same address again on `/dispatch`.
+3. It must be refused with "This address previously unsubscribed…", not silently
+   re-added.
 
 ---
 
