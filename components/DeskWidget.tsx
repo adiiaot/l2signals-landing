@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 
 /**
  * A small, animated preview of the desk interface.
@@ -37,12 +37,14 @@ const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace'
 
 export default function DeskWidget() {
   const reduce = useReducedMotion()
+  const widgetRef = useRef<HTMLDivElement>(null)
+  const isInView = useInView(widgetRef, { amount: 0.2 })
   const [price, setPrice] = useState(BASE_PRICE)
   const [dir, setDir] = useState<1 | -1 | 0>(0)
   const step = useRef(0)
 
   useEffect(() => {
-    if (reduce) return
+    if (reduce || !isInView) return
     const timer = setInterval(() => {
       step.current += 1
       // Deterministic wander: a sine pair, so it drifts without ever running away.
@@ -51,13 +53,14 @@ export default function DeskWidget() {
       setDir(delta > 0 ? 1 : delta < 0 ? -1 : 0)
     }, 1800)
     return () => clearInterval(timer)
-  }, [reduce])
+  }, [isInView, reduce])
 
   const change = Math.round((price - BASE_PRICE) * 100) / 100
   const changePct = (change / BASE_PRICE) * 100
 
   return (
     <div
+      ref={widgetRef}
       className="rounded-xl overflow-hidden"
       style={{ background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid var(--glass-border)' }}
       role="img"
@@ -75,7 +78,7 @@ export default function DeskWidget() {
           <motion.span
             className="w-1.5 h-1.5 rounded-full"
             style={{ background: 'var(--accent-gold)' }}
-            animate={reduce ? undefined : { opacity: [1, 0.25, 1] }}
+            animate={reduce || !isInView ? undefined : { opacity: [1, 0.25, 1] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
           />
           <span className="font-mono text-[8px] uppercase tracking-[0.14em]" style={{ color: 'var(--text-muted)' }}>
@@ -124,7 +127,7 @@ export default function DeskWidget() {
                   maxWidth: '58%',
                   background: 'linear-gradient(90deg, rgba(0,201,120,0.18), rgba(0,201,120,0.75))',
                 }}
-                animate={reduce ? undefined : { opacity: [0.55, 1, 0.55] }}
+                animate={reduce || !isInView ? undefined : { opacity: [0.55, 1, 0.55] }}
                 transition={{ duration: 3.4 + i * 0.35, repeat: Infinity, ease: 'easeInOut', delay: i * 0.18 }}
               />
             </div>
@@ -144,7 +147,7 @@ export default function DeskWidget() {
                   maxWidth: '58%',
                   background: 'linear-gradient(90deg, rgba(255,122,112,0.75), rgba(255,122,112,0.18))',
                 }}
-                animate={reduce ? undefined : { opacity: [0.55, 1, 0.55] }}
+                animate={reduce || !isInView ? undefined : { opacity: [0.55, 1, 0.55] }}
                 transition={{ duration: 3.4 + i * 0.35, repeat: Infinity, ease: 'easeInOut', delay: i * 0.22 }}
               />
               <span className="font-mono text-[9px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>

@@ -18,7 +18,7 @@ This repo is separate from `l2signal_web` (private dashboard / signal engine) an
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Business homepage: hero, about, products, proof of work, how we work, roadmap, FAQ, founder, contact |
+| `/` | Business homepage: animated desk preview, scroll-triggered system assembly, about, products, proof of work, founder, FAQ, contact |
 | `/signals` | The private product: system story, live execution ledger, back-tested study, methodology, access terms, invite request |
 | `/services` | Services tracks (Signals API, custom systems, apps, hire/partnership) |
 | `/quote` | Scoped quote request (email draft; no server-side payment) |

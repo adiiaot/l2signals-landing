@@ -1,27 +1,6 @@
 import Link from 'next/link'
 import { POSITIONING, RISK_NOTICE } from '../data/business'
-import { Stagger, StaggerItem } from './Reveal'
-
-const CARD = { background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid var(--glass-border)' } as const
-
-const EVIDENCE = [
-  {
-    k: 'A running engine',
-    d: 'A rules-based intraday XAU/USD engine with three strategy modules, direction-aware routing, published order types, stop-loss and target logic, and a daily close window.',
-  },
-  {
-    k: 'A private community',
-    d: 'Delivery, membership, access control and payment verification built and operated in-house — the plumbing a paid product needs, not a mock-up.',
-  },
-  {
-    k: 'A published record',
-    d: 'A live execution ledger and a back-tested study, labelled separately, including the losses and the unfilled setups.',
-  },
-  {
-    k: 'A member application',
-    d: 'Signal history, official outcomes against a personal execution record, journals, trade logs and strategy analytics.',
-  },
-]
+import SystemAssembly from './SystemAssembly'
 
 export default function ProofOfWork() {
   return (
@@ -54,20 +33,15 @@ export default function ProofOfWork() {
             </div>
           </div>
 
-          <Stagger className="grid gap-2 sm:grid-cols-2">
-            {EVIDENCE.map((item) => (
-              <StaggerItem key={item.k} className="rounded-xl p-3" style={CARD}>
-                <p className="text-[11px] font-semibold">{item.k}</p>
-                <p className="text-[10px] text-text-muted mt-1 leading-relaxed">{item.d}</p>
-              </StaggerItem>
-            ))}
-            <StaggerItem
+          <div className="space-y-2">
+            <SystemAssembly />
+            <div
               className="rounded-xl p-3 sm:col-span-2 text-[10px] text-text-muted leading-relaxed"
               style={{ background: 'rgb(var(--status-warn-rgb) / 0.05)', border: '1px solid rgb(var(--status-warn-rgb) / 0.2)' }}
             >
               {RISK_NOTICE}
-            </StaggerItem>
-          </Stagger>
+            </div>
+          </div>
         </div>
       </div>
     </section>
