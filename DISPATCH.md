@@ -296,10 +296,33 @@ wording below is a suggestion, not a legal opinion:
 records by design, which is the owner's decision and not a side effect of adding a
 newsletter paragraph.
 
-### 8.3 Confirmation copy
+### 8.3 Confirmation copy and the confirmed landing
 
 Check the Brevo template subject and body read as the business wants them to. The
 site cannot change that copy; Brevo owns it.
+
+**What the visitor sees after clicking matters as much as the email.** Brevo
+redirects to `/dispatch?confirmed=1`, and that request renders a *different hero*:
+**“You are on the list.”**, one line saying the address is confirmed and the next
+letter will arrive, the unsubscribe-in-one-click note, and three facts
+(confirmation recorded · one list, one switch · no membership created).
+
+That decision is made **on the server** in `app/dispatch/page.tsx` from
+`searchParams`, so the confirmation is the first paint. The earlier version
+decided it in the browser and rendered a small panel *below the form*, which
+meant a person who had just confirmed saw the subscribe pitch and had to scroll to
+find out whether it worked. That panel also had no stylesheet rules at all, so it
+read as a bare line of text.
+
+Two deliberate consequences:
+
+- **The page is now dynamic**, because it reads `searchParams`. It costs a server
+  render on a page that already had a client form; it buys a correct first paint.
+- **`?confirmed=1` is not proof of anything.** Anyone can type it, and it changes
+  only which hero is shown — never a contact, a list or a record. It is a courtesy
+  message for someone returning from the email, not an authentication token. The
+  query is stripped from the address bar client-side afterwards so a refresh or a
+  copied URL does not keep replaying it.
 
 ---
 

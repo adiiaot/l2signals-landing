@@ -161,6 +161,19 @@
   box-shadow: 0 0 10px rgba(69, 224, 162, 0.6);
 }
 
+/* The confirmation hero (/?confirmed=1). Same surface as the signup hero, but the
+ * one line a freshly confirmed visitor needs sits directly under the title —
+ * nothing to scroll to, and a rule that separates it from the rest of the copy. */
+.dispatch-confirm-note {
+  max-width: 46ch;
+  margin: 1.15rem 0 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid rgba(69, 224, 162, 0.28);
+  color: rgba(233, 244, 239, 0.62);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
 /* --- Sections ------------------------------------------------------------ */
 
 .dispatch-section {

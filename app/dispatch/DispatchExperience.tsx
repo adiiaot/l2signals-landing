@@ -37,18 +37,17 @@ export default function DispatchExperience() {
   const [fieldError, setFieldError] = useState<FieldError | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
   const [message, setMessage] = useState('')
-  const [confirmed, setConfirmed] = useState(false)
 
   /**
-   * Brevo sends the visitor back to /dispatch?confirmed=1 after they click the
-   * link. The parameter is stripped immediately so a reload — or a link shared
-   * from the address bar — cannot replay a confirmation banner for someone else.
+   * The confirmation itself is rendered by the server (see page.tsx) so it is the
+   * first thing painted. This only tidies the address bar afterwards, so a
+   * refresh — or a URL copied out of it — does not keep claiming a fresh
+   * confirmation. It never decides whether the message is shown.
    */
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     if (params.get('confirmed') !== '1') return
 
-    setConfirmed(true)
     params.delete('confirmed')
     const query = params.toString()
     window.history.replaceState(
@@ -188,21 +187,6 @@ export default function DispatchExperience() {
       </div>
 
       <div className="dispatch-form-panel">
-        {confirmed && status === 'idle' ? (
-          <div className="dispatch-confirmed" role="status" aria-live="polite">
-            <span className="dispatch-confirmed__badge" aria-hidden="true">
-              ✓
-            </span>
-            <div>
-              <p className="dispatch-confirmed__title">You are confirmed.</p>
-              <p className="dispatch-confirmed__body">
-                Welcome to L2 Dispatch. The next letter will arrive in your inbox — you can
-                unsubscribe from the footer of any email, and it takes one click.
-              </p>
-            </div>
-          </div>
-        ) : null}
-
         {status === 'pending' ? (
           <div className="dispatch-result" role="status" aria-live="polite">
             <span className="dispatch-result__icon" aria-hidden="true">

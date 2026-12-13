@@ -53,7 +53,23 @@ const REASONS = [
   },
 ]
 
-export default function DispatchPage() {
+export default function DispatchPage({
+  searchParams,
+}: {
+  searchParams?: { confirmed?: string | string[] }
+}) {
+  /**
+   * Brevo returns the visitor to /dispatch?confirmed=1 after they click the link.
+   * The confirmation is rendered as the hero itself, on the server, because the
+   * one thing a person who just confirmed should not have to do is scroll past a
+   * subscribe pitch to find out whether it worked. Deciding this in the browser
+   * would paint the unconfirmed hero first and then swap it under them.
+   */
+  const confirmedParam = searchParams?.confirmed
+  const confirmed = Array.isArray(confirmedParam)
+    ? confirmedParam.includes('1')
+    : confirmedParam === '1'
+
   return (
     <div className="dispatch-page">
       {/* Hero */}
@@ -61,38 +77,75 @@ export default function DispatchPage() {
         <div className="dispatch-shell">
           <p className="dispatch-kicker">
             <span className="dispatch-kicker__line" aria-hidden="true" />
-            L2 Dispatch · the L2 Signals letter
+            {confirmed ? 'L2 Dispatch · subscription confirmed' : 'L2 Dispatch · the L2 Signals letter'}
           </p>
 
-          <h1 className="dispatch-title">
-            <span className="text-metal-white">Stay Connected</span>{' '}
-            <span className="text-metal-green">to L2.</span>
-          </h1>
+          {confirmed ? (
+            <>
+              <h1 className="dispatch-title">
+                <span className="text-metal-white">You are on</span>{' '}
+                <span className="text-metal-green">the list.</span>
+              </h1>
 
-          <p className="dispatch-lede">
-            Notes from the desk, product releases and measured research, sent as a letter rather
-            than a feed. Free to join, confirmed by email, and one click to leave.
-          </p>
+              <p className="dispatch-lede" role="status">
+                Welcome to L2 Dispatch. Your address is confirmed and recorded, so there is nothing
+                left to do — the next letter will arrive in your inbox.
+              </p>
 
-          <div className="dispatch-hero__actions">
-            <a href="#subscribe" className="btn-primary rounded-full px-6 py-3 text-xs">
-              Subscribe to the letter
-              <ArrowRight size={15} aria-hidden="true" />
-            </a>
-            <a href="#why" className="btn-secondary rounded-full px-6 py-3 text-xs">
-              What arrives
-            </a>
-          </div>
+              <p className="dispatch-confirm-note">
+                Every email carries a one-click unsubscribe in the footer. Use it and the address is
+                not added again.
+              </p>
 
-          <p className="dispatch-hero__note">
-            No fee · No membership required · Double opt-in
-          </p>
+              <div className="dispatch-hero__actions">
+                <a href="#why" className="btn-primary rounded-full px-6 py-3 text-xs">
+                  What arrives
+                  <ArrowRight size={15} aria-hidden="true" />
+                </a>
+                <a href="/" className="btn-secondary rounded-full px-6 py-3 text-xs">
+                  Back to l2signals.com
+                </a>
+              </div>
 
-          <ul className="dispatch-facts">
-            <li>Sent when there is something to say</li>
-            <li>Written by the desk, not an agency</li>
-            <li>Unsubscribe from any email</li>
-          </ul>
+              <ul className="dispatch-facts">
+                <li>Confirmation recorded</li>
+                <li>One list, one switch</li>
+                <li>No membership created</li>
+              </ul>
+            </>
+          ) : (
+            <>
+              <h1 className="dispatch-title">
+                <span className="text-metal-white">Stay Connected</span>{' '}
+                <span className="text-metal-green">to L2.</span>
+              </h1>
+
+              <p className="dispatch-lede">
+                Notes from the desk, product releases and measured research, sent as a letter rather
+                than a feed. Free to join, confirmed by email, and one click to leave.
+              </p>
+
+              <div className="dispatch-hero__actions">
+                <a href="#subscribe" className="btn-primary rounded-full px-6 py-3 text-xs">
+                  Subscribe to the letter
+                  <ArrowRight size={15} aria-hidden="true" />
+                </a>
+                <a href="#why" className="btn-secondary rounded-full px-6 py-3 text-xs">
+                  What arrives
+                </a>
+              </div>
+
+              <p className="dispatch-hero__note">
+                No fee · No membership required · Double opt-in
+              </p>
+
+              <ul className="dispatch-facts">
+                <li>Sent when there is something to say</li>
+                <li>Written by the desk, not an agency</li>
+                <li>Unsubscribe from any email</li>
+              </ul>
+            </>
+          )}
         </div>
       </section>
 
