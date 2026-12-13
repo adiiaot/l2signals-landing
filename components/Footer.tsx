@@ -49,7 +49,6 @@ export default function Footer() {
             <Link href="/#products" className={CARD_LINK}>L2 Indicator — planned</Link>
             <Link href="/#products" className={CARD_LINK}>L2 Signals App — private</Link>
             <Link href="/services#api" className={CARD_LINK}>Signals API</Link>
-            <Link href="/#roadmap" className={CARD_LINK}>Roadmap</Link>
           </div>
         </div>
 
@@ -93,6 +92,35 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* L2 Dispatch — the letter. Linked from every page because a newsletter
+          nobody can find is a form nobody fills in. The form itself stays on
+          /dispatch: one write path, one consent record, one place to reason about. */}
+      <div className="max-w-6xl mx-auto px-4 pb-6">
+        <div
+          className="rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6"
+          style={{
+            background: 'rgb(var(--surface-overlay-rgb))',
+            border: '1px solid rgb(var(--accent-gold-rgb) / 0.22)',
+          }}
+        >
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] tracking-[0.18em] uppercase text-accent-gold">
+              L2 Dispatch · the letter
+            </p>
+            <p className="mt-1 text-xs text-text-muted leading-relaxed">
+              Desk notes, product releases and measured research, sent when there is something worth
+              saying. Free to join, confirmed by email, one click to leave.
+            </p>
+          </div>
+          <Link
+            href="/dispatch"
+            className="btn-primary rounded-full px-5 py-2.5 text-xs shrink-0 text-center"
+          >
+            Subscribe to the letter
+          </Link>
+        </div>
+      </div>
+
       <div className="max-w-6xl mx-auto px-4 pb-6">
         <p
           className="rounded-xl p-3 text-[10px] sm:text-[11px] text-text-muted leading-relaxed"
@@ -109,6 +137,7 @@ export default function Footer() {
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/services" className="hover:text-accent-gold">Services</Link>
           <Link href="/signals" className="hover:text-accent-gold">L2 Signals</Link>
+          <Link href="/dispatch" className="hover:text-accent-gold">Dispatch</Link>
           <Link href="/legal" className="hover:text-accent-gold">Legal</Link>
           <a href={`mailto:${BUSINESS.email}`} className="hover:text-accent-gold">Contact</a>
         </div>
