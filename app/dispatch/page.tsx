@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 }
 
 /**
- * Why these five and not a longer list: each one is something the business can
+ * Why these four and not a longer list: each one is something the business can
  * actually send today. A newsletter page that promises a weekly market call, a
  * trade idea or member access would be describing a product that does not exist —
  * L2 Signals is invitation-only and the letter is not a route into it.
@@ -39,17 +39,12 @@ const REASONS = [
   {
     title: 'Measured research',
     body:
-      'The studies behind the engine — including the months that lost and the assumptions that were wrong. Numbers are labelled live or back-tested, never merged.',
+      'The thinking behind the engine — including the months that lost and the assumptions that were wrong.',
   },
   {
     title: 'Business announcements',
     body:
       'Registration, policy changes, access windows and term updates. The things a client or member should hear from us rather than discover on a page.',
-  },
-  {
-    title: 'One list, one switch',
-    body:
-      'A plain email, no drip sequence and no upsell funnel. Unsubscribe from any message and the address is not re-added.',
   },
 ]
 
@@ -156,7 +151,7 @@ export default function DispatchPage({
             <p className="dispatch-eyebrow">Why subscribe</p>
             <h2 className="dispatch-heading">What actually arrives.</h2>
             <p className="dispatch-sub">
-              Five kinds of email, and nothing else. If a letter has none of them, it does not get
+              Four kinds of email, and nothing else. If a letter has none of them, it does not get
               sent — which is why the list is quiet rather than weekly.
             </p>
           </Reveal>
@@ -171,7 +166,7 @@ export default function DispatchPage({
             ))}
 
             <StaggerItem className="dispatch-card">
-              <span className="dispatch-card__index">06</span>
+              <span className="dispatch-card__index">05</span>
               <h3 className="dispatch-card__title">What never arrives</h3>
               <p className="dispatch-card__body">
                 No trade calls to copy, no profit claims, no guaranteed outcomes and no invitation

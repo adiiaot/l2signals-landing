@@ -145,6 +145,12 @@ export default function PrivacyPage() {
             server-side storage for payment, consent, membership and signal records.
           </li>
           <li>
+            <b className="text-text-primary">Google Analytics (through Google Tag Manager)</b> — aggregate site
+            usage: page views, referrers, approximate location, device and browser, and interaction events. It
+            uses cookies and is described in section 5. It is not linked to your payment, membership or contact
+            records.
+          </li>
+          <li>
             <b className="text-text-primary">Vercel and Render</b> — website hosting and background workers, which
             process request logs and serve the site.
           </li>
@@ -167,13 +173,22 @@ export default function PrivacyPage() {
       <section>
         <h2 className="text-sm font-bold text-text-primary">5. Cookies and local storage</h2>
         <p>
-          This website does not currently set authentication, advertising or analytics cookies and does not
-          load analytics or advertising pixels. It stores display preferences, such as the light or dark theme,
-          in your browser&apos;s local storage. Payment-consent evidence is stored server-side; it is not a browser
-          cookie. When you leave this site for a payment provider, that provider may use its own storage under
-          its privacy terms. Because this site does not use optional cookies, it does not show a cookie-consent
-          banner. If optional analytics or cookies are introduced, this policy and any required consent control
-          will be updated before they are used.
+          This website loads <b className="text-text-primary">Google Analytics</b> — measurement id
+          <span className="font-mono"> G-BK3BD1QYQV</span>, served through Google Tag Manager (container
+          <span className="font-mono"> GTM-K8C8RLQ4</span>) — which sets analytics
+          cookies to record aggregate usage — pages viewed, referrer, approximate location, device type and
+          interactions. These cookies do not carry your name, email, phone number or payment reference, and we
+          do not load advertising or cross-site advertising pixels. Google processes this data as a processor;
+          you can block or clear the cookies in your browser without affecting any part of the site.
+        </p>
+        <p>
+          The site also stores display preferences, such as the light or dark theme, in your browser&apos;s local
+          storage. Payment-consent evidence is stored server-side; it is not a browser cookie. When you leave
+          this site for a payment provider, that provider may use its own storage under its privacy terms. The
+          site does not show a cookie-consent banner for analytics because the analytics cookies are the only
+          optional storage in use and nothing on the site is gated behind accepting them; if advertising,
+          re-marketing or any other optional tracking is introduced, this policy and a consent control will be
+          added before it is used.
         </p>
       </section>
 

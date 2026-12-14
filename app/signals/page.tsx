@@ -5,7 +5,6 @@ import SignalsTechnology from '@/components/SignalsTechnology'
 import SignalsDesks from '@/components/SignalsDesks'
 import SignalsSpotlight from '@/components/SignalsSpotlight'
 import ProofSection from '@/components/ProofSection'
-import BacktestStudy from '@/components/BacktestStudy'
 import Methodology from '@/components/Methodology'
 import HowItWorks from '@/components/HowItWorks'
 import Pricing from '@/components/Pricing'
@@ -42,7 +41,6 @@ export default function SignalsPage() {
       <SignalsDesks />
       <SignalsSpotlight />
       <ProofSection />
-      <BacktestStudy />
       <Methodology />
       <HowItWorks />
       <Pricing />

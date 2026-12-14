@@ -7,7 +7,7 @@ const signalsUrl = siteUrl('/signals')
 
 export const SIGNALS_TITLE = 'L2 Signals — XAU/USD Research'
 export const SIGNALS_DESCRIPTION =
-  'Explore L2 Signals, an invitation-only XAU/USD trading technology and research product by L2 Signals Services. See the rule-based intraday system, swing and macro research desks, live execution ledger, back-tested study, and methodology.'
+  'Explore L2 Signals, an invitation-only XAU/USD trading technology and research product by L2 Signals Services. See the rule-based intraday system, the swing and macro research desks, the live execution ledger and the measurement rules.'
 
 /** Organization and website identity for search engines; no unverified business claims. */
 export const SITE_STRUCTURED_DATA = {

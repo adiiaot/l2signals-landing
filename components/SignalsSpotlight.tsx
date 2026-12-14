@@ -13,10 +13,10 @@ const SIGNAL_FIELDS = [
 
 const FACTS = [
   {
-    k: '4,483',
-    label: 'trades in a five-year study',
-    d: '50.8% WR · +0.45R per trade · PF 1.93 across 2022–2026. BACK-TESTED on broker data — not a live result and not a promise.',
-    tag: 'BACK-TESTED',
+    k: '15M',
+    label: 'execution timeframe',
+    d: 'Intraday setups are built on 15-minute broker bars, and every order carries its own entry, stop and target.',
+    tag: 'LIVE FEED',
   },
   { k: '21:00 UTC', label: 'intraday cutoff', d: 'Intraday trades exit and unfilled orders expire by the end of the trading day.', tag: '' },
   { k: 'XAU/USD', label: 'one instrument', d: 'Three distinct research desks, each with its own horizon and evidence state.', tag: '' },

@@ -4,6 +4,7 @@ import { ThemeProvider } from 'next-themes'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import MobileStickyCTA from '../components/MobileStickyCTA'
+import Analytics from '../components/Analytics'
 import { SITE_URL } from '@/lib/site'
 import JsonLd from '@/components/JsonLd'
 import { SITE_STRUCTURED_DATA } from '@/lib/seo'
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen antialiased">
+        <Analytics />
         <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}>
           <JsonLd data={SITE_STRUCTURED_DATA} />
           <Navbar />

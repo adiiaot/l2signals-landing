@@ -107,7 +107,7 @@ export default function SignalsHero() {
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 font-mono text-[10px] uppercase tracking-[0.15em] text-white/75">
             <span>XAU/USD</span>
             <span>Rules before release</span>
-            <span>LIVE ≠ BACK-TESTED</span>
+            <span>Live ledger · losses included</span>
           </div>
         </motion.div>
 

@@ -200,15 +200,11 @@ export default function DispatchExperience() {
             <ul className="dispatch-result__steps">
               <li>
                 <span>01</span>
-                <span>The email comes from L2 Signals | Dispatch, not from a newsletter platform.</span>
+                <span>It usually arrives within a few minutes. Check spam before retrying.</span>
               </li>
               <li>
                 <span>02</span>
-                <span>If it has not arrived in a few minutes, check the spam folder before retrying.</span>
-              </li>
-              <li>
-                <span>03</span>
-                <span>Nothing else is sent until you confirm. No address is stored on our list before that click.</span>
+                <span>Nothing else is sent until you confirm.</span>
               </li>
             </ul>
             <button type="button" className="dispatch-reset" onClick={reset}>

@@ -7,32 +7,14 @@ import { BUSINESS } from '../data/business'
 const CTAS = [
   { label: 'See our services', href: '/services', primary: true },
   { label: 'View L2 Signals', href: '/signals', primary: false },
-  { label: 'Explore products', href: '#products', primary: false },
-  {
-    label: 'Contact the business',
-    href: 'mailto:l2signalslab@gmail.com?subject=L2%20Signals%20Services%20enquiry',
-    primary: false,
-    external: true,
-  },
+  { label: 'Request a quote', href: '/quote', primary: false },
 ]
 
 const SERVICES = [
-  {
-    label: 'Software development',
-    d: 'Web, mobile, APIs, dashboards and internal tools — scoped, built and shipped.',
-  },
-  {
-    label: 'IT support services',
-    d: 'Setup, maintenance, integrations and troubleshooting for teams that need uptime.',
-  },
-  {
-    label: 'Algorithmic trading tools',
-    d: 'Signal engines, MT5 expert advisors, indicators, backtests and execution automation.',
-  },
-  {
-    label: 'Technology consultancy',
-    d: 'Architecture, product and systems advice before you commit budget or headcount.',
-  },
+  { label: 'Software development', d: 'Web, mobile, APIs, dashboards and internal tools.' },
+  { label: 'IT support services', d: 'Setup, maintenance, integrations and troubleshooting.' },
+  { label: 'Algorithmic trading tools', d: 'Signal engines, MT5 EAs, indicators and backtests.' },
+  { label: 'Technology consultancy', d: 'Architecture and product advice before you commit.' },
 ]
 
 export default function Hero() {
@@ -42,7 +24,7 @@ export default function Hero() {
     <section className="relative overflow-hidden">
       <QuantBackground />
 
-      <div className="relative max-w-6xl mx-auto px-4 py-14 md:py-20">
+      <div className="relative max-w-6xl mx-auto px-4 py-12 md:py-16">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -63,8 +45,8 @@ export default function Hero() {
             <span className="text-metal-green">We build the system.</span>
           </h1>
 
-          <p className="text-sm md:text-[15px] leading-relaxed text-white/80 max-w-2xl mx-auto">
-            Software, IT support, trading tools and technology advice — scoped per project, and proven in public by{' '}
+          <p className="text-sm md:text-[15px] leading-relaxed text-white/80 max-w-xl mx-auto">
+            Software, IT support, trading tools and technology advice — scoped per project, and proven by{' '}
             <span className="text-white font-medium">L2 Signals</span>, our own invite-only product.
           </p>
 
@@ -73,7 +55,6 @@ export default function Hero() {
               <a
                 key={cta.href}
                 href={cta.href}
-                {...(cta.external ? { target: '_blank', rel: 'noopener' } : {})}
                 className={
                   cta.primary
                     ? 'inline-flex items-center justify-center rounded-full bg-accent-gold text-white text-xs font-semibold px-6 py-2.5 min-h-[44px] w-full sm:w-auto hover:opacity-90 transition'
@@ -89,22 +70,13 @@ export default function Hero() {
               </a>
             ))}
           </div>
-
-          <div className="flex flex-wrap justify-center gap-2 pt-2 font-mono text-[10px]">
-            <span className="px-2.5 py-1 rounded-full bg-white/10 text-white border border-white/15">
-              L2 Signals · back-tested study — 4,483 trades · 50.8% WR
-            </span>
-            <span className="px-2.5 py-1 rounded-full bg-white/10 text-white border border-white/15">
-              Back-tested, not a promise
-            </span>
-          </div>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25 }}
-          className="mt-10 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 max-w-4xl mx-auto"
+          className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-4 max-w-4xl mx-auto"
         >
           {SERVICES.map((service, index) => (
             <motion.div
@@ -116,31 +88,10 @@ export default function Hero() {
               className="rounded-xl p-3 text-left backdrop-blur"
               style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)' }}
             >
-              <p className="text-[9px] font-mono uppercase tracking-[0.16em]" style={{ color: 'var(--accent-gold)' }}>
-                {String(index + 1).padStart(2, '0')}
-              </p>
-              <p className="text-xs font-semibold text-white mt-1">{service.label}</p>
+              <p className="text-xs font-semibold text-white">{service.label}</p>
               <p className="text-[10px] text-white/65 mt-1 leading-relaxed">{service.d}</p>
             </motion.div>
           ))}
-
-          <motion.a
-            href="/quote"
-            initial={reduce ? false : { opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 + SERVICES.length * 0.06, duration: 0.4 }}
-            className="rounded-xl p-3 text-left backdrop-blur hover:border-white/40 transition sm:col-span-2"
-            style={{ background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(255,255,255,0.18)' }}
-          >
-            <p className="text-[9px] font-mono uppercase tracking-[0.16em]" style={{ color: 'var(--accent-gold)' }}>
-              {String(SERVICES.length + 1).padStart(2, '0')}
-            </p>
-            <p className="text-xs font-semibold text-white mt-1">Have something to build?</p>
-            <p className="text-[10px] text-white/70 mt-1 leading-relaxed">
-              Tell us the problem — we scope it and quote per project. Start with a quote →
-            </p>
-          </motion.a>
         </motion.div>
       </div>
     </section>

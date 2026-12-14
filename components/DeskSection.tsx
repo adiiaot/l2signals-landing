@@ -21,13 +21,9 @@ export default function DeskSection() {
             </p>
             <h2 className="text-lg sm:text-xl font-bold mt-1">A working desk, not a deck.</h2>
             <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
-              A preview of the panel members open before the session: the instrument, the price, the levels either
-              side of it and the clock the trade runs against — the same panel language the rest of the application
-              uses.
-            </p>
-            <p className="text-xs sm:text-sm text-text-secondary mt-2 leading-relaxed">
-              The software surfaces the setup. The order is placed by the member in their own terminal, so access
-              never means control of an account — and nothing here trades on its own.
+              A preview of the panel members open before the session: instrument, price, the levels either side and
+              the clock. The software surfaces the setup — the order is placed by the member in their own terminal,
+              so access never means control of an account.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap gap-2 mt-4">
               <Link href="/signals" className="btn-primary rounded-full px-5 py-2.5 text-xs justify-center">

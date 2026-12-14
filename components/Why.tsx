@@ -6,22 +6,22 @@ const PILLARS = [
   {
     tag: 'The record',
     title: 'Every outcome is logged, including the losses',
-    body: 'The ledger is not a highlight reel. Official wins, partial results, losses and unfilled signals are recorded and labelled. A broken rule does not get quietly deleted.',
+    body: 'Wins, partials, losses and unfilled signals are recorded and labelled — not a highlight reel.',
   },
   {
     tag: 'The execution',
-    title: 'The order type matters — and it is published',
-    body: 'Market and pending orders are not interchangeable. Signals state the order type, entry, stop, target and expiry, and the exit playbook changes when the target is below 1R.',
+    title: 'The order type is published',
+    body: 'Each setup states order type, entry, stop, target and expiry, and the exit rule when the target is below 1R.',
   },
   {
     tag: 'The boundary',
-    title: 'You get access, not control of your account',
-    body: 'You keep your funds, your broker and your decisions. We do not take custody, ask for passwords, or promise a return. That boundary is stated before checkout.',
+    title: 'Access, not control of your account',
+    body: 'You keep your funds, broker and decisions. No custody, no passwords, no promised return.',
   },
   {
     tag: 'The process',
-    title: 'Payments and access are verified, not assumed',
-    body: 'A success redirect is not proof of payment. Server-side verification and manual review precede a single-use invite, and one transaction reference cannot back two memberships.',
+    title: 'Payments are verified, not assumed',
+    body: 'A success redirect is not proof. Checks precede a single-use invite, and one reference cannot back two memberships.',
   },
 ]
 

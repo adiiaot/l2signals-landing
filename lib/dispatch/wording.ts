@@ -18,4 +18,4 @@ export const DISPATCH_CONSENT_WORDING =
 
 /** Shown under the form. Short because the consent box already carries the detail. */
 export const DISPATCH_PRIVACY_LINE =
-  'Your address is used for these emails only. It is stored with Brevo, our email provider, and never sold or shared for advertising.'
+  'Your address is used for these emails only. It is kept by our email provider and never sold or shared for advertising.'

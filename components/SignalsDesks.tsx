@@ -87,7 +87,7 @@ export default function SignalsDesks() {
         </div>
 
         <div className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-5 text-xs text-white/75 sm:flex-row sm:items-center sm:justify-between">
-          <p>Product scope and evidence stay separate: live execution, back-tested study, and research are labelled on their own terms.</p>
+          <p>Product scope and evidence stay separate: live execution and research are labelled on their own terms.</p>
           <Link href="#methodology" className="inline-flex min-h-11 items-center gap-2 font-medium text-emerald-200 transition-colors hover:text-white">
             How the record is measured <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>

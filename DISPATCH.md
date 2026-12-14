@@ -324,6 +324,35 @@ Two deliberate consequences:
   query is stripped from the address bar client-side afterwards so a refresh or a
   copied URL does not keep replaying it.
 
+### 8.4 The footer band, and why it hides on `/dispatch`
+
+The band that closes every page is `components/FooterLetter.tsx`: a gold-bordered
+panel reading **“Get the next letter in your inbox.”** with one sentence and a
+`Subscribe to the letter` button. It is deliberately loud — it is the last thing a
+visitor sees after scrolling, and a quiet grey strip at the bottom of a long page
+is a form nobody fills in.
+
+It renders **only where it is not redundant**. The band is a client component for
+that one reason: it reads `usePathname()` and returns `null` on any `/dispatch*`
+path. A visitor who has just confirmed an address should not be shown a second
+invitation to subscribe two screens below the confirmation, and the SSR HTML on
+`/dispatch` and `/dispatch?confirmed=1` confirms the band is absent from the first
+paint, not removed after hydration.
+
+It carries a **link**, never a second form. `/dispatch` owns the only write path,
+which is what keeps one consent record, one honeypot and one rate limit.
+
+### 8.5 Provider names are not user-facing copy
+
+The signup page and its privacy line describe what happens — *“kept by our email
+provider”* — and never name the vendor. The processor is named where the law
+expects it: `/privacy` §4 lists it. A subscriber does not need the vendor's name on
+a form, and a sentence that reads like an implementation note reads as
+over-explanation.
+
+The same rule applies to the pending state: it says the email usually arrives in a
+few minutes, not that it comes “from a newsletter platform”.
+
 ---
 
 ## 9. Testing

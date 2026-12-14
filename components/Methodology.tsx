@@ -26,8 +26,8 @@ export default function Methodology() {
             </div>
             <p className="text-[11px] text-text-muted mt-3 leading-relaxed">
               Win rate is reported on decided signals; profit factor is gross R won divided by gross R lost.
-              Unfilled signals are shown separately and never counted as wins or losses. Backtest, forward-test
-              and live results are labelled separately and are not merged into one figure.
+              Unfilled signals are shown separately and never counted as wins or losses. Live results are
+              labelled as live and are not merged with research.
             </p>
             <p className="text-[11px] text-text-muted mt-3 leading-relaxed">
               The full measurement and extension rules are in the Legal &amp; Trust Centre.

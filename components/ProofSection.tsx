@@ -351,9 +351,6 @@ export default function ProofSection() {
         <a href="#methodology" className="btn-secondary rounded-full px-5 py-2.5 text-xs justify-center">
           How Net R is measured
         </a>
-        <a href="#backtest" className="btn-secondary rounded-full px-5 py-2.5 text-xs justify-center">
-          Back-tested study (separate)
-        </a>
       </div>
     </section>
   )

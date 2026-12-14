@@ -204,10 +204,14 @@ type checks. If ESLint is added, run it before shipping.
    `docs/commercial-product-readiness/08_INFRASTRUCTURE_AND_HOSTING_PLAN.md` §0. DNS, TLS, redirects,
    Vercel environment values and a live payment round-trip require production-console verification.
 
-The landing does not set authentication, advertising or analytics cookies and does not load optional
-tracking. Theme preference uses local storage; see `/privacy` §5. No cookie-consent banner is shown
-while there are no optional cookies to consent to. Security headers include CSP in report-only mode;
-review reports before considering enforcement.
+The landing loads Google Tag Manager (`GTM-K8C8RLQ4`) and the GA4 Google tag (`G-BK3BD1QYQV`) for
+aggregate analytics, which sets analytics cookies; it sets no authentication or advertising cookies and
+loads no cross-site advertising pixels. Both ids live in `components/Analytics.tsx`. **Do not add a GA4 tag
+for the same measurement id inside the GTM container as well** — that would count every page view twice.
+Theme preference uses local storage; see `/privacy` §5. No cookie-consent banner is shown while analytics
+is the only optional storage and nothing is gated behind it — advertising or re-marketing would require
+one first. Security headers include CSP in report-only mode; the policy allows the GTM/GA hosts, and
+reports should still be reviewed before enforcement.
 
 ## Known gaps
 

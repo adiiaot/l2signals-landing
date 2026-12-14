@@ -144,7 +144,7 @@ export const PRODUCTS: Product[] = [
     statusLabel: 'Private · by invitation',
     tagline: 'Private trade setups, shared with invited members',
     description:
-      'A rule-based intraday XAU/USD engine operated by the business. Setups are shared with invited members through a private group, and each one states the direction, order type, entry, stop-loss, take-profit and the applicable trade-management instructions.',
+      'A rule-based intraday XAU/USD engine operated by the business. Each setup states the direction, order type, entry, stop, target and exit rule; members execute on their own broker.',
     audience: 'Experienced discretionary and prop-firm traders who can execute and size their own trades.',
     capabilities: [
       'Three-tier strategy stack with direction-aware routing',
@@ -165,7 +165,7 @@ export const PRODUCTS: Product[] = [
     statusLabel: 'In development',
     tagline: 'MetaTrader 5 Expert Advisor',
     description:
-      'A native MQL5 Expert Advisor built on the L2 Signals rules, designed to execute eligible setups automatically — the same entries, stop-loss and take-profit logic, with risk controls applied independently of signal generation. Built for the business and available to commission for your own rules.',
+      'A native MQL5 Expert Advisor built on the L2 rules: the same entries, stops and targets, with risk controls applied independently of signal generation. Available to commission for your own rules.',
     audience: 'Traders and firms who want systematic execution on MetaTrader 5 without placing every order by hand.',
     capabilities: [
       'Rule-based execution of eligible setups',
@@ -187,7 +187,7 @@ export const PRODUCTS: Product[] = [
     statusLabel: 'Planned',
     tagline: 'Market-analysis indicator',
     description:
-      'An indicator that surfaces the conditions behind a rule set on the chart, so a trader can study the logic rather than copy a black box. Planned for TradingView; custom indicator builds are quoted per project.',
+      'An indicator that puts the conditions behind a rule set on the chart, so the logic can be studied rather than trusted. Planned for TradingView; custom builds are quoted per project.',
     audience: 'Traders and firms who want the logic visible on their own charts.',
     capabilities: [
       'Planned: visualise the strategy conditions used by the engine',
@@ -204,7 +204,7 @@ export const PRODUCTS: Product[] = [
     statusLabel: 'Private · not for public release',
     tagline: 'Member application & analytics',
     description:
-      'The member application for signal access, performance reporting, trading journals, trade logs and strategy analytics. The internal dashboard already runs these tools; the member build stays private and is not released to the public.',
+      'The member application for signal access, outcomes, journals and analytics. The internal dashboard already runs these tools; the member build stays private.',
     audience: 'Invited members who want their signal history, execution record and analytics in one place.',
     capabilities: [
       'Member sign-in and access control',
@@ -222,7 +222,7 @@ export const PRODUCTS: Product[] = [
     statusLabel: 'Available — quoted',
     tagline: 'Build with the L2 team',
     description:
-      'Signals API access and custom trading systems, dashboards, business sites and fintech apps, scoped and quoted per project. This is a services track, not a self-serve product.',
+      'Signals API access and custom trading systems, dashboards and fintech apps, scoped and quoted per project — a services track, not a self-serve product.',
     audience: 'Traders, desks, prop firms and businesses that need a system or integration built.',
     capabilities: [
       'Signals, outcomes, trade history and proof endpoints',
@@ -264,7 +264,7 @@ export const JOURNEY = [
   {
     step: '02',
     title: 'Review the published record',
-    body: 'The live execution ledger and the back-tested study are published separately and labelled. Official engine outcomes are kept apart from any member\u2019s account results.',
+    body: 'The live execution ledger is published with its losses included and labelled as live. Official engine outcomes are kept apart from any member\u2019s account results.',
   },
   {
     step: '03',

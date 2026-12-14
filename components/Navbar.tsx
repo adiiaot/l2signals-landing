@@ -8,7 +8,6 @@ const LINKS = [
   { label: 'Services', href: '/services' },
   { label: 'L2 Signals', href: '/signals' },
   { label: 'Products', href: '#products' },
-  { label: 'Roadmap', href: '#roadmap' },
   { label: 'Legal', href: '/legal' },
   { label: 'Contact', href: '#contact' },
 ]

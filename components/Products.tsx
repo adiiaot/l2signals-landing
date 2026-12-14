@@ -1,10 +1,8 @@
 "use client"
 
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Check, Clock3, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Clock3, Sparkles } from 'lucide-react'
 import { PRODUCTS, type Product } from '../data/business'
-
-const CARD = { background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid var(--glass-border)' } as const
 
 function statusClass(status: Product['status']): string {
   if (status === 'live' || status === 'available') return 'badge-win'
@@ -38,19 +36,6 @@ function LinkButton({
   )
 }
 
-function CapabilityList({ items }: { items: string[] }) {
-  return (
-    <ul className="space-y-1.5">
-      {items.map((item) => (
-        <li key={item} className="flex gap-2 text-[11px] text-text-secondary leading-relaxed">
-          <Check className="w-3 h-3 shrink-0 mt-0.5 text-accent-gold" aria-hidden />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 export default function Products() {
   const reduce = useReducedMotion()
 
@@ -61,7 +46,7 @@ export default function Products() {
           <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">What the business runs and builds</p>
           <h2 className="text-lg sm:text-xl font-bold mt-1">One company. Four builds and a services track.</h2>
         </div>
-        <span className="text-[10px] font-mono text-text-muted">Status is updated when it changes — not when it is marketed</span>
+        <span className="text-[10px] font-mono text-text-muted">Status changes when the build changes</span>
       </div>
 
       <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -85,7 +70,7 @@ export default function Products() {
                     src={product.image}
                     alt={product.imageAlt || product.name}
                     loading="lazy"
-                    className="w-full h-[190px] sm:h-[220px] object-cover"
+                    className="w-full h-[170px] sm:h-[200px] object-cover"
                     whileHover={reduce ? undefined : { scale: 1.035 }}
                     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   />
@@ -115,29 +100,6 @@ export default function Products() {
 
               <p className="text-[11px] sm:text-xs text-text-secondary mt-2.5 leading-relaxed">{product.description}</p>
 
-              {featured && (
-                <div className="mt-3 rounded-lg p-2.5" style={CARD}>
-                  <p className="text-[9px] uppercase tracking-[0.12em] text-text-muted">Operated by the business</p>
-                  <p className="text-[11px] text-text-secondary mt-1 leading-relaxed">
-                    Private and by invitation. Members read and accept a written risk disclosure before any
-                    payment. The engine&rsquo;s live record and the back-tested study are published and labelled
-                    separately.
-                  </p>
-                </div>
-              )}
-
-              <div className="mt-3">
-                <p className="text-[9px] uppercase tracking-[0.14em] text-text-muted mb-1.5">For</p>
-                <p className="text-[11px] text-text-secondary leading-relaxed">{product.audience}</p>
-              </div>
-
-              <div className="mt-3 flex-1">
-                <p className="text-[9px] uppercase tracking-[0.14em] text-text-muted mb-1.5">
-                  {product.status === 'planned' ? 'Intended scope' : 'Capabilities'}
-                </p>
-                <CapabilityList items={product.capabilities} />
-              </div>
-
               {product.note && (
                 <p className="mt-3 text-[10px] font-mono text-text-muted flex items-start gap-1.5 leading-relaxed">
                   <Clock3 className="w-3 h-3 shrink-0 mt-0.5" aria-hidden />
@@ -145,7 +107,7 @@ export default function Products() {
                 </p>
               )}
 
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-2 mt-auto pt-3">
                 <LinkButton href={product.cta.href} variant={featured ? 'primary' : 'secondary'} external={product.cta.external}>
                   {product.cta.label}
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden />
@@ -160,12 +122,6 @@ export default function Products() {
           )
         })}
       </div>
-
-      <p className="text-[10px] text-text-muted mt-3 leading-relaxed">
-        L2 Signals is a private service of the business, not a product on general sale. The member application is
-        a private build and is not publicly available. L2 EA and L2 Indicator are not currently for sale; custom
-        work on either is scoped and quoted per project.
-      </p>
     </section>
   )
 }
