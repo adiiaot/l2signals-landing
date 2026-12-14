@@ -336,6 +336,168 @@ body::before {
 .quote-intro h1 { max-width: 16ch; }
 .member-docs-intro h1 { max-width: 18ch; }
 
+/* A reading measure. The editorial pages previously ran body copy the full
+   width of a 6xl container — a ~150-character line on a desktop, which is what
+   made the site feel wide and "landscaped" rather than readable. */
+.editorial-page p,
+.editorial-page li { max-width: 68ch; }
+
+/* Homepage product panels.
+ *
+ * These are deliberately NOT `.card`: the editorial rules above strip a `.card`
+ * down to a transparent row with a bottom border and no horizontal padding, and
+ * the old image blocks carried negative margins. Once the padding was gone the
+ * image hung outside its own panel and overlapped the next column — which is
+ * exactly what the grid looked like. A product is a panel of its own here, in
+ * the same visual language as the product page's desk cards. */
+.business-products {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .business-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .business-products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.business-product {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(var(--text-primary-rgb) / 0.12);
+  border-radius: 16px;
+  background: linear-gradient(158deg, rgb(var(--surface-raised-rgb) / 0.92), rgb(var(--surface-rgb) / 0.96));
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.business-product:hover {
+  border-color: rgb(var(--accent-gold-rgb) / 0.4);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+}
+
+.business-product__visual {
+  position: relative;
+  height: 96px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-bottom: 1px solid rgb(var(--text-primary-rgb) / 0.09);
+  background: radial-gradient(ellipse at 18% 0%, rgb(var(--accent-gold-rgb) / 0.1), transparent 62%);
+}
+
+.business-product__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.business-product__visual svg {
+  position: absolute;
+  inset: 14px 0 8px;
+  width: 100%;
+  height: calc(100% - 22px);
+}
+
+.business-product__grid {
+  fill: none;
+  stroke: rgb(var(--text-primary-rgb) / 0.08);
+  stroke-width: 1;
+}
+
+.business-product__trace {
+  fill: none;
+  stroke: rgb(var(--accent-gold-rgb) / 0.65);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 220ms ease;
+}
+
+.business-product:hover .business-product__trace { stroke: rgb(var(--accent-gold-rgb)); }
+
+.business-product__code {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  z-index: 1;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--text-muted-rgb));
+}
+
+.business-product__badge {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 4px 9px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+.business-product__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 16px 18px;
+}
+
+.business-product__points {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.business-product__points li {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: rgb(var(--text-secondary-rgb));
+}
+
+.business-product__points li::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 4px;
+  height: 4px;
+  margin-top: 7px;
+  border-radius: 999px;
+  background: rgb(var(--accent-gold-rgb) / 0.75);
+}
+
+.business-product__note {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  color: rgb(var(--text-muted-rgb));
+}
+
+.business-product__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
 .editorial-page > .card:first-child {
   padding: clamp(1.5rem, 4vw, 3.25rem) 0 !important;
 }

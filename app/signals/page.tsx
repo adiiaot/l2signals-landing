@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import SignalsHero from '@/components/SignalsHero'
+import DeskSection from '@/components/DeskSection'
 import SignalsTechnology from '@/components/SignalsTechnology'
 import SignalsDesks from '@/components/SignalsDesks'
 import SignalsSpotlight from '@/components/SignalsSpotlight'
 import ProofSection from '@/components/ProofSection'
+import SignalsTrust from '@/components/SignalsTrust'
 import Methodology from '@/components/Methodology'
 import HowItWorks from '@/components/HowItWorks'
 import Pricing from '@/components/Pricing'
@@ -40,7 +42,9 @@ export default function SignalsPage() {
       <SignalsTechnology />
       <SignalsDesks />
       <SignalsSpotlight />
+      <DeskSection />
       <ProofSection />
+      <SignalsTrust />
       <Methodology />
       <HowItWorks />
       <Pricing />

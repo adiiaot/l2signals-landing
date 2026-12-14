@@ -18,8 +18,8 @@ This repo is separate from `l2signal_web` (private dashboard / signal engine) an
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Business homepage: animated desk preview, scroll-triggered system assembly, about, products, proof of work, founder, FAQ, contact |
-| `/signals` | The private product: system story, live execution ledger, back-tested study, methodology, access terms, invite request |
+| `/` | Business homepage: hero, about the business, interactive product panels, proof of work, founder, FAQ, contact |
+| `/signals` | The private product: system story, desks, at-a-glance, interface preview, live ledger, trust terms, methodology, access terms, invite request |
 | `/services` | Services tracks (Signals API, custom systems, apps, hire/partnership) |
 | `/quote` | Scoped quote request (email draft; no server-side payment) |
 | `/pay` | Checkout for an invited member: disclosure, mandatory consent, then the fee; Paystack / crypto / bank transfer |
@@ -58,8 +58,12 @@ redirect to the canonical routes in `next.config.js`. Do not duplicate the docum
   the three consent statements are ticked. `data/business.ts` `OFFER` mirrors the checkout defaults
   for display; `l2signal_web` → `config/payments` is authoritative for the amount charged.
 - Results are data: wins, losses, unfilled setups and R. Never currency profit, never an income claim.
-  Label every figure: the 2022–2026 study (4,483 trades, 50.8% WR, +0.45R per trade, PF 1.93,
-  +2,031R net) is **BACK-TESTED**; the execution ledger is **LIVE** and is not merged with it.
+  The public surfaces publish only the **LIVE** execution ledger (`components/ProofSection.tsx`), and it is
+  never merged with a study. **No back-tested study is published on this site** (removed 2026-12-14): the
+  study components are gone and `data/stats.ts` is retained, unused, so figures can only be restored
+  deliberately. “Backtests” remain a service the business sells; quoting a study figure as a result is not
+  permitted, and `RISK_NOTICE` must still warn that past or back-tested performance does not guarantee
+  future results.
 - Do not state a release date, broker, address or integration that is not verified. Product statuses
   are deliberately conservative (“in development” ≠ “available”).
 - **Registration is a verified fact** (business name registered with the CAC on 1 November 2026;
@@ -73,9 +77,12 @@ redirect to the canonical routes in `next.config.js`. Do not duplicate the docum
 ## L2 Signals product-page experience
 
 `/signals` is composed as a product narrative: `SignalsHero` (an interactive, explicitly illustrative
-system diagram), `SignalsTechnology` (market context → rule evaluation → order plan), and `SignalsDesks`
-(intraday, swing and print-desk scope) lead into the existing live ledger, back-tested study, methodology,
-access and invitation sections. The diagram is decorative and does not request or imply live prices.
+system diagram), `SignalsTechnology` (market context → rule evaluation → order plan), `SignalsDesks`
+(intraday, swing and print-desk scope) and `SignalsSpotlight` lead into `DeskSection` (the interface a
+member opens before a session), the live ledger (`ProofSection`), `SignalsTrust` (the terms the product
+is run on), methodology, access and invitation sections. The homepage carries no product desk preview and
+no product trust section — both live here, because both describe L2 Signals rather than the business. The
+diagram is decorative and does not request or imply live prices.
 
 The page reuses the site's existing Framer Motion dependency for restrained entrance/reveal transitions;
 its interactive stages are keyboard operable, and motion is disabled when `prefers-reduced-motion` is set.
@@ -86,10 +93,13 @@ No animation dependency, market-data integration, payment flow or public pricing
 
 The business homepage, Services, quote, checkout, legal and policy routes share the editorial design system in
 `app/globals.css`: open layouts, restrained separators, Space Grotesk headings, Inter body copy, consistent
-green accents, clear focus states and responsive form controls. Panels are reserved for meaningful content such
-as the product preview; nested decorative boxes are flattened. `site-main` provides the shared page canvas,
-`editorial-page` styles standalone content and policy reading, and `/signals` keeps its product-specific hero
-and system diagrams while using the same typography and palette. The shared Navbar, Footer and mobile CTA use
+green accents, clear focus states and responsive form controls. Long-form body copy is capped at a 68ch
+reading measure, so a paragraph cannot run the full width of a wide container; the Services, quote and policy
+index containers are 5xl rather than 6xl. Panels are reserved for meaningful content: the homepage product grid
+uses its own `.business-product` panels (deliberately not `.card`, which the editorial rules flatten to a
+transparent row with no horizontal padding), and `/signals` keeps its product-specific hero and system
+diagrams while using the same typography and palette. `site-main` provides the shared page canvas,
+`editorial-page` styles standalone content and policy reading, and the shared Navbar, Footer and mobile CTA use
 the same spacing tokens. The checkout and consent logic are unchanged by this styling layer.
 
 ## Policy PDFs

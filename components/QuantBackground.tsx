@@ -191,10 +191,10 @@ export default function QuantBackground() {
         >
           {Array.from({ length: 2 }).map((_, k) => (
             <span key={k} className="flex gap-8">
-              <span>λ L2_SIGNALS · 3_STRATEGIES · PENDING_LIMIT_ENTRY · 1–2%_RISK</span>
-              <span>EMA20 · ADX · RSI · ATR · 21:00_UTC_CLOSE</span>
-              <span>XAU/USD · 15M · MT5_FEED · LIVE_LEDGER</span>
-              <span>DETERMINISTIC · MT5_FEED · LIVE_LEDGER</span>
+              <span>λ L2 SIGNALS SERVICES · SOFTWARE · IT SUPPORT · TRADING TOOLS · CONSULTANCY</span>
+              <span>SCOPED · SPECIFIED · BUILT · TESTED · MAINTAINED</span>
+              <span>WEB · MOBILE · APIs · DASHBOARDS · AUTOMATION · INTEGRATIONS</span>
+              <span>PROVEN BY A PRODUCT WE BUILD AND RUN OURSELVES</span>
             </span>
           ))}
         </motion.div>

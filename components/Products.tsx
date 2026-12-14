@@ -36,79 +36,88 @@ function LinkButton({
   )
 }
 
+/**
+ * One abstract trace per panel — the same visual language as the product page's
+ * desk cards, so a product reads as a thing that exists rather than a row of
+ * text. It is decoration, not data, and is hidden from assistive technology.
+ */
+const TRACES = [
+  'M2 70 40 58 66 64 96 42 126 52 152 36 178 44 208 22 236 32 266 16 298 25 330 10',
+  'M2 74C46 70 58 48 92 54S134 30 168 38 212 16 248 26 292 8 330 6',
+  'M2 66H84L98 65 110 24 122 88 136 48 150 64H214',
+  'M2 76 44 62 70 68 100 46 130 54 158 38 186 46 214 24 244 33 272 16 330 12',
+  'M2 70H40V40H78V60H116V22H154V54H192V32H230V64H330',
+]
+
+function codeFor(product: Product): string {
+  return product.id.replace(/-/g, ' ').toUpperCase()
+}
+
 export default function Products() {
   const reduce = useReducedMotion()
 
   return (
     <section id="products" className="max-w-6xl mx-auto px-4 py-6 scroll-mt-20">
-      <div className="flex flex-wrap items-end justify-between gap-3 mb-3">
-        <div>
-          <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">What the business runs and builds</p>
-          <h2 className="text-lg sm:text-xl font-bold mt-1">One company. Four builds and a services track.</h2>
-        </div>
-        <span className="text-[10px] font-mono text-text-muted">Status changes when the build changes</span>
+      <div className="mb-4">
+        <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">What the business runs and builds</p>
+        <h2 className="text-lg sm:text-xl font-bold mt-1">One company. Four builds and a services track.</h2>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-        {PRODUCTS.map((product, index) => {
-          const featured = Boolean(product.featured)
-          return (
-            <motion.article
-              key={product.id}
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.45, delay: index * 0.06 }}
-              whileHover={reduce ? undefined : { y: -4 }}
-              className={`card group flex flex-col overflow-hidden ${
-                featured ? 'md:col-span-2 lg:col-span-2' : ''
-              }`}
-            >
-              {product.image && (
-                <div className="relative -mx-4 -mt-4 sm:-mx-5 sm:-mt-5 mb-4 overflow-hidden border-b" style={{ borderColor: 'var(--glass-border)' }}>
-                  <motion.img
-                    src={product.image}
-                    alt={product.imageAlt || product.name}
-                    loading="lazy"
-                    className="w-full h-[170px] sm:h-[200px] object-cover"
-                    whileHover={reduce ? undefined : { scale: 1.035 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                  <div
-                    className="absolute inset-x-0 bottom-0 h-20 pointer-events-none"
-                    style={{ background: 'linear-gradient(180deg, transparent, rgba(10,14,20,0.72))' }}
-                  />
-                  <span
-                    className="absolute left-3 bottom-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur"
-                    style={{ background: 'rgba(0,0,0,0.55)', border: '1px solid rgba(255,255,255,0.18)' }}
-                  >
-                    <Sparkles className="w-3 h-3" style={{ color: 'var(--accent-gold)' }} aria-hidden />
-                    MetaTrader 5 · Expert Advisor
-                  </span>
-                </div>
-              )}
+      <div className="business-products">
+        {PRODUCTS.map((product, index) => (
+          <motion.article
+            key={product.id}
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.45, delay: index * 0.05 }}
+            whileHover={reduce ? undefined : { y: -4 }}
+            className="business-product"
+          >
+            {product.image ? (
+              <div className="business-product__visual">
+                <img src={product.image} alt={product.imageAlt || product.name} loading="lazy" />
+                <span className="business-product__badge">
+                  <Sparkles className="w-3 h-3" style={{ color: 'var(--accent-gold)' }} aria-hidden />
+                  MetaTrader 5
+                </span>
+              </div>
+            ) : (
+              <div className="business-product__visual business-product__visual--trace" aria-hidden="true">
+                <span className="business-product__code">{codeFor(product)}</span>
+                <svg viewBox="0 0 332 84" preserveAspectRatio="none">
+                  <path className="business-product__grid" d="M0 26H332M0 56H332" />
+                  <path className="business-product__trace" d={TRACES[index % TRACES.length]} />
+                </svg>
+              </div>
+            )}
 
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <h3 className="text-sm sm:text-base font-bold leading-tight">{product.name}</h3>
-                  <p className="text-[11px] text-text-muted mt-0.5">{product.tagline}</p>
-                </div>
-                <span className={`${statusClass(product.status)} shrink-0 text-[9px] px-2 py-0.5`}>
+            <div className="business-product__body">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <h3 className="text-base font-bold leading-tight">{product.name}</h3>
+                <span className={`${statusClass(product.status)} text-[9px] px-2 py-0.5`}>
                   {product.statusLabel}
                 </span>
               </div>
+              <p className="text-[11px] text-text-muted mt-1 leading-snug">{product.tagline}</p>
 
-              <p className="text-[11px] sm:text-xs text-text-secondary mt-2.5 leading-relaxed">{product.description}</p>
+              <p className="text-xs text-text-secondary mt-3 leading-relaxed">{product.description}</p>
+
+              <ul className="business-product__points">
+                {product.capabilities.slice(0, 2).map((capability) => (
+                  <li key={capability}>{capability}</li>
+                ))}
+              </ul>
 
               {product.note && (
-                <p className="mt-3 text-[10px] font-mono text-text-muted flex items-start gap-1.5 leading-relaxed">
+                <p className="business-product__note">
                   <Clock3 className="w-3 h-3 shrink-0 mt-0.5" aria-hidden />
                   {product.note}
                 </p>
               )}
 
-              <div className="mt-3 flex flex-wrap gap-2 mt-auto pt-3">
-                <LinkButton href={product.cta.href} variant={featured ? 'primary' : 'secondary'} external={product.cta.external}>
+              <div className="business-product__actions">
+                <LinkButton href={product.cta.href} variant={product.featured ? 'primary' : 'secondary'} external={product.cta.external}>
                   {product.cta.label}
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden />
                 </LinkButton>
@@ -118,9 +127,9 @@ export default function Products() {
                   </LinkButton>
                 )}
               </div>
-            </motion.article>
-          )
-        })}
+            </div>
+          </motion.article>
+        ))}
       </div>
     </section>
   )

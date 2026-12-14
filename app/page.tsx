@@ -1,10 +1,8 @@
 import type { Metadata } from 'next'
 import Hero from '../components/Hero'
-import DeskSection from '../components/DeskSection'
 import AboutBusiness from '../components/AboutBusiness'
 import Products from '../components/Products'
 import ProofOfWork from '../components/ProofOfWork'
-import Why from '../components/Why'
 import FAQ from '../components/FAQ'
 import Founder from '../components/Founder'
 import Link from 'next/link'
@@ -18,12 +16,10 @@ export default function Page() {
   return (
     <div className="business-home space-y-2">
       <Hero />
-      <DeskSection />
       <AboutBusiness />
       <Products />
       <ProofOfWork />
       <Founder />
-      <Why />
       <FAQ />
 
       <section id="contact" className="max-w-6xl mx-auto px-4 py-6 scroll-reveal scroll-mt-20">

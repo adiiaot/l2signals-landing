@@ -3,12 +3,12 @@ import DeskWidget from './DeskWidget'
 import Reveal from './Reveal'
 
 /**
- * The desk preview band, directly under the hero.
+ * The product's interface preview.
  *
- * The homepage argues in prose for three sections before it shows anything the
- * business actually made. This puts the work in front of the reader immediately
- * — as an interface, not a screenshot of a result — and it is the one place on
- * the page where something moves without being scrolled into view.
+ * It lives on the product page, not the business homepage: it shows the panel a
+ * member opens before a session — instrument, price, the levels either side and
+ * the clock. The work is in front of the reader as an interface, not a
+ * screenshot of a result, and the order is placed in the member's own terminal.
  */
 export default function DeskSection() {
   return (
@@ -26,11 +26,11 @@ export default function DeskSection() {
               so access never means control of an account.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap gap-2 mt-4">
-              <Link href="/signals" className="btn-primary rounded-full px-5 py-2.5 text-xs justify-center">
-                How the product works
-              </Link>
-              <Link href="/services" className="btn-secondary rounded-full px-5 py-2.5 text-xs justify-center">
+              <Link href="/services" className="btn-primary rounded-full px-5 py-2.5 text-xs justify-center">
                 Build something like it
+              </Link>
+              <Link href="#methodology" className="btn-secondary rounded-full px-5 py-2.5 text-xs justify-center">
+                How it is measured
               </Link>
             </div>
           </div>
