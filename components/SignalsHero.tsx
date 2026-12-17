@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 
+const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.l2signals.com').replace(/\/$/, '')
 const STAGES = [
   {
     label: 'Context',
@@ -96,9 +97,9 @@ export default function SignalsHero() {
             <a href="#invite" className="signals-button signals-button--primary">
               Request an invitation <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            <Link href="/app" className="signals-button signals-button--primary">
+            <a href={APP_URL} target="_blank" rel="noopener" className="signals-button signals-button--primary">
               Open L2 Signals App <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </a>
             <a href="#technology" className="signals-button signals-button--quiet">
               Explore the system <ArrowDown className="h-4 w-4" aria-hidden="true" />
             </a>

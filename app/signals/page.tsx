@@ -12,6 +12,8 @@ import HowItWorks from '@/components/HowItWorks'
 import Pricing from '@/components/Pricing'
 import JsonLd from '@/components/JsonLd'
 import { BUSINESS, RISK_NOTICE } from '@/data/business'
+
+const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.l2signals.com').replace(/\/$/, '')
 import { SIGNALS_DESCRIPTION, SIGNALS_STRUCTURED_DATA, SIGNALS_TITLE } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -84,9 +86,9 @@ export default function SignalsPage() {
               <Link href="/pay" className="btn-secondary rounded-full px-5 py-2.5 text-xs justify-center">
                 Already invited? Activate access
               </Link>
-              <Link href="/app" className="btn-primary rounded-full px-5 py-2.5 text-xs justify-center">
+              <a href={APP_URL} target="_blank" rel="noopener" className="btn-primary rounded-full px-5 py-2.5 text-xs justify-center">
                 Open L2 Signals App
-              </Link>
+              </a>
               <p className="text-[10px] text-text-muted leading-relaxed">
                 No card details are handled by this site. Payments are processed by Paystack or verified by hand
                 from a transaction hash or bank reference.

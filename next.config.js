@@ -43,7 +43,10 @@ const nextConfig = {
    * duplicating the content or creating two versions that could drift.
    */
   async redirects() {
+    const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.l2signals.com').replace(/\/$/, '')
     return [
+      // The app has its own site; no duplicate portfolio page on the business site.
+      { source: '/app', destination: appUrl, permanent: true },
       // The refunds page is retired; the refund term now lives in section 14
       // of the Subscription Terms instead.
       { source: '/policies/refunds-and-cancellations', destination: '/policies/subscription-terms#section-14', permanent: true },

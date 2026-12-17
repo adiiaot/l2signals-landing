@@ -600,7 +600,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
   }
 
   return (
-    <div className="editorial-page max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-8 space-y-4">
+    <div className="editorial-page max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-4">
       {/* Tier + period */}
       <div className="card">
         <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Choose your tier</p>

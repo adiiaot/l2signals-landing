@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ShieldCheck } from 'lucide-react'
 import { RISK_NOTICE } from '../data/business'
 
-type Account = 'demo' | 'prop'
+type Account = 'live' | 'demo' | 'prop'
 type Outcome = 'win' | 'loss' | 'expired' | 'unknown'
 
 interface TradeRow {
@@ -22,7 +22,6 @@ interface TradeRow {
   rr: number | null
 }
 
-const VISIBLE_TRADES = 30
 
 function finite(value: unknown): number | null {
   if (value === null || value === undefined || value === '') return null
@@ -123,7 +122,7 @@ function fmtR(value: number | null): string {
 
 export default function ProofSection() {
   const reduce = useReducedMotion()
-  const [tab, setTab] = useState<Account>('demo')
+  const [tab, setTab] = useState<Account>('live')
   const [trades, setTrades] = useState<TradeRow[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
@@ -177,7 +176,7 @@ export default function ProofSection() {
     return { decided, wins, losses, expired, withR, totalR, winRate }
   }, [trades])
 
-  const shown = trades.slice(0, VISIBLE_TRADES)
+  const shown = trades
 
   return (
     <section id="proof" className="max-w-6xl mx-auto px-4 py-6 scroll-mt-20 scroll-reveal">
@@ -188,30 +187,28 @@ export default function ProofSection() {
           </p>
           <h2 className="text-lg sm:text-xl font-bold mt-1">The execution ledger</h2>
           <p className="text-[11px] text-text-muted mt-1 max-w-2xl leading-relaxed">
-            Trades recorded by the operator on the demo and prop accounts. Realised R is shown only where the
+            Trades recorded by the operator on the live L2 Cent account, demo and prop accounts. Realised R is shown only where the
             record supports it. This is execution data — not the official engine record, and not a promise for
             your account. Wins, losses and unfilled setups are all listed.
           </p>
         </div>
         <div className="flex items-center justify-center gap-1 p-1 rounded-full w-full sm:w-auto" style={{ background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid var(--glass-border)' }} role="tablist" aria-label="Account">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'demo'}
-            onClick={() => setTab('demo')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition ${tab === 'demo' ? 'bg-accent-gold text-white' : 'text-text-muted hover:text-text-primary'}`}
-          >
-            Demo
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'prop'}
-            onClick={() => setTab('prop')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition ${tab === 'prop' ? 'bg-accent-gold text-white' : 'text-text-muted hover:text-text-primary'}`}
-          >
-            Prop
-          </button>
+          {([
+            ['live', 'Live'],
+            ['demo', 'Demo'],
+            ['prop', 'Prop'],
+          ] as const).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={tab === key}
+              onClick={() => setTab(key)}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition ${tab === key ? 'bg-accent-gold text-white' : 'text-text-muted hover:text-text-primary'}`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -240,7 +237,7 @@ export default function ProofSection() {
         ) : (
           <>
             <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono">
-              <span className="badge-info">{tab === 'demo' ? 'Demo account' : 'Prop account'}</span>
+              <span className="badge-info">{tab === 'live' ? 'Live account' : tab === 'demo' ? 'Demo account' : 'Prop account'}</span>
               <span className="text-text-muted">{trades.length} recorded trades</span>
               <span className="text-text-muted">· {summary.decided} decided</span>
               <span className="text-text-muted">· {summary.wins}W / {summary.losses}L</span>
@@ -280,7 +277,8 @@ export default function ProofSection() {
               </div>
             </div>
 
-            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-3 max-h-[440px] overflow-y-auto pr-1" aria-label={`${tab} account trades`}>
+              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map((trade, index) => {
                 const tone =
                   trade.outcome === 'loss'
@@ -329,6 +327,7 @@ export default function ProofSection() {
                   </motion.article>
                 )
               })}
+              </div>
             </div>
 
             <p className="text-[10px] text-text-muted mt-3 leading-relaxed">
@@ -337,7 +336,7 @@ export default function ProofSection() {
               win/loss tally but is excluded from Known R. Planned R and an assumed stop distance are never
               substituted. The official monthly Net R — measured from engine outcomes — is published separately
               from this execution ledger.
-              {trades.length > VISIBLE_TRADES && ` The summary covers all ${trades.length} recorded trades; the latest ${VISIBLE_TRADES} are shown.`}
+              {trades.length > 0 && ` Scroll the ledger to view all ${trades.length} recorded trades.`}
             </p>
           </>
         )}

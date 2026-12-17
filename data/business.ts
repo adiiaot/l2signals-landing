@@ -212,7 +212,7 @@ export const PRODUCTS: Product[] = [
       'Installable PWA with Web Push, email and in-app alerts',
       'Email/password accounts with verification and session controls',
     ],
-    cta: { label: 'View L2 Signals App', href: '/app' },
+    cta: { label: 'Open L2 Signals App', href: 'https://app.l2signals.com', external: true },
     note: 'Free registration is open. L2 Lite, L2 Standard and L2 Pro are activated by operator-issued access codes; plans and billing are handled inside the app.',
   },
   {

@@ -9,7 +9,7 @@ export default function Footer() {
 
   return (
     <footer className="site-footer border-t mt-16" style={{ borderColor: 'var(--glass-border)' }}>
-      <div className="max-w-6xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-6 text-sm">
+      <div className="max-w-6xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-sm">
         <div className="space-y-3 sm:col-span-2">
           <div className="flex items-center gap-3">
             <img src="/images/l2signals_logo.jpg" alt="L2 Signals Services" className="w-9 h-9 rounded-xl object-cover" />
@@ -39,17 +39,7 @@ export default function Footer() {
             <Link href="/services#systems" className={CARD_LINK}>Algorithmic trading tools</Link>
             <Link href="/services#advisory" className={CARD_LINK}>Technology consultancy</Link>
             <Link href="/quote" className={CARD_LINK}>Request a quote</Link>
-          </div>
-        </div>
-
-        <div>
-          <p className="font-bold text-text-primary mb-3">Products</p>
-          <div className="space-y-2">
-            <Link href="/signals" className={CARD_LINK}>L2 Signals — private</Link>
-            <Link href="/#products" className={CARD_LINK}>L2 EA — in development</Link>
-            <Link href="/#products" className={CARD_LINK}>L2 Indicator — planned</Link>
-            <Link href="/app" className={CARD_LINK}>L2 Signals App</Link>
-            <Link href="/services#api" className={CARD_LINK}>Signals API</Link>
+            <Link href="/dispatch" className={CARD_LINK}>Dispatch letter</Link>
           </div>
         </div>
 

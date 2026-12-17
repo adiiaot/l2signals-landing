@@ -8,7 +8,6 @@ const LINKS = [
   { label: 'Services', href: '/services' },
   { label: 'L2 Signals', href: '/signals' },
   { label: 'Products', href: '#products' },
-  { label: 'Legal', href: '/legal' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -75,7 +74,7 @@ export default function Navbar() {
             ))}
           </nav>
           <div className="flex items-center gap-1.5">
-            <a href="https://t.me/l2signals" target="_blank" rel="noopener" className="site-header__cta hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition">
+            <a href="/dispatch" className="site-header__cta hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition">
               Follow updates
             </a>
             <button
@@ -128,7 +127,7 @@ export default function Navbar() {
               </div>
               <div className="p-4 border-t space-y-2" style={{ borderColor: 'var(--glass-border)' }}>
                 <a href="/signals" onClick={() => setOpen(false)} className="btn-primary w-full justify-center">L2 Signals</a>
-                <a href="https://t.me/l2signals" target="_blank" rel="noopener" className="btn-secondary w-full justify-center">Public channel</a>
+                <a href="/dispatch" onClick={() => setOpen(false)} className="btn-secondary w-full justify-center">Follow updates</a>
                 <a href="mailto:l2signalslab@gmail.com" className="btn-secondary w-full justify-center">Email the business</a>
               </div>
             </motion.div>

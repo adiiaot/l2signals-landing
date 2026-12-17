@@ -271,8 +271,8 @@ body::before {
 
 .editorial-page > * { position: relative; z-index: 1; }
 
-.site-main > :not(.signals-page) .card,
-.site-main > :not(.signals-page) .card-glow {
+.site-main > .business-home .card,
+.site-main > .business-home .card-glow {
   background: transparent !important;
   border: 0 !important;
   border-bottom: 1px solid rgb(var(--text-primary-rgb) / 0.12) !important;
@@ -285,10 +285,10 @@ body::before {
   backdrop-filter: none !important;
 }
 
-.site-main > :not(.signals-page) .card::before,
-.site-main > :not(.signals-page) .card-glow::before { display: none; }
+.site-main > .business-home .card::before,
+.site-main > .business-home .card-glow::before { display: none; }
 
-.site-main > :not(.signals-page) .card:hover {
+.site-main > .business-home .card:hover {
   border-bottom-color: rgb(var(--accent-gold-rgb) / 0.48) !important;
   box-shadow: none !important;
 }
@@ -297,12 +297,12 @@ body::before {
   animation: editorial-grid-drift-two 42s linear infinite;
 }
 
-.site-main > :not(.signals-page) .card-glow {
+.site-main > .business-home .card-glow {
   border-bottom: 2px solid rgb(var(--accent-gold-rgb) / 0.72) !important;
 }
 
-.site-main > :not(.signals-page) div.rounded-xl[style],
-.site-main > :not(.signals-page) a.rounded-xl[style] {
+.site-main > .business-home div.rounded-xl[style],
+.site-main > .business-home a.rounded-xl[style] {
   background: transparent !important;
   border: 0 !important;
   border-top: 1px solid rgb(var(--text-primary-rgb) / 0.1) !important;
@@ -581,8 +581,8 @@ body::before {
 
 @media (max-width: 640px) {
   .editorial-page h1 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
-  .site-main > :not(.signals-page) .card,
-  .site-main > :not(.signals-page) .card-glow { border-radius: 0; }
+  .site-main > .business-home .card,
+  .site-main > .business-home .card-glow { border-radius: 0; }
 }
 
 /* ---------------------------------------------------------------------------

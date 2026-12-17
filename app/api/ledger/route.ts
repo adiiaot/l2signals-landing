@@ -14,7 +14,7 @@ import { NextResponse } from 'next/server'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
-const ALLOWED_ACCOUNTS = new Set(['demo', 'prop'])
+const ALLOWED_ACCOUNTS = new Set(['live', 'demo', 'prop'])
 
 function origin(): string | null {
   const raw = process.env.L2_WEB_API_URL || 'https://operator.l2signals.com'
