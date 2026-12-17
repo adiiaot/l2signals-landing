@@ -9,10 +9,11 @@ quoted per project.
 invited group — and it is published as proof of work: a running engine, a private community, a member
 application and a record that includes the losses. It is not a public signal service and the business
 is not presented as a signal provider. **L2 EA** is in development, **L2 Indicator** is planned, and the
-**L2 Signals App** is a private build that is not publicly released.
+**L2 Signals App** is an open-registration member workspace (journal, analytics, prop suite, Academy,
+News Print Desk and a private signal feed activated by operator-issued access code on L2 Lite / Standard / Pro) at `/app`.
 
-This repo is separate from `l2signal_web` (private dashboard / signal engine) and `l2signal_bot`
-(payments and membership only).
+This repo is separate from `l2signal_web` (private dashboard / signal engine), `l2signals_app`
+(public/member app) and `l2signal_bot` (payments and membership only).
 
 ## Routes
 
@@ -20,6 +21,7 @@ This repo is separate from `l2signal_web` (private dashboard / signal engine) an
 | --- | --- |
 | `/` | Business homepage: hero, about the business, interactive product panels, proof of work, founder, FAQ, contact |
 | `/signals` | The private product: system story, desks, at-a-glance, interface preview, live ledger, trust terms, methodology, access terms, invite request |
+| `/app` | L2 Signals App marketing page: member workspace features, UNCONFIRMED/CONFIRMED semantics, Print Desk overview, invitation-beta access, FAQ, links to the app |
 | `/services` | Services tracks (Signals API, custom systems, apps, hire/partnership) |
 | `/quote` | Scoped quote request (email draft; no server-side payment) |
 | `/pay` | Checkout for an invited member: disclosure, mandatory consent, then the fee; Paystack / crypto / bank transfer |
@@ -180,6 +182,8 @@ Copy `.env.example` and set the values in Vercel. Required for real payments:
   unavailable, `/api/ledger` returns an honest unavailable response rather than a fabricated record.
 - `NEXT_PUBLIC_SITE_URL` — canonical origin, OG URLs, canonical tags, `robots.txt` and sitemap;
   production is `https://l2signals.com`.
+- `NEXT_PUBLIC_APP_URL` — member app origin used by `/app` links; production defaults to
+  `https://app.l2signals.com`.
 - `NEXT_PUBLIC_TELEGRAM_BOT_URL` — optional bot deep link for identity.
 - `PAYMENTS_AUTO_VERIFY` — `false` by default; manual review.
 - `BOT_API_URL` / `PAYMENT_VERIFY_SECRET` — bot verify bridge, when enabled.
