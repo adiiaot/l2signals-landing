@@ -52,7 +52,6 @@ const CORE_DOCS = [
   { label: 'Privacy Policy', href: '/privacy', slug: 'privacy' },
   { label: 'Trading Risk Disclosure', href: '/policies/trading-risk-disclosure', slug: 'trading-risk-disclosure' },
   { label: 'Subscription Terms', href: '/policies/subscription-terms', slug: 'subscription-terms' },
-  { label: 'Refunds & Cancellations', href: '/policies/refunds-and-cancellations', slug: 'refunds-and-cancellations' },
 ] as const
 
 const EXTRA_DOCS = [

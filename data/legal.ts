@@ -10,9 +10,9 @@
  * does not require a bump.
  */
 
-export const LEGAL_EFFECTIVE = '1 December 2026'
-export const LEGAL_VERSION = '2026.12.1'
-export const LEGAL_LAST_REVIEWED = '17 November 2026'
+export const LEGAL_EFFECTIVE = '17 December 2026'
+export const LEGAL_VERSION = '2026.12.2'
+export const LEGAL_LAST_REVIEWED = '17 December 2026'
 
 export type LegalCategory = 'core' | 'trading' | 'subscription' | 'programme'
 
@@ -88,13 +88,6 @@ export const LEGAL_DOCS: LegalDoc[] = [
     category: 'subscription',
     href: '/policies/subscription-terms',
     pdf: '/policies/l2-signals-subscription-terms-and-conditions.pdf',
-  }),
-  published({
-    slug: 'refunds-and-cancellations',
-    title: 'Refunds & Cancellations',
-    short: 'How to cancel, when access ends, duplicate payments and the refund position.',
-    category: 'subscription',
-    href: '/policies/refunds-and-cancellations',
   }),
   published({
     slug: 'performance-measurement',
