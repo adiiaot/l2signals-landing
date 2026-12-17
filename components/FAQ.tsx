@@ -18,10 +18,39 @@ const FAQS: { q: string; a: React.ReactNode; highlight?: boolean }[] = [
     highlight: true,
   },
   {
+    q: 'Why does a software company run its own trading product?',
+    a: (
+      <>
+        Because a claim about building signal engines is worth little without one running. L2 Signals is the
+        proof of work: an engine, a private community and an application, with a record that includes the losses.
+      </>
+    ),
+  },
+  {
     q: 'Is L2 Signals for sale to the public?',
     a: (
       <>
-        No. It is one private product of the business, offered by invitation. The member application is private.
+        No. It is one private product of the business, offered by invitation to a small group, each of whom
+        accepts a written risk disclosure before paying. The member application is a private build.
+      </>
+    ),
+  },
+  {
+    q: 'What is the engine?',
+    a: (
+      <>
+        A rules-based intraday XAU/USD engine with three strategy modules and direction-aware routing. Each setup
+        states one order type — market or pending — with entry, stop, target and expiry, and trades run to the
+        21:00 UTC close.
+      </>
+    ),
+  },
+  {
+    q: 'How are results reported?',
+    a: (
+      <>
+        As data, never as an income claim. The live ledger lists wins, partials, losses and unfilled setups,
+        and the losses are published beside the wins. Nothing here is presented as a promise of profit.
       </>
     ),
   },

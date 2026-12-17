@@ -19,7 +19,9 @@ export default function Footer() {
             </div>
           </div>
           <p className="text-xs text-text-muted leading-relaxed">
-            We build websites, apps, trading systems, EAs, indicators and IT solutions. L2 Signals is our own product.
+            L2 Signals Services is a software development business. We build trading systems, signal engines,
+            Expert Advisors, indicators, dashboards, websites and mobile applications, and we support the systems
+            we build. L2 Signals is one private product of the business and its proof of work.
           </p>
           <p className="text-[10px] text-text-muted leading-relaxed">
             We do not manage member funds and we do not trade on a member&rsquo;s account.
