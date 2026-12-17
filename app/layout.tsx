@@ -15,7 +15,7 @@ import { SITE_STRUCTURED_DATA } from '@/lib/seo'
  * NEXT_PUBLIC_SITE_URL in Vercel to override it for a deployment.
  */
 const DESCRIPTION =
-  'L2 Signals Services builds websites, mobile apps, trading systems, EAs, indicators and IT solutions for businesses, firms and traders.'
+  'L2 Signals Services is a software development company working in trading technology, IT support and algorithmic trading tools. L2 Signals is its private XAU/USD research product and proof of work.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

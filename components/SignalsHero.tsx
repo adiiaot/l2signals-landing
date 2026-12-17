@@ -92,10 +92,13 @@ export default function SignalsHero() {
             Every call has a method. Every result has a record.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href="#invite" className="signals-button signals-button--primary">
               Request an invitation <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
+            <Link href="/app" className="signals-button signals-button--primary">
+              Open L2 Signals App <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
             <a href="#technology" className="signals-button signals-button--quiet">
               Explore the system <ArrowDown className="h-4 w-4" aria-hidden="true" />
             </a>

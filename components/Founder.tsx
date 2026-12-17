@@ -43,9 +43,7 @@ export default function Founder() {
               ships the work.
             </p>
             <p className="text-xs sm:text-sm text-text-secondary mt-2 leading-relaxed">
-              L2 Signals is the company&rsquo;s proof of work: an engine, a private community and an application,
-              with a record that includes the losses. When a client asks whether this business can build a signal
-              engine or an EA, the answer is a running system — not a slide.
+              L2 Signals is the proof: an engine, a private community and an app, with the losses included.
             </p>
             <p className="text-[11px] text-text-muted mt-3 leading-relaxed">
               Trading systems · MQL5 · full-stack web and mobile · APIs · automation · AI integrations

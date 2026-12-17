@@ -45,12 +45,8 @@ const nextConfig = {
   async redirects() {
     const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.l2signals.com').replace(/\/$/, '')
     return [
-      // The product lives on app.l2signals.com. /signals is retired and /app is the
-      // short portfolio page on the business site.
-      { source: '/signals', destination: '/app', permanent: true },
-      { source: '/signals/:path*', destination: '/app', permanent: true },
-
       // Product legal documents now live on the app site.
+      // /signals stays as the product write-up and links to /app.
       { source: '/legal', destination: `${appUrl}/legal`, permanent: true },
       { source: '/legal/:path*', destination: `${appUrl}/legal`, permanent: true },
       { source: '/terms', destination: `${appUrl}/legal/terms`, permanent: true },

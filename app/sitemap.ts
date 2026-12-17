@@ -3,6 +3,7 @@ import { SITE_URL } from '@/lib/site'
 
 const ROUTES: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly' }[] = [
   { path: '', priority: 1, changeFrequency: 'weekly' },
+  { path: '/signals', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/app', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/services', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/quote', priority: 0.7, changeFrequency: 'monthly' },
