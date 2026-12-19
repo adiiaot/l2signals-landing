@@ -3,23 +3,23 @@ import Link from 'next/link'
 const CARD = { background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid var(--glass-border)' } as const
 
 const SIGNAL_FIELDS = [
-  { k: 'Direction', d: 'Long or short, with the strategy that produced the setup.' },
-  { k: 'Order type', d: 'Market or pending — and the exact limits, because they are not interchangeable.' },
-  { k: 'Entry', d: 'The price or conditions the setup is valid at.' },
-  { k: 'Stop-loss', d: 'The invalidation level. Widening it changes the trade.' },
-  { k: 'Take-profit', d: 'The reference target, plus the applicable partial and breakeven guidance.' },
-  { k: 'Expiry', d: 'The daily close window: signals do not carry into the next trading day.' },
+  { k: 'Direction', d: 'Long or short, with the strategy.' },
+  { k: 'Order type', d: 'Market or pending.' },
+  { k: 'Entry', d: 'The price or condition the setup is valid at.' },
+  { k: 'Stop-loss', d: 'The invalidation level.' },
+  { k: 'Take-profit', d: 'Target and exit guidance.' },
+  { k: 'Expiry', d: '21:00 UTC close; no carry into the next day.' },
 ]
 
 const FACTS = [
   {
     k: '15M',
-    label: 'execution timeframe',
-    d: 'Intraday setups are built on 15-minute broker bars, and every order carries its own entry, stop and target.',
-    tag: 'LIVE FEED',
+    label: 'intraday timeframe',
+    d: 'Built on 15-minute broker bars.',
+    tag: 'INTRADAY',
   },
-  { k: '21:00 UTC', label: 'intraday cutoff', d: 'Intraday trades exit and unfilled orders expire by the end of the trading day.', tag: '' },
-  { k: 'XAU/USD', label: 'one instrument', d: 'Three distinct research desks, each with its own horizon and evidence state.', tag: '' },
+  { k: '21:00 UTC', label: 'intraday cutoff', d: 'Open trades close and unfilled orders expire.', tag: '' },
+  { k: 'XAU/USD', label: 'one instrument', d: 'Intraday, swing and print desks.', tag: '' },
 ]
 
 export default function SignalsSpotlight() {
@@ -28,27 +28,23 @@ export default function SignalsSpotlight() {
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="card">
           <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">
-            One product of the business · private · by invitation
+            Private · by invitation
           </p>
-          <h2 className="text-lg sm:text-xl font-bold mt-1">L2 Signals — private trade setups, shared with invited members</h2>
+          <h2 className="text-lg sm:text-xl font-bold mt-1">Private XAU/USD setups for invited members</h2>
           <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
-            The Intraday desk is the signal engine the business built and runs. It evaluates rule-based XAU/USD
-            setups and publishes explicit order levels. The wider system also has a slower Swing desk and a
-            pre-release Print research desk; each uses a different clock and carries its own evidence status.
+            The Intraday desk publishes rule-based XAU/USD setups with entry, stop and target. The Swing and Print
+            desks cover slower trends and scheduled macro releases.
           </p>
           <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
-            Membership is access to a private service. It is not a managed account, a copy-trading product or a
-            transfer of the software, and it is not offered to the public. You place the orders, choose the size
-            and keep control of your funds. The written access terms define what membership includes; this
-            product overview does not imply that every research desk is part of every access period.
+            You place every order and choose your size. Membership is access to the service, not a managed account.
           </p>
 
           <div className="grid gap-2 sm:grid-cols-2 mt-4">
             {[
-              { t: 'Strategy stack', d: 'EMA bounce, opening-range breakout and trend continuation, with direction-aware routing.' },
-              { t: 'One order type per setup', d: 'Each setup states market or pending, with the exact entry, stop and target.' },
-              { t: 'Published exit playbook', d: 'At +1R: take partial, move to breakeven, let the rest run to target. When the target is under 1R, the card says exit at target instead.' },
-              { t: 'Engine-measured record', d: 'Official outcomes come from the engine and market data, never from a member’s broker balance.' },
+              { t: 'Strategy stack', d: 'EMA bounce, opening-range breakout and trend continuation.' },
+              { t: 'One order per setup', d: 'Market or pending, with exact entry, stop and target.' },
+              { t: 'Exit guidance', d: 'Partial and breakeven rules are shown on each setup.' },
+              { t: 'Measured record', d: 'Outcomes come from engine signals and market data.' },
             ].map((item) => (
               <div key={item.t} className="rounded-xl p-3" style={CARD}>
                 <p className="text-[11px] font-semibold">{item.t}</p>
@@ -76,7 +72,7 @@ export default function SignalsSpotlight() {
               Request an invite
             </a>
             <Link href="#proof" className="btn-secondary rounded-full px-5 py-2.5 text-xs justify-center">
-              See the published record
+              Live record
             </Link>
             <Link href="/pay" className="btn-secondary rounded-full px-5 py-2.5 text-xs justify-center">
               Already invited? Activate access
@@ -108,11 +104,10 @@ export default function SignalsSpotlight() {
             <p className="text-[10px] tracking-[0.16em] uppercase text-text-muted">Access</p>
             <p className="text-sm font-bold mt-1">By invitation only</p>
             <ul className="mt-2 space-y-1 text-[11px] text-text-secondary leading-relaxed">
-              <li>• A request is answered by a person, not an automated sign-up</li>
-              <li>• The written risk disclosure and terms are accepted before any payment</li>
-              <li>• Consent is recorded with the date, time and document versions</li>
-              <li>• Fees and periods are shown on the payment page after that acceptance</li>
-              <li>• No automatic renewal; access is personal and cannot be resold</li>
+              <li>• Request by email; replies come from a person.</li>
+              <li>• Terms and risk disclosure accepted before payment.</li>
+              <li>• Fee shown on the payment page after acceptance.</li>
+              <li>• No automatic renewal. Access is personal.</li>
             </ul>
           </div>
         </aside>

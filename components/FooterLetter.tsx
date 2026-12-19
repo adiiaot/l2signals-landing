@@ -41,8 +41,7 @@ export default function FooterLetter() {
               Get the next letter in your inbox.
             </p>
             <p className="mt-1.5 text-xs sm:text-sm text-text-muted leading-relaxed max-w-xl">
-              Desk notes, product releases and measured research. Free to join, confirmed by email, one
-              click to leave.
+              Desk notes, product releases and research. Free, confirmed by email, unsubscribe any time.
             </p>
           </div>
 

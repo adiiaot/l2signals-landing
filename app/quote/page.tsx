@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react'
 import { TELEGRAM_SUPPORT_URL } from '@/lib/payments/links'
 
 const TRACKS = [
-  { key: 'api', name: 'Signals API access', desc: 'Live signals, results, history + webhooks for your bot or dashboard. Manual onboarding.', cta: 'Request API access' },
-  { key: 'system-code', name: 'Trading system — code my strategy', desc: 'You bring the rules. We build, backtest and ship the engine + EA.', cta: 'Quote my strategy' },
-  { key: 'system-built', name: 'Trading system — build one for me', desc: 'Designed from your markets, capital and risk. Full system + ledger.', cta: 'Quote a full build' },
-  { key: 'app', name: 'Website / mobile app', desc: 'Business sites, crypto / broker / wallet / fintech apps. iOS + Android.', cta: 'Quote an app' },
+  { key: 'api', name: 'Signals API access', desc: 'Live signals, results, history and webhooks.', cta: 'Request API access' },
+  { key: 'system-code', name: 'Trading system — code my strategy', desc: 'You bring the rules. We build, backtest and ship the engine and EA.', cta: 'Quote my strategy' },
+  { key: 'system-built', name: 'Trading system — build one for me', desc: 'Designed around your market, capital and risk.', cta: 'Quote a full build' },
+  { key: 'app', name: 'Website / mobile app', desc: 'Business sites, dashboards and mobile apps.', cta: 'Quote an app' },
   { key: 'hire', name: 'Hire / partnership', desc: 'Hire AOT or partner on trading, tooling and ventures.', cta: 'Start the conversation' },
 ] as const
 

@@ -171,7 +171,7 @@ export default function QuantBackground() {
 
       {/* L2 logo watermark */}
       <motion.img
-        src="/images/l2signals_logo.jpg"
+        src="/images/l2-signals-logo-icon.png"
         alt=""
         aria-hidden
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 object-contain rounded-full"

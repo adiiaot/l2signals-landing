@@ -13,18 +13,18 @@ export const DISPATCH_INTERESTS = [
   },
   {
     id: 'research',
-    label: 'Trading desk updates and research',
-    description: 'What the desk is watching, measuring and learning.',
+    label: 'Desk notes and research',
+    description: 'What the desk is watching and testing.',
   },
   {
     id: 'product',
-    label: 'Product releases and app updates',
+    label: 'Product releases',
     description: 'L2 Signals, the EA, indicators and the member app.',
   },
   {
     id: 'all',
-    label: 'All L2 communications',
-    description: 'Everything the business publishes, in one channel.',
+    label: 'Everything',
+    description: 'All of the above.',
   },
 ] as const
 

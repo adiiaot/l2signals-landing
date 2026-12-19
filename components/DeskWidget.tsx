@@ -177,7 +177,7 @@ export default function DeskWidget() {
       </div>
 
       <p className="px-3 pb-2.5 text-[9px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-        Sample data. The software shows the setup; the order is placed by the member in their own terminal.
+        Sample data. Orders are placed in your own broker.
       </p>
     </div>
   )

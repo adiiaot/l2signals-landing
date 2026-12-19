@@ -8,22 +8,22 @@ const FLOW = [
     number: '01',
     title: 'Market context',
     tag: 'OBSERVE',
-    description: 'Broker candles across the working timeframes establish price structure and directional context.',
-    detail: 'A feed that fails freshness or density checks does not become a signal.',
+    description: 'Closed broker candles set price structure and direction.',
+    detail: 'Stale or irregular data is rejected.',
   },
   {
     number: '02',
     title: 'Rule evaluation',
     tag: 'QUALIFY',
-    description: 'A setup must meet its strategy conditions and agree with the structural rules that apply to it.',
-    detail: 'The engine follows explicit rules; a model score does not choose the live direction.',
+    description: 'Each strategy checks direction, structure and entry conditions.',
+    detail: 'Fixed rules decide the setup.',
   },
   {
     number: '03',
     title: 'Execution plan',
     tag: 'PUBLISH',
-    description: 'A qualifying setup is presented as one order with its entry, stop, target and expiry window.',
-    detail: 'The member decides whether to execute and controls their own account and size.',
+    description: 'One order with entry, stop, target and expiry.',
+    detail: 'You choose whether to execute and how much to risk.',
   },
 ] as const
 
@@ -36,12 +36,11 @@ export default function SignalsTechnology() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="signals-section-heading grid gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
-            <p className="signals-kicker"><span className="signals-kicker__line" aria-hidden="true" />The architecture</p>
+            <p className="signals-kicker"><span className="signals-kicker__line" aria-hidden="true" />How it works</p>
             <h2 className="signals-display mt-4">Analysis becomes a plan.</h2>
           </div>
           <p className="max-w-2xl text-sm leading-7 text-white/75 lg:justify-self-end">
-            A decision path you can inspect—from market data, through a fixed set of rules, to levels you can evaluate.
-            No account connection. No automatic execution. No result rewritten from a member’s balance.
+            A fixed path from market data to an order plan. No account connection and no automatic execution.
           </p>
         </div>
 

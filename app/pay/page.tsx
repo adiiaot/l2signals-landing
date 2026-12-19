@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/pay' },
   title: 'Activate access — L2 Signals',
   description:
-    'Payment page for an invited L2 Signals member. Read the terms and risk disclosure, accept them, and the fee and payment methods are shown. Access is applied after verification; no managed funds.',
+    'Payment page for an invited L2 Signals member. Accept the Terms and risk disclosure to see the fee and payment methods.',
   robots: { index: false, follow: false },
 }
 

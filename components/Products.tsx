@@ -59,8 +59,8 @@ export default function Products() {
   return (
     <section id="products" className="max-w-6xl mx-auto px-4 py-6 scroll-mt-20">
       <div className="mb-4">
-        <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">What the business runs and builds</p>
-        <h2 className="text-lg sm:text-xl font-bold mt-1">One company. Four builds and a services track.</h2>
+        <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">What we build</p>
+        <h2 className="text-lg sm:text-xl font-bold mt-1">Four products and a services track.</h2>
       </div>
 
       <div className="business-products">

@@ -23,22 +23,18 @@ export default function Pricing() {
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start">
           <div>
             <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Access</p>
-            <h2 className="text-lg sm:text-xl font-bold mt-1">Private, by invitation — and agreed before money moves</h2>
+            <h2 className="text-lg sm:text-xl font-bold mt-1">Private, by invitation</h2>
             <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
-              The business does not publish a price for L2 Signals. Access is offered to invited members only, and
-              the fee, period and payment methods are shown on the payment page{' '}
-              <span className="font-semibold text-text-primary">after</span> you have read the risk disclosure and
-              accepted the terms. Nothing is charged to browse, and no payment page is reachable by guesswork.
+              Access is offered to invited members. The fee, period and payment methods are shown on the payment
+              page after you read the risk disclosure and accept the terms.
             </p>
 
             <div className="mt-3 rounded-xl p-3" style={{ background: 'rgb(var(--accent-gold-rgb) / 0.06)', border: '1px solid rgb(var(--accent-gold-rgb) / 0.18)' }}>
-              <p className="text-[11px] font-semibold text-accent-gold">The order of events</p>
+              <p className="text-[11px] font-semibold text-accent-gold">How to get access</p>
               <ol className="mt-1.5 space-y-1 text-[11px] text-text-secondary leading-relaxed list-decimal ml-4">
-                <li>You request an invitation and speak to the business directly.</li>
-                <li>You read the Terms, the Trading Risk Disclosure and the subscription documents.</li>
-                <li>You accept them. The acceptance is recorded with the date, time and document versions.</li>
-                <li>Only then is the fee shown, and only then can a payment be made.</li>
-                <li>The payment is verified before a personal, single-use invitation is issued.</li>
+                <li>Request an invitation.</li>
+                <li>Read and accept the Terms and Trading Risk Disclosure.</li>
+                <li>The fee is shown; pay and receive your personal invite.</li>
               </ol>
             </div>
 
@@ -55,8 +51,8 @@ export default function Pricing() {
             </div>
 
             <p className="text-[10px] text-text-muted mt-3 leading-relaxed">
-              No automatic renewal. A new payment is required for another period. Access is personal and is
-              activated after verification — never from a success redirect alone.
+              No automatic renewal. A new payment is required for another period. Access activates after payment
+              is verified.
             </p>
           </div>
 
@@ -80,10 +76,8 @@ export default function Pricing() {
             <div className="rounded-xl p-3 sm:col-span-2" style={{ background: 'rgb(var(--accent-gold-rgb) / 0.06)', border: '1px solid rgb(var(--accent-gold-rgb) / 0.18)' }}>
               <p className="text-[11px] font-semibold text-accent-gold">Founding-member condition</p>
               <p className="text-[10px] text-text-secondary mt-1 leading-relaxed">
-                A founding member with an eligible first paid period may receive one additional month of access if
-                the official cumulative Net R for the calendar month in which that period begins is below zero. It
-                is a one-time access benefit, not a cash refund, it does not recur, and it is measured from the
-                official engine record — not your account. Full conditions are in the Founding Members Programme.
+                One extra month of access if the official Net R for the first paid calendar month is below zero.
+                One-time benefit, not a cash refund. Full conditions in the Founding Members Programme.
               </p>
             </div>
           </div>

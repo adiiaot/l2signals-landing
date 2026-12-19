@@ -187,9 +187,8 @@ export default function ProofSection() {
           </p>
           <h2 className="text-lg sm:text-xl font-bold mt-1">The execution ledger</h2>
           <p className="text-[11px] text-text-muted mt-1 max-w-2xl leading-relaxed">
-            Trades recorded by the operator on the live L2 Cent account, demo and prop accounts. Realised R is shown only where the
-            record supports it. This is execution data — not the official engine record, and not a promise for
-            your account. Wins, losses and unfilled setups are all listed.
+            Operator execution ledger for live, demo and prop accounts. Wins, losses and unfilled setups are all
+            listed.
           </p>
         </div>
         <div className="flex items-center justify-center gap-1 p-1 rounded-full w-full sm:w-auto" style={{ background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid var(--glass-border)' }} role="tablist" aria-label="Account">
@@ -216,7 +215,7 @@ export default function ProofSection() {
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="badge-win text-[9px]">LIVE — operator execution ledger</span>
           <span className="text-[10px] text-text-muted">
-            Updated from the record, not curated. Losses are listed with the wins.
+            Every recorded trade, including losses.
           </span>
         </div>
 
@@ -225,14 +224,11 @@ export default function ProofSection() {
         ) : error ? (
           <div className="py-6 text-center">
             <p className="text-xs text-text-muted">The live ledger could not be loaded.</p>
-            <p className="text-[10px] text-text-muted mt-1">
-              An unavailable record is reported as unavailable — never replaced with sample results.
-            </p>
+            <p className="text-[10px] text-text-muted mt-1">Try again shortly.</p>
           </div>
         ) : trades.length === 0 ? (
           <div className="py-6 text-center">
             <p className="text-xs text-text-muted">No trades are recorded on this account yet.</p>
-            <p className="text-[10px] text-text-muted mt-1">An empty ledger is reported as empty — not filled with sample results.</p>
           </div>
         ) : (
           <>
@@ -245,7 +241,7 @@ export default function ProofSection() {
               <span className="text-text-muted">· {summary.withR} with realised R</span>
               {summary.winRate !== null && <span className="text-text-muted">· {summary.winRate}% win rate</span>}
               <span className="inline-flex items-center gap-1 text-text-muted w-full sm:w-auto sm:ml-auto">
-                <ShieldCheck className="w-3 h-3" aria-hidden /> Source: public web ledger
+                <ShieldCheck className="w-3 h-3" aria-hidden /> Public ledger
               </span>
             </div>
 
@@ -331,12 +327,9 @@ export default function ProofSection() {
             </div>
 
             <p className="text-[10px] text-text-muted mt-3 leading-relaxed">
-              R is calculated from the recorded entry, exit and a positive stop-loss, or taken from an explicit
-              realised R. If a record has no stop-loss, R is shown as not recorded; the trade still counts in the
-              win/loss tally but is excluded from Known R. Planned R and an assumed stop distance are never
-              substituted. The official monthly Net R — measured from engine outcomes — is published separately
-              from this execution ledger.
-              {trades.length > 0 && ` Scroll the ledger to view all ${trades.length} recorded trades.`}
+              R uses the recorded entry, exit and stop, or a stored realised R. Trades without a stop show &ldquo;R
+              not recorded&rdquo; and are excluded from Known R. Official Net R is published separately.
+              {trades.length > 0 && ` Scroll to view all ${trades.length} recorded trades.`}
             </p>
           </>
         )}

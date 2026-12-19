@@ -35,6 +35,8 @@ export interface PaymentsConfig {
    * `plan.ngn`/`plan.usd` stay as the legacy single-price fallback.
    */
   tiers: Record<TierId, { ngn: number; usd: number }>
+  /** NGN per 1 USD — the member app prices plans from NGN with this rate. */
+  usdRate: number
   addresses: Record<PaymentNetwork, string>
   methods: {
     crypto: { enabled: boolean; note: string }
@@ -108,6 +110,7 @@ export const DEFAULT_PAYMENTS_CONFIG: PaymentsConfig = {
     standard: { ngn: 50000, usd: 40 },
     pro: { ngn: 100000, usd: 80 },
   },
+  usdRate: 1400,
   addresses: { tron: '', bnb: '', sol: SOLANA_USDC_ADDRESS },
   methods: {
     crypto: { enabled: true, note: 'Send the exact amount. Copy the address — never type it.' },
@@ -152,6 +155,7 @@ export function withPaymentDefaults(raw: unknown): PaymentsConfig {
         usd: num(r.tiers?.pro?.usd, d.tiers.pro.usd),
       },
     },
+    usdRate: num(r.usdRate, d.usdRate),
     // Explicit pick, not a spread: retired rails (btc/eth) must not resurface from
     // an old config doc. Every live network is listed here by hand.
     addresses: {

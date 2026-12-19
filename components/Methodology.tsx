@@ -1,10 +1,10 @@
 const CARD = { background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid var(--glass-border)' } as const
 
 const RULES = [
-  { t: 'What counts', d: 'A signal contributes only if it is eligible and its official outcome is final: full target, a positive result of at least +1R, a loss, or breakeven.' },
-  { t: 'What does not count', d: 'An unfilled signal is recorded and reported, but contributes no R. A cancelled signal is excluded and the reason is retained.' },
-  { t: 'Which month', d: 'Signals are attributed to the month they were published, in West Africa Time (UTC+1), even if the outcome is finalised later.' },
-  { t: 'When it is final', d: 'A month stays provisional while eligible signals are unresolved. The result is confirmed only after those outcomes are finalised.' },
+  { t: 'What counts', d: 'Eligible signals with a final outcome: full target, +1R, loss or breakeven.' },
+  { t: 'What does not count', d: 'Unfilled signals add no R. Cancelled signals are excluded with the reason.' },
+  { t: 'Which month', d: 'By publication month in West Africa Time (UTC+1).' },
+  { t: 'When it is final', d: 'A month is provisional until all eligible signals are resolved.' },
 ]
 
 export default function Methodology() {
@@ -13,24 +13,21 @@ export default function Methodology() {
       <div className="card">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
           <div>
-            <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Performance &amp; methodology</p>
+            <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Methodology</p>
             <h2 className="text-lg sm:text-xl font-bold mt-1">How the record is measured</h2>
             <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
-              Official performance is calculated from the signal engine&apos;s recorded outcomes and the market
-              data used to score them. It is not calculated from the founder&apos;s account, a member&apos;s
-              account or a broker statement. That separation is deliberate: it stops a single person&apos;s
-              execution from rewriting the official record.
+              Official performance is calculated from engine outcomes and market data — not from a founder&apos;s
+              or member&apos;s account.
             </p>
             <div className="mt-3 rounded-xl p-3 font-mono text-[11px] sm:text-xs text-accent-gold" style={CARD}>
               Monthly Net R = Σ official R outcomes of eligible signals attributed to the month
             </div>
             <p className="text-[11px] text-text-muted mt-3 leading-relaxed">
-              Win rate is reported on decided signals; profit factor is gross R won divided by gross R lost.
-              Unfilled signals are shown separately and never counted as wins or losses. Live results are
-              labelled as live and are not merged with research.
+              Win rate uses decided signals. Profit factor is gross R won divided by gross R lost. Unfilled signals
+              are shown separately.
             </p>
             <p className="text-[11px] text-text-muted mt-3 leading-relaxed">
-              The full measurement and extension rules are in the Legal &amp; Trust Centre.
+              Full rules are in the Legal &amp; Trust Centre.
             </p>
           </div>
 
@@ -42,11 +39,9 @@ export default function Methodology() {
               </div>
             ))}
             <div className="rounded-xl p-3 sm:col-span-2" style={{ background: 'rgb(var(--status-warn-rgb) / 0.06)', border: '1px solid rgb(var(--status-warn-rgb) / 0.2)' }}>
-              <p className="text-[11px] font-semibold text-status-warn">Official ≠ your account</p>
+              <p className="text-[11px] font-semibold text-status-warn">Official record ≠ your account</p>
               <p className="text-[10px] text-text-secondary mt-1 leading-relaxed">
-                Your entry price, spread, slippage, size, partials and broker can produce a different result
-                from the official one. A personal loss does not change the official outcome, and an official
-                win does not guarantee that you personally profited.
+                Your entry, spread, size and broker can produce a different result.
               </p>
             </div>
           </div>

@@ -9,22 +9,22 @@ const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.l2signals.com')
 const STAGES = [
   {
     label: 'Context',
-    title: 'Read the market first.',
-    copy: 'Closed broker candles establish the conditions the rules are allowed to consider.',
+    title: 'Read the market.',
+    copy: 'Closed broker candles set structure and direction.',
     x: 176,
     y: 126,
   },
   {
     label: 'Rules',
     title: 'Qualify the setup.',
-    copy: 'A deterministic strategy stack checks direction, structure and its own entry conditions.',
+    copy: 'Direction, structure and entry conditions are checked against fixed rules.',
     x: 398,
     y: 86,
   },
   {
     label: 'Order plan',
-    title: 'Make the levels explicit.',
-    copy: 'A published setup carries one order type, entry, invalidation and target—not an instruction to improvise.',
+    title: 'Set the levels.',
+    copy: 'One order type, entry, stop, target and expiry window.',
     x: 620,
     y: 112,
   },
@@ -80,7 +80,7 @@ export default function SignalsHero() {
 
           <p className="signals-kicker mt-8">
             <span className="signals-kicker__line" aria-hidden="true" />
-            L2 Signals · private XAU/USD research
+            L2 Signals · private XAU/USD desk
           </p>
 
           <h1 className="signals-hero__title mt-5">
@@ -89,8 +89,8 @@ export default function SignalsHero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
-            L2 is a systematic XAU/USD engine built to turn market conditions into defined, reviewable trade plans.
-            Every call has a method. Every result has a record.
+            L2 is a rules-based XAU/USD desk. Each setup has an entry, stop and target. Results are published with
+            the losses.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -110,8 +110,8 @@ export default function SignalsHero() {
 
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 font-mono text-[10px] uppercase tracking-[0.15em] text-white/75">
             <span>XAU/USD</span>
-            <span>Rules before release</span>
-            <span>Live ledger · losses included</span>
+            <span>Rules-based</span>
+            <span>Live ledger</span>
           </div>
         </motion.div>
 
@@ -123,8 +123,8 @@ export default function SignalsHero() {
         >
           <div className="signals-visual" role="group" aria-label="Interactive illustrative diagram of market analysis becoming a defined order plan">
             <div className="signals-visual__topline">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">L2 / system view</span>
-              <span className="signals-visual__sample">Illustrative · not live data</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">L2 / desk view</span>
+              <span className="signals-visual__sample">Sample view</span>
             </div>
 
             <div className="signals-chart" aria-hidden="true">
@@ -204,7 +204,7 @@ export default function SignalsHero() {
             </div>
           </div>
           <div className="signals-visual__underlabel" aria-hidden="true">
-            <span>Market context</span><span className="signals-visual__underline" /><span>Decision architecture</span>
+            <span>Market structure</span><span className="signals-visual__underline" /><span>Order plan</span>
           </div>
         </motion.div>
       </div>

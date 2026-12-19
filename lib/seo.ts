@@ -5,9 +5,9 @@ const organizationId = `${SITE_URL}/#organization`
 const websiteId = `${SITE_URL}/#website`
 const signalsUrl = siteUrl('/signals')
 
-export const SIGNALS_TITLE = 'L2 Signals — XAU/USD Research'
+export const SIGNALS_TITLE = 'L2 Signals — private XAU/USD desk'
 export const SIGNALS_DESCRIPTION =
-  'Explore L2 Signals, an invitation-only XAU/USD trading technology and research product by L2 Signals Services. See the rule-based intraday system, the swing and macro research desks, the live execution ledger and the measurement rules.'
+  'L2 Signals is an invitation-only XAU/USD desk with rule-based intraday, swing and macro setups, a public live ledger and published measurement rules.'
 
 /** Organization and website identity for search engines; no unverified business claims. */
 export const SITE_STRUCTURED_DATA = {
@@ -22,7 +22,7 @@ export const SITE_STRUCTURED_DATA = {
       description: BUSINESS.description,
       logo: {
         '@type': 'ImageObject',
-        url: siteUrl('/images/l2signals_logo.jpg'),
+        url: siteUrl('/images/l2-signals-logo-icon.png'),
       },
       sameAs: [BUSINESS.x, BUSINESS.telegramChannel],
       contactPoint: [

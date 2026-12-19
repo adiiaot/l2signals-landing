@@ -10,30 +10,30 @@ const DESKS = [
     name: 'Intraday desk',
     code: 'XAU/USD · M15',
     tone: 'intraday',
-    status: 'Rule-based signal engine',
-    summary: 'Short-horizon setups routed through a direction-aware strategy stack, with a single order and a defined daily window.',
-    points: ['Market or pending entry', 'Explicit stop and target', 'MT5 broker data with feed checks'],
-    visual: 'Candles resolve into a level-based order plan.',
+    status: 'Rule-based',
+    summary: '15-minute XAU/USD setups with one order and a defined daily window.',
+    points: ['Market or pending entry', 'Entry, stop and target', 'Runs to the 21:00 UTC close'],
+    visual: 'One setup. One order.',
   },
   {
     id: '02',
     name: 'Swing desk',
     code: 'XAU/USD · H4 / D1',
     tone: 'swing',
-    status: 'Long-horizon rule set',
-    summary: 'A slower desk reads closed four-hour bars against daily structure. Published orders are executed manually by the operator.',
-    points: ['Closed-bar setup detection', 'Daily context and stop logic', 'No trading EA places orders'],
-    visual: 'A wider structure, measured on a slower clock.',
+    status: 'Higher timeframe',
+    summary: 'Setups from closed 4-hour and daily bars, executed manually.',
+    points: ['Closed-bar signals', 'Daily structure and stop', 'No trading EA places orders'],
+    visual: 'A slower clock.',
   },
   {
     id: '03',
     name: 'Print desk',
     code: 'MACRO · PRE-RELEASE',
     tone: 'print',
-    status: 'Research under measurement',
-    summary: 'Published macro releases and their leading data are organised into a pre-release read, then kept beside the observed market path.',
-    points: ['Source-led release context', 'Calls and outcomes remain attributable', 'Directional evidence is not presented as validated'],
-    visual: 'A release is a measurement window—not a promise of direction.',
+    status: 'Research',
+    summary: 'Pre-release reads on CPI, PCE and NFP, measured after the print.',
+    points: ['Scheduled macro releases', 'Desk side and basis', 'Result tracked after release'],
+    visual: 'Set before. Measured after.',
   },
 ] as const
 
@@ -46,11 +46,11 @@ export default function SignalsDesks() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="signals-section-heading flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="signals-kicker"><span className="signals-kicker__line" aria-hidden="true" />Three working horizons</p>
+            <p className="signals-kicker"><span className="signals-kicker__line" aria-hidden="true" />Three desks</p>
             <h2 className="signals-display mt-4 max-w-3xl">Different clocks. One standard of evidence.</h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-white/75 md:pb-1">
-            Each desk has a distinct job, time horizon and validation status. They are not blended into one performance claim.
+            Each desk has its own horizon and record.
           </p>
         </div>
 
@@ -87,7 +87,7 @@ export default function SignalsDesks() {
         </div>
 
         <div className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-5 text-xs text-white/75 sm:flex-row sm:items-center sm:justify-between">
-          <p>Product scope and evidence stay separate: live execution and research are labelled on their own terms.</p>
+          <p>Live execution and research are recorded separately.</p>
           <Link href="#methodology" className="inline-flex min-h-11 items-center gap-2 font-medium text-emerald-200 transition-colors hover:text-white">
             How the record is measured <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>

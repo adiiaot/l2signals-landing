@@ -39,18 +39,14 @@ export default function Founder() {
             <h2 className="text-lg sm:text-xl font-bold text-text-primary mt-1 leading-tight">{FOUNDER.name}</h2>
             <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
               I&apos;m AOT, a cross-asset quant and product engineer. I build trading systems, MetaTrader expert
-              advisors, indicators and the software around them — and I run L2 Signals Services, the company that
-              ships the work.
+              advisors, indicators and software.
             </p>
             <p className="text-xs sm:text-sm text-text-secondary mt-2 leading-relaxed">
-              L2 Signals is the company&rsquo;s proof of work: an engine, a private community and an application,
-              with a record that includes the losses. When a client asks whether this business can build a signal
-              engine or an EA, the answer is a running system — not a slide.
+              L2 Signals is our proof of work: a live XAU/USD engine and member app with a public record.
             </p>
             <p className="text-[11px] text-text-muted mt-3 leading-relaxed">
-              Trading systems · MQL5 · full-stack web and mobile · APIs · automation · AI integrations
+              Trading systems · MQL5 · web and mobile · APIs · automation
             </p>
-            <p className="text-xs font-semibold text-accent-gold mt-3">If it&apos;s thinkable, it&apos;s buildable.</p>
 
             <div className="flex flex-col sm:flex-row gap-2 mt-4">
               <a href={`mailto:${BUSINESS.email}`} className="btn-primary rounded-full px-5 py-2.5 text-xs justify-center break-all">

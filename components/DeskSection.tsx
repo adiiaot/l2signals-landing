@@ -19,11 +19,9 @@ export default function DeskSection() {
             <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">
               Inside the product
             </p>
-            <h2 className="text-lg sm:text-xl font-bold mt-1">A working desk, not a deck.</h2>
+            <h2 className="text-lg sm:text-xl font-bold mt-1">What the desk looks like.</h2>
             <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
-              A preview of the panel members open before the session: instrument, price, the levels either side and
-              the clock. The software surfaces the setup — the order is placed by the member in their own terminal,
-              so access never means control of an account.
+              Instrument, price, levels and close window. Orders are placed in your own broker.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap gap-2 mt-4">
               <Link href="/services" className="btn-primary rounded-full px-5 py-2.5 text-xs justify-center">

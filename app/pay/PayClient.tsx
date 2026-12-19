@@ -131,7 +131,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
   const tabs = useMemo(() => {
     const list: { key: Method; label: string; hint: string }[] = []
     if (onlineAvailable) {
-      list.push({ key: 'card', label: 'Pay online', hint: 'Paystack · card · transfer · USSD' })
+      list.push({ key: 'card', label: 'Pay online', hint: 'Card · transfer · USSD' })
     }
     if (config.methods.crypto.enabled && networks.length > 0) {
       list.push({ key: 'crypto', label: 'Crypto', hint: 'USDT · TRON/BSC · USDC · Solana' })
@@ -247,7 +247,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
       } catch {
         if (!cancelled) {
           setReturnState('failed')
-          setError('Could not reach the payment verifier. Contact us if you were charged.')
+          setError('Could not verify the payment. Contact us if you were charged.')
         }
       } finally {
         if (!cancelled && typeof window !== 'undefined') {
@@ -386,7 +386,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
       <div className="editorial-page max-w-2xl mx-auto px-3 sm:px-4 py-10">
         <div className="card text-center">
           <p className="text-[11px] tracking-[0.16em] text-accent-gold uppercase">Confirming payment</p>
-          <h1 className="text-lg sm:text-xl font-bold mt-2">Checking your charge with Paystack…</h1>
+          <h1 className="text-lg sm:text-xl font-bold mt-2">Checking your payment…</h1>
           <p className="text-xs text-text-muted mt-2">This takes a few seconds. Do not close this page.</p>
         </div>
       </div>
@@ -425,9 +425,9 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
           <p className="text-xs text-text-muted mt-2 max-w-md mx-auto leading-relaxed">
             {done.channel === 'online'
               ? done.consentRecorded === false
-                ? 'Paystack confirmed the charge, but the consent record could not be matched automatically. Our team will review before access is applied — keep the reference below.'
-                : 'Paystack confirmed the charge and your document consent is recorded. We match the email used at checkout and issue your invitation — no screenshot is needed.'
-              : 'One step left: send your proof so it can be checked and you can be added to the private group. Nothing is charged twice and this page is not needed again.'}
+                ? 'Payment confirmed, but consent could not be matched. Our team will review before access is applied — keep the reference below.'
+                : 'Payment confirmed. We match the email used at checkout and issue your invitation.'
+              : 'One step left: send your proof so it can be checked.'}
           </p>
           <div className="inline-flex flex-wrap justify-center gap-2 mt-4">
             <span className="badge-info">Reference saved</span>
@@ -435,7 +435,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
               {done.consentRecorded === false ? 'Consent under review' : 'Consent recorded'}
             </span>
             <span className={done.channel === 'online' ? 'badge-win' : 'badge-warn'}>
-              {done.channel === 'online' ? 'Verified server-side' : 'Awaiting verification'}
+              {done.channel === 'online' ? 'Verified' : 'Awaiting verification'}
             </span>
           </div>
         </div>
@@ -444,14 +444,13 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
           <div className="card">
             <h2 className="text-sm font-bold">Nothing to send</h2>
             <p className="mt-2 text-xs text-text-secondary leading-relaxed">
-              The charge is already verified against Paystack and matched to the email used at checkout. Keep
-              the reference below — it is how support finds the payment.
+              Payment is verified and matched to the email used at checkout. Keep the reference below.
             </p>
             <p className="mt-2 rounded-lg bg-surface-overlay px-3 py-2 font-mono text-[11px] break-all" style={{ border: '1px solid var(--glass-border)' }}>
               {proofRef}
             </p>
             <p className="mt-2 text-[11px] text-text-muted leading-relaxed">
-              Access is applied manually after verification. If you have not heard within 24 hours, message{' '}
+              Access is added after verification. If you have not heard within 24 hours, message{' '}
               <a href={TELEGRAM_PROOF_URL} target="_blank" rel="noopener" className="text-accent-gold hover:underline">
                 {TELEGRAM_PROOF_HANDLE}
               </a>{' '}
@@ -523,7 +522,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
           <ol className="mt-2 space-y-2 text-xs text-text-secondary list-decimal ml-4 leading-relaxed">
             <li>
               {done.channel === 'online'
-                ? 'The charge is already verified against Paystack and matched to the email used at checkout.'
+                ? 'Payment is verified and matched to the email used at checkout.'
                 : 'The payment is checked against the wallet, bank statement or chain.'}
             </li>
             <li>
@@ -546,7 +545,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
             <a href={`mailto:${PROOF_EMAIL}`} className="text-accent-gold hover:underline">
               {PROOF_EMAIL}
             </a>{' '}
-            with the reference above — the reference is the only thing needed to find your payment.
+            with the reference above.
           </p>
         </div>
 
@@ -578,8 +577,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
           <p className="text-[11px] tracking-[0.16em] text-accent-gold uppercase">Checkout</p>
           <h1 className="text-lg sm:text-xl font-bold mt-2">Payments are being set up</h1>
           <p className="text-xs text-text-muted mt-2">
-            No payment rail is enabled right now. Message {TELEGRAM_PROOF_HANDLE} or email {PROOF_EMAIL} and we will
-            arrange payment directly — do not send funds to any address that is not published on this page.
+            Message {TELEGRAM_PROOF_HANDLE} or email {PROOF_EMAIL} and we will arrange payment directly.
           </p>
           <div className="mt-4 flex flex-col sm:flex-row justify-center gap-2">
             <a
@@ -680,7 +678,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
               {config.methods.crypto.enabled && networks.length > 0 ? `${usd(price.usd)} crypto` : ''}
             </>
           ) : (
-            'Read the documents below and confirm the three statements. Nothing is charged and no payment method is shown until then.'
+            'Read the documents below and confirm the three statements to see the fee and payment methods.'
           )}
         </p>
         <p className="text-[11px] text-text-muted mt-2 leading-relaxed">
@@ -689,22 +687,21 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
           <a href={`mailto:${PROOF_EMAIL}`} className="text-accent-gold hover:underline break-words">
             {PROOF_EMAIL}
           </a>
-          . Access is added after verification — usually within a few hours.
+          . Access is added after verification.
         </p>
       </div>
 
       {/* ── Pre-payment disclosure + mandatory consent ───────────────────── */}
       <div className="card">
         <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Before you pay</p>
-        <h2 className="text-base sm:text-lg font-bold mt-1">What you are buying — and what you are not</h2>
+        <h2 className="text-base sm:text-lg font-bold mt-1">What you get</h2>
 
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <div className="rounded-xl p-3 bg-surface-overlay" style={{ border: '1px solid var(--glass-border)' }}>
             <p className="text-[10px] uppercase tracking-[0.14em] text-text-muted">Product &amp; period</p>
             <p className="text-[11px] text-text-secondary mt-1 leading-relaxed">
               L2 Signals — {TIER_META[tier].label} tier, {periodLabel(period).toLowerCase()}, delivered to the
-              private Telegram group and the member app for {price.days} days from a verified payment. No
-              automatic renewal.
+              private Telegram group and the member app for {price.days} days. No automatic renewal.
             </p>
           </div>
           <div className="rounded-xl p-3 bg-surface-overlay" style={{ border: '1px solid var(--glass-border)' }}>
@@ -716,13 +713,11 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
                   {ngnBankAvailable ? `Bank (NGN): ${naira(price.ngn)} · ` : ''}
                   {usdBankAvailable ? `Bank (USD): ${usd(price.usd)} · ` : ''}
                   {config.methods.crypto.enabled && networks.length > 0 ? `Crypto: ${usd(price.usd)}. ` : ''}
-                  Charged once for the {price.days}-day period; the amount is set by the server, never by
-                  your browser.
+                  Charged once for the {price.days}-day period.
                 </>
               ) : (
                 <>
-                  Hidden until you confirm the three statements below. Charged once for the{' '}
-                  {price.days}-day period; the amount is set by the server, never by your browser.
+                  Hidden until you confirm the statements below. Charged once for the {price.days}-day period.
                 </>
               )}
             </p>
@@ -730,8 +725,8 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
           <div className="rounded-xl p-3 bg-surface-overlay" style={{ border: '1px solid var(--glass-border)' }}>
             <p className="text-[10px] uppercase tracking-[0.14em] text-text-muted">Access</p>
             <p className="text-[11px] text-text-secondary mt-1 leading-relaxed">
-              A personal, single-use invitation is issued after payment is verified. Access is personal and
-              cannot be shared, forwarded or resold. We do not take custody of your funds.
+              A personal, single-use invitation is issued after payment is verified. Access cannot be shared,
+              forwarded or resold.
             </p>
           </div>
           <div className="rounded-xl p-3" style={{ background: 'rgb(var(--status-warn-rgb) / 0.06)', border: '1px solid rgb(var(--status-warn-rgb) / 0.22)' }}>
@@ -762,11 +757,8 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
           <div className="mt-2 rounded-xl p-3" style={{ background: 'rgb(var(--accent-gold-rgb) / 0.06)', border: '1px solid rgb(var(--accent-gold-rgb) / 0.2)' }}>
             <p className="text-[10px] uppercase tracking-[0.14em] text-accent-gold">Founding-member condition</p>
             <p className="text-[11px] text-text-secondary mt-1 leading-relaxed">
-              The founding cohort is limited, and it closes when the business decides. A founding member with an
-              eligible first paid subscription may receive one additional month of access if the official
-              cumulative Net R for the calendar month in which that period begins is below zero. It is a one-time
-              access benefit — not a cash refund, not measured from your personal account, and not repeated in
-              later months.
+              One extra month of access if the official Net R for the first paid calendar month is below zero.
+              One-time benefit, not a cash refund.
             </p>
           </div>
         )}
@@ -812,7 +804,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
         <fieldset className="mt-4">
           <legend className="text-xs font-bold">Required confirmations</legend>
           <p className="text-[10px] text-text-muted mt-0.5">
-            Every confirmation below is required before the payment control unlocks. They start unchecked.
+            All three are required before payment.
           </p>
 
           <label className="flex items-start gap-2.5 py-2.5 cursor-pointer select-none">
@@ -919,8 +911,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
 
         {!onlineAvailable && (
           <p className="mt-3 text-[11px] text-text-muted">
-            Online checkout is not switched on for this page yet. Use crypto or bank transfer if they are
-            available, or message{' '}
+            Online checkout is not available right now. Use crypto or bank transfer if available, or message{' '}
             <a
               href={TELEGRAM_PROOF_URL}
               target="_blank"
@@ -947,18 +938,18 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
             style={{ borderColor: 'var(--glass-border)' }}
           />
           <span className="block text-[10px] text-text-muted mt-1">
-            Used to match your payment and reach you. Never shared.
+            Used to match your payment. Never shared.
           </span>
         </label>
 
-        {/* ── Paystack ─────────────────────────────────────────────────── */}
+        {/* ── Pay online ───────────────────────────────────────────────── */}
         {method === 'card' && (
           <div className="mt-4 space-y-3">
             <div className="rounded-xl p-3 bg-surface-overlay" style={{ border: '1px solid var(--glass-border)' }}>
-              <p className="text-xs font-semibold">Secure checkout — Paystack</p>
+              <p className="text-xs font-semibold">Secure checkout</p>
               <p className="text-[11px] text-text-muted mt-1 leading-relaxed">
-                You will be redirected to Paystack, where you can pay with a card, bank transfer or USSD —
-                Verve, Mastercard and Visa are accepted. We never see or store your card details.
+                You will be redirected to a secure checkout for card, bank transfer or USSD. We never see or store
+                your card details.
               </p>
               <p className="text-sm font-mono mt-2">
                 {consentComplete ? onlinePriceLabel : 'Amount shown after the confirmations above are ticked'}
@@ -966,8 +957,8 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
             </div>
             {returnState === 'failed' && (
               <p className="text-[11px] text-status-loss">
-                That payment did not complete. You have not been charged twice — check your bank app before
-                retrying, or message {TELEGRAM_PROOF_HANDLE} if your bank shows a charge.
+                That payment did not complete. Check your bank app before retrying, or message{' '}
+                {TELEGRAM_PROOF_HANDLE} if your bank shows a charge.
               </p>
             )}
           </div>
@@ -980,8 +971,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
               <div className="rounded-xl p-3" role="status" style={{ background: 'rgb(var(--status-warn-rgb) / 0.06)', border: '1px solid rgb(var(--status-warn-rgb) / 0.22)' }}>
                 <p className="text-xs font-semibold">Wallet details are hidden</p>
                 <p className="text-[11px] text-text-secondary mt-1 leading-relaxed">
-                  Accept the required confirmations above to reveal the deposit address. No payment has been
-                  requested and nothing has been charged.
+                  Accept the confirmations above to reveal the deposit address.
                 </p>
               </div>
             ) : (
@@ -1004,7 +994,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
                 ))}
               </div>
               <p className="text-[10px] text-text-muted mt-1">
-                Each network accepts one asset only. The address below belongs to the network you pick.
+                Choose the network you are sending from. Each network accepts one asset.
               </p>
             </div>
 
@@ -1038,9 +1028,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
                 className="mt-1 w-full rounded-lg border px-3 py-2.5 text-[16px] sm:text-sm font-mono bg-surface-overlay min-h-[44px]"
                 style={{ borderColor: 'var(--glass-border)' }}
               />
-              <span className="block text-[10px] text-text-muted mt-1">
-                From your wallet history or a block explorer. This is what links the payment to you.
-              </span>
+          <span className="block text-[10px] text-text-muted mt-1">From your wallet history or block explorer.</span>
             </label>
               </>
             )}
@@ -1054,8 +1042,7 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
               <div className="rounded-xl p-3" role="status" style={{ background: 'rgb(var(--status-warn-rgb) / 0.06)', border: '1px solid rgb(var(--status-warn-rgb) / 0.22)' }}>
                 <p className="text-xs font-semibold">Bank details are hidden</p>
                 <p className="text-[11px] text-text-secondary mt-1 leading-relaxed">
-                  Accept the required confirmations above to reveal the transfer details. No payment has been
-                  requested and nothing has been charged.
+                  Accept the confirmations above to reveal transfer details.
                 </p>
               </div>
             ) : (
@@ -1144,9 +1131,9 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
               </div>
             ) : (
               <div className="rounded-xl p-3 bg-surface-overlay" style={{ border: '1px solid var(--glass-border)' }}>
-                <p className="text-xs font-semibold">Bank details are being set up</p>
+                <p className="text-xs font-semibold">Bank transfer is unavailable</p>
                 <p className="text-[11px] text-text-muted mt-1">
-                  Use crypto for now, or message{' '}
+                  Use crypto or message{' '}
                   <a
                     href={TELEGRAM_PROOF_URL}
                     target="_blank"
@@ -1217,13 +1204,13 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
         )}
         {consentComplete && !railsAvailable && (
           <p id="pay-gate-hint" className="text-[11px] text-text-muted mt-3">
-            No payment method is configured on this page yet. Message {TELEGRAM_PROOF_HANDLE} or email{' '}
+            No payment method is available right now. Message {TELEGRAM_PROOF_HANDLE} or email{' '}
             {PROOF_EMAIL} to arrange payment.
           </p>
         )}
         {consentComplete && railsAvailable && !methodValid && (
           <p id="pay-gate-hint" className="text-[11px] text-text-muted mt-3">
-            Enter a valid email and complete the payment details to unlock the button.
+            Enter your email and payment details to continue.
           </p>
         )}
 
@@ -1238,18 +1225,16 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
             ? 'Working…'
             : method === 'card'
               ? consentComplete
-                ? `Pay ${onlinePriceLabel} on Paystack →`
+                ? `Pay ${onlinePriceLabel} securely →`
                 : 'Accept the documents above to continue'
               : method === 'crypto'
-                ? 'I have sent it — submit hash →'
-                : 'I have sent it — submit reference →'}
+                ? 'Submit transaction hash →'
+                : 'Submit transfer reference →'}
         </button>
 
         <p className="text-[11px] text-text-muted mt-3 leading-relaxed">
-          Every payment is verified before access — online payments against Paystack&apos;s API, crypto against
-          the chain, and bank transfers against the record we receive. Access is added to the private group by
-          a person, not automatically. If you need help, message {TELEGRAM_PROOF_HANDLE} on Telegram or email{' '}
-          {PROOF_EMAIL}.
+          Payments are verified before access is added. If you need help, message {TELEGRAM_PROOF_HANDLE} on
+          Telegram or email {PROOF_EMAIL}.
         </p>
       </div>
 
@@ -1259,15 +1244,14 @@ export default function PayClient({ config }: { config: PublicPayConfig }) {
         <ul className="mt-2 space-y-1.5 text-[11px] text-text-secondary leading-relaxed list-disc ml-4">
           <li>Signals are research, not financial advice. You trade your own account and keep your own funds.</li>
           <li>We never ask for your broker or MT5 password, and we never manage money for you.</li>
-          <li>One payment covers one subscription. Reusing a transaction reference is refused automatically.</li>
+          <li>One payment covers one period.</li>
         </ul>
         <p className="text-[10px] text-text-muted mt-3 leading-relaxed">
-          L2 Signals is a product of L2 Signals Services, a technology business. Your acceptance of the{' '}
+          L2 Signals is a product of L2 Signals Services. Your acceptance of the{' '}
           <a href="/terms" target="_blank" rel="noopener" className="text-accent-gold hover:underline">Terms</a>,{' '}
           <a href="/policies/subscription-terms" target="_blank" rel="noopener" className="text-accent-gold hover:underline">Subscription Terms</a> and{' '}
           <a href="/policies/trading-risk-disclosure" target="_blank" rel="noopener" className="text-accent-gold hover:underline">Trading Risk Disclosure</a>{' '}
-          is recorded with this checkout, including the document versions shown above. That record is stored
-          server-side against the payment — it is not a browser-only flag.
+          is recorded with this payment, including the document versions shown above.
         </p>
       </div>
     </div>

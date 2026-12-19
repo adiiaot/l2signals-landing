@@ -9,10 +9,10 @@ export default function HowItWorks() {
       <div className="card">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">From browsing to execution</p>
+            <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">How access works</p>
             <h2 className="text-lg sm:text-xl font-bold mt-1">How it works</h2>
           </div>
-          <p className="text-[10px] font-mono text-text-muted">No pressure, no auto-renewal</p>
+          <p className="text-[10px] font-mono text-text-muted">No auto-renewal</p>
         </div>
 
         <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
@@ -38,8 +38,7 @@ export default function HowItWorks() {
         </div>
 
         <p className="text-[10px] text-text-muted mt-3 leading-relaxed">
-          Access is by invitation and is personal. It does not buy ownership of the software, the strategy or the
-          brand, and it does not grant a right to redistribute signals or private-group content.
+          Access is personal and does not include rights to resell signals or group content.
         </p>
       </div>
     </section>

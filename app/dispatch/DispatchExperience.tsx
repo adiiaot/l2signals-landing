@@ -139,7 +139,7 @@ export default function DispatchExperience() {
       setMessage(typeof data.message === 'string' ? data.message : '')
       setStatus(data.state === 'already' ? 'already' : 'pending')
     } catch {
-      setFormError('We could not reach the server. Check your connection and try again.')
+      setFormError('Could not connect. Try again.')
       setStatus('idle')
     }
   }
@@ -156,33 +156,31 @@ export default function DispatchExperience() {
       <div>
         <h2 className="dispatch-heading">Join the letter.</h2>
         <p className="dispatch-sub">
-          One email when there is something worth saying. Written by the desk, not a marketing
-          sequence, and short enough to read on a phone.
+          One email when there is something worth sharing. Short enough to read on a phone.
         </p>
 
         <ul className="dispatch-includes">
           <li>
             <Check size={15} strokeWidth={2.4} aria-hidden="true" />
-            <span>Desk notes on what the engine saw — including the setups it declined.</span>
+            <span>Desk notes and the setups the engine skipped.</span>
           </li>
           <li>
             <Check size={15} strokeWidth={2.4} aria-hidden="true" />
-            <span>Product releases for the EA, the indicator and the member app as they ship.</span>
+            <span>Product releases for the EA, indicator and member app.</span>
           </li>
           <li>
             <Check size={15} strokeWidth={2.4} aria-hidden="true" />
-            <span>Measured research, with the losing months left in.</span>
+            <span>Research notes, including losing months.</span>
           </li>
           <li>
             <Check size={15} strokeWidth={2.4} aria-hidden="true" />
-            <span>Business announcements: policy, access windows and terms.</span>
+            <span>Business updates: policies, access and terms.</span>
           </li>
         </ul>
 
         <p className="dispatch-aside-note">
-          <strong>This is not a route into L2 Signals.</strong> Membership of the private product is
-          by invitation only and is handled separately. Subscribing gives you the letter and nothing
-          more.
+          <strong>This is not a route into L2 Signals.</strong> Membership is by invitation and handled
+          separately.
         </p>
       </div>
 
@@ -194,13 +192,12 @@ export default function DispatchExperience() {
             </span>
             <h3 className="dispatch-result__title">Check your inbox — one click to confirm.</h3>
             <p className="dispatch-result__body">
-              {message ||
-                'We have sent a confirmation email. You are not on the list until you open it and click the link.'}
+              {message || 'Check your inbox and click the link to confirm.'}
             </p>
             <ul className="dispatch-result__steps">
               <li>
                 <span>01</span>
-                <span>It usually arrives within a few minutes. Check spam before retrying.</span>
+                <span>It usually arrives within a few minutes. Check spam first.</span>
               </li>
               <li>
                 <span>02</span>
@@ -228,7 +225,7 @@ export default function DispatchExperience() {
           <form onSubmit={handleSubmit} noValidate>
             <h2 className="dispatch-form-title">Subscribe to L2 Dispatch</h2>
             <p className="dispatch-form-hint">
-              Double opt-in. You confirm by email before anything is added.
+              Confirm by email before you are added.
             </p>
 
             {formError ? (
@@ -317,8 +314,7 @@ export default function DispatchExperience() {
                 </label>
               ))}
               <p className="dispatch-form-hint" style={{ marginTop: '0.5rem' }}>
-                Leave all unticked and you will receive everything. Choosing “All L2 communications”
-                overrides the individual options.
+                Leave all unticked for everything. Choosing &ldquo;Everything&rdquo; overrides the others.
               </p>
             </fieldset>
 

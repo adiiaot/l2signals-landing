@@ -9,8 +9,8 @@ const FAQS: { q: string; a: React.ReactNode; highlight?: boolean }[] = [
     q: 'What does L2 Signals Services do?',
     a: (
       <>
-        We build software, support IT systems, develop algorithmic trading tools and advise on technology. Work
-        is scoped and quoted per project. See the{' '}
+        We build custom software, provide IT support, develop algorithmic trading tools and advise on technology.
+        Work is scoped and quoted per project. See the{' '}
         <Link href="/services" className="text-accent-gold hover:underline">services page</Link> or{' '}
         <Link href="/quote" className="text-accent-gold hover:underline">request a quote</Link>.
       </>
@@ -21,8 +21,8 @@ const FAQS: { q: string; a: React.ReactNode; highlight?: boolean }[] = [
     q: 'Why does a software company run its own trading product?',
     a: (
       <>
-        Because a claim about building signal engines is worth little without one running. L2 Signals is the
-        proof of work: an engine, a private community and an application, with a record that includes the losses.
+        L2 Signals is our proof of work: a live XAU/USD engine, private community and member app with a public
+        record.
       </>
     ),
   },
@@ -30,8 +30,8 @@ const FAQS: { q: string; a: React.ReactNode; highlight?: boolean }[] = [
     q: 'Is L2 Signals for sale to the public?',
     a: (
       <>
-        No. It is one private product of the business, offered by invitation to a small group, each of whom
-        accepts a written risk disclosure before paying. The member application is a private build.
+        No. It is a private product offered by invitation to a small group. Members accept a written risk
+        disclosure before paying.
       </>
     ),
   },
@@ -39,9 +39,8 @@ const FAQS: { q: string; a: React.ReactNode; highlight?: boolean }[] = [
     q: 'What is the engine?',
     a: (
       <>
-        A rules-based intraday XAU/USD engine with three strategy modules and direction-aware routing. Each setup
-        states one order type — market or pending — with entry, stop, target and expiry, and trades run to the
-        21:00 UTC close.
+        A rules-based intraday XAU/USD engine with three strategy modules. Each setup gives one order type, entry,
+        stop, target and expiry, and trades run to the 21:00 UTC close.
       </>
     ),
   },
@@ -49,8 +48,7 @@ const FAQS: { q: string; a: React.ReactNode; highlight?: boolean }[] = [
     q: 'How are results reported?',
     a: (
       <>
-        As data, never as an income claim. The live ledger lists wins, partials, losses and unfilled setups,
-        and the losses are published beside the wins. Nothing here is presented as a promise of profit.
+        The live ledger lists wins, partials, losses and unfilled setups, with losses beside the wins.
       </>
     ),
   },
@@ -58,9 +56,8 @@ const FAQS: { q: string; a: React.ReactNode; highlight?: boolean }[] = [
     q: 'What does it cost, and when do I see the price?',
     a: (
       <>
-        The fee is not published. Once an invitation is agreed, the payment page shows the fee, period and payment
-        methods — after the Terms and the Trading Risk Disclosure are accepted. The acceptance is recorded, and
-        the amount is set server-side.
+        Invited members see the fee, period and payment methods on the payment page after accepting the Terms and
+        the Trading Risk Disclosure.
       </>
     ),
   },
@@ -69,7 +66,7 @@ const FAQS: { q: string; a: React.ReactNode; highlight?: boolean }[] = [
     a: (
       <>
         No. We never take custody of member funds, never ask for a broker or MT5 password, and never trade on a
-        member&apos;s account. You size and execute your own trades. Nothing here is personal financial advice.
+        member&apos;s account. You size and execute your own trades.
       </>
     ),
   },
@@ -82,7 +79,7 @@ export default function FAQ() {
     <section id="faq" className="max-w-6xl mx-auto px-4 py-6 scroll-reveal scroll-mt-20">
       <div className="card">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="text-lg sm:text-xl font-bold">Questions, answered plainly</h2>
+          <h2 className="text-lg sm:text-xl font-bold">Common questions</h2>
           <Link href="/legal" className="text-[11px] font-semibold text-accent-gold hover:underline">
             Legal &amp; trust centre →
           </Link>

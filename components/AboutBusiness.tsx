@@ -12,13 +12,11 @@ export default function AboutBusiness() {
               A software development company that builds the tools — you keep the controls.
             </h2>
             <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
-              L2 Signals Services builds software, supports IT systems, develops algorithmic trading tools — signal
-              engines, MetaTrader EAs, indicators, backtests — and advises on technology decisions. Client work is
-              scoped and quoted per project.
+              We build custom software, IT support, algorithmic trading tools and technology consulting. Client work
+              is scoped and quoted per project.
             </p>
             <p className="text-xs sm:text-sm text-text-secondary mt-2 leading-relaxed">
-              L2 Signals is the company&rsquo;s own product: a private, invitation-only XAU/USD engine with a
-              published record. It exists so the work can be checked rather than described.
+              L2 Signals is our own product: a private XAU/USD engine with a public record.
             </p>
             <div className="flex flex-col sm:flex-row gap-2 mt-4">
               <Link href="/services" className="btn-primary rounded-full px-5 py-2.5 text-xs justify-center">

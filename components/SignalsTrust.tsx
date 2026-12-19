@@ -5,23 +5,23 @@ const CARD = { background: 'rgb(var(--surface-overlay-rgb))', border: '1px solid
 const PILLARS = [
   {
     tag: 'The record',
-    title: 'Every outcome is logged, including the losses',
-    body: 'Wins, partials, losses and unfilled signals are recorded and labelled — not a highlight reel.',
+    title: 'Every outcome is logged, including losses',
+    body: 'Wins, partials, losses and unfilled signals are listed.',
   },
   {
     tag: 'The execution',
     title: 'The order type is published',
-    body: 'Each setup states order type, entry, stop, target and expiry, and the exit rule when the target is below 1R.',
+    body: 'Each setup includes entry, stop, target, expiry and exit rule.',
   },
   {
     tag: 'The boundary',
-    title: 'Access, not control of your account',
-    body: 'You keep your funds, broker and decisions. No custody, no passwords, no promised return.',
+    title: 'Your account stays yours',
+    body: 'You keep your funds, broker and decisions. No custody or passwords.',
   },
   {
     tag: 'The process',
-    title: 'Payments are verified, not assumed',
-    body: 'A success redirect is not proof. Checks precede a single-use invite, and one reference cannot back two memberships.',
+    title: 'Payments are verified',
+    body: 'Access is issued after payment is verified; each reference is single-use.',
   },
 ]
 
@@ -35,12 +35,8 @@ export default function SignalsTrust() {
   return (
     <section id="trust" className="max-w-6xl mx-auto px-4 py-6 scroll-mt-20 scroll-reveal">
       <div className="card">
-        <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">How trust is built</p>
-        <h2 className="text-lg sm:text-xl font-bold mt-1">Trust is built from things you can check</h2>
-        <p className="text-xs sm:text-sm text-text-secondary mt-2 max-w-2xl leading-relaxed">
-          These are the terms the product is run on, and each one is verifiable from the published record rather
-          than taken on trust.
-        </p>
+        <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Terms</p>
+        <h2 className="text-lg sm:text-xl font-bold mt-1">What you can check</h2>
         <Stagger className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map((pillar) => (
             <StaggerItem key={pillar.tag} className="rounded-xl p-3" style={CARD}>

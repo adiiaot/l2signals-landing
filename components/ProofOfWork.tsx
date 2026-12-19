@@ -9,12 +9,11 @@ export default function ProofOfWork() {
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center">
           <div>
             <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">
-              Proof of work · not a product pitch
+              Proof of work
             </p>
-            <h2 className="text-lg sm:text-xl font-bold mt-1">We build the systems, then we run one of our own.</h2>
+            <h2 className="text-lg sm:text-xl font-bold mt-1">We build the systems, then run one of our own.</h2>
             <p className="text-xs sm:text-sm text-text-secondary mt-3 leading-relaxed">
-              L2 Signals is the business&rsquo;s own engine, run privately and invite-only. It is here so a claim to
-              build trading systems can be checked — not because the business sells subscriptions.
+              L2 Signals is our private XAU/USD product, with a public live record.
             </p>
 
             <div className="flex flex-col sm:flex-row flex-wrap gap-2 mt-4">

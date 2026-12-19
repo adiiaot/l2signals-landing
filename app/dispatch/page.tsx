@@ -8,12 +8,10 @@ import './dispatch.css'
 export const metadata: Metadata = {
   alternates: { canonical: '/dispatch' },
   title: 'L2 Dispatch — the L2 Signals letter',
-  description:
-    'L2 Dispatch is the L2 Signals letter: desk notes, product releases, measured research and business announcements. Double opt-in, one email, unsubscribe in a click.',
+  description: 'Desk notes, product releases and research from L2 Signals Services. Confirmed by email, unsubscribe any time.',
   openGraph: {
     title: 'L2 Dispatch — the L2 Signals letter',
-    description:
-      'Desk notes, product releases and measured research from L2 Signals Services. Double opt-in, one email, unsubscribe in a click.',
+    description: 'Desk notes, product releases and research from L2 Signals Services. Confirmed by email, unsubscribe any time.',
     url: '/dispatch',
     type: 'website',
   },
@@ -27,24 +25,20 @@ export const metadata: Metadata = {
  */
 const REASONS = [
   {
-    title: 'Desk notes, not signal spam',
-    body:
-      'What the engine was watching, which setups it took, and the ones it declined and why. The reasoning is the point — not a call to copy blindly.',
+    title: 'Desk notes',
+    body: 'What the engine watched, the setups it took and the ones it skipped.',
   },
   {
-    title: 'Product releases, first',
-    body:
-      'When the L2 EA, the indicator or the member app reaches a milestone, the letter says so plainly, with what works and what does not yet.',
+    title: 'Product releases',
+    body: 'Updates on L2 EA, indicators and the member app.',
   },
   {
-    title: 'Measured research',
-    body:
-      'The thinking behind the engine — including the months that lost and the assumptions that were wrong.',
+    title: 'Research',
+    body: 'What we tested, what failed and what changed.',
   },
   {
-    title: 'Business announcements',
-    body:
-      'Registration, policy changes, access windows and term updates. The things a client or member should hear from us rather than discover on a page.',
+    title: 'Business updates',
+    body: 'Registration, policies, access changes and terms.',
   },
 ]
 
@@ -83,13 +77,11 @@ export default function DispatchPage({
               </h1>
 
               <p className="dispatch-lede" role="status">
-                Welcome to L2 Dispatch. Your address is confirmed and recorded, so there is nothing
-                left to do — the next letter will arrive in your inbox.
+                Your address is confirmed. The next letter will arrive in your inbox.
               </p>
 
               <p className="dispatch-confirm-note">
-                Every email carries a one-click unsubscribe in the footer. Use it and the address is
-                not added again.
+                Every email has a one-click unsubscribe.
               </p>
 
               <div className="dispatch-hero__actions">
@@ -103,8 +95,8 @@ export default function DispatchPage({
               </div>
 
               <ul className="dispatch-facts">
-                <li>Confirmation recorded</li>
-                <li>One list, one switch</li>
+                <li>Confirmed</li>
+                <li>One-click unsubscribe</li>
                 <li>No membership created</li>
               </ul>
             </>
@@ -116,8 +108,8 @@ export default function DispatchPage({
               </h1>
 
               <p className="dispatch-lede">
-                Notes from the desk, product releases and measured research, sent as a letter rather
-                than a feed. Free to join, confirmed by email, and one click to leave.
+                Desk notes, product releases and research from L2 Signals Services. Free, confirmed by
+                email, unsubscribe any time.
               </p>
 
               <div className="dispatch-hero__actions">
@@ -136,8 +128,8 @@ export default function DispatchPage({
 
               <ul className="dispatch-facts">
                 <li>Sent when there is something to say</li>
-                <li>Written by the desk, not an agency</li>
-                <li>Unsubscribe from any email</li>
+                <li>From the desk</li>
+                <li>Unsubscribe any time</li>
               </ul>
             </>
           )}
@@ -148,11 +140,10 @@ export default function DispatchPage({
       <section className="dispatch-section" id="why">
         <div className="dispatch-shell">
           <Reveal>
-            <p className="dispatch-eyebrow">Why subscribe</p>
-            <h2 className="dispatch-heading">What actually arrives.</h2>
+            <p className="dispatch-eyebrow">What arrives</p>
+            <h2 className="dispatch-heading">Four kinds of email.</h2>
             <p className="dispatch-sub">
-              Four kinds of email, and nothing else. If a letter has none of them, it does not get
-              sent — which is why the list is quiet rather than weekly.
+              Sent when there is something worth sharing, not on a fixed schedule.
             </p>
           </Reveal>
 
@@ -169,8 +160,7 @@ export default function DispatchPage({
               <span className="dispatch-card__index">05</span>
               <h3 className="dispatch-card__title">What never arrives</h3>
               <p className="dispatch-card__body">
-                No trade calls to copy, no profit claims, no guaranteed outcomes and no invitation
-                to the private group. Those live behind a different door.
+                Trade calls to copy, profit claims, guarantees or invitations to the private group.
               </p>
             </StaggerItem>
           </Stagger>
@@ -188,11 +178,10 @@ export default function DispatchPage({
       <section className="dispatch-section">
         <div className="dispatch-shell">
           <Reveal>
-            <p className="dispatch-eyebrow">How this list is run</p>
-            <h2 className="dispatch-heading">Consent first, evidence kept.</h2>
+            <p className="dispatch-eyebrow">Privacy</p>
+            <h2 className="dispatch-heading">Consent first.</h2>
             <p className="dispatch-sub">
-              Four commitments, written down because they are the parts people are right to ask
-              about before typing an address into a form.
+              How your address is handled.
             </p>
           </Reveal>
 
@@ -200,12 +189,11 @@ export default function DispatchPage({
             <StaggerItem className="dispatch-trust__item">
               <h3 className="dispatch-trust__title">
                 <ShieldCheck size={16} strokeWidth={2.2} aria-hidden="true" />
-                Double opt-in, always
+                Double opt-in
               </h3>
               <p className="dispatch-trust__body">
-                The form sends a confirmation email. Until the link inside it is opened, the address
-                is not on the list and receives nothing. We do not use single opt-in, and we do not
-                add addresses collected somewhere else.
+                You are only added after clicking the confirmation link. We never add addresses
+                collected elsewhere.
               </p>
             </StaggerItem>
 
@@ -215,9 +203,7 @@ export default function DispatchPage({
                 What is stored
               </h3>
               <p className="dispatch-trust__body">
-                The address, the first name you type, the topics you pick and a record of the consent
-                wording and time. Nothing else is asked for, and the record is kept so a later
-                question about consent can be answered. Details in the{' '}
+                Your email, first name, chosen topics and the date you consented. Details in the{' '}
                 <a href="/privacy">privacy policy</a>.
               </p>
             </StaggerItem>
@@ -225,12 +211,10 @@ export default function DispatchPage({
             <StaggerItem className="dispatch-trust__item">
               <h3 className="dispatch-trust__title">
                 <Unlink size={16} strokeWidth={2.2} aria-hidden="true" />
-                Leaving is one click
+                Unsubscribe in one click
               </h3>
               <p className="dispatch-trust__body">
-                Every email carries an unsubscribe link, and it works immediately. An address that
-                unsubscribed is not re-added by this form — a deliberate refusal, so a change of mind
-                has to come from you, not from us.
+                Every email has an unsubscribe link. Unsubscribed addresses are not added again.
               </p>
             </StaggerItem>
 
@@ -240,9 +224,7 @@ export default function DispatchPage({
                 Not a membership
               </h3>
               <p className="dispatch-trust__body">
-                Subscribing creates no account, no invitation and no access to L2 Signals. It is a
-                mailing list. Membership of the private product is by invitation and is agreed
-                separately, in writing.
+                This is a mailing list. It does not create an account or access to L2 Signals.
               </p>
             </StaggerItem>
           </Stagger>
@@ -255,7 +237,7 @@ export default function DispatchPage({
           <Reveal>
             <h2 className="dispatch-heading">Other ways to follow.</h2>
             <p className="dispatch-sub">
-              The letter is the long form. Short updates and replies happen elsewhere.
+              Short updates and replies.
             </p>
           </Reveal>
 
@@ -296,11 +278,9 @@ export default function DispatchPage({
           </div>
 
           <p className="dispatch-closing">
-            Prefer to talk? Message <a href={TELEGRAM_SUPPORT_URL} target="_blank" rel="noopener noreferrer">@aotayoL2</a>{' '}
-            on Telegram or email <a href={`mailto:${PROOF_EMAIL}`}>{PROOF_EMAIL}</a>. L2 Signals
-            Services builds trading software and tools; the letter reports research and product
-            news, it is not financial advice and never a promise of profit. Read the{' '}
-            <a href="/legal">legal and risk documents</a> before acting on anything published.
+            Questions? Message <a href={TELEGRAM_SUPPORT_URL} target="_blank" rel="noopener noreferrer">@aotayoL2</a>{' '}
+            on Telegram or email <a href={`mailto:${PROOF_EMAIL}`}>{PROOF_EMAIL}</a>. This letter is not financial
+            advice. Read the <a href="/legal">legal and risk documents</a> before acting on anything published.
           </p>
         </div>
       </section>

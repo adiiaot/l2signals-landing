@@ -7,7 +7,6 @@ import { useTheme } from 'next-themes'
 const LINKS = [
   { label: 'Services', href: '/services' },
   { label: 'L2 Signals', href: '/signals' },
-  { label: 'Products', href: '#products' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -58,7 +57,7 @@ export default function Navbar() {
       <header className="site-header sticky top-0 z-50 border-b backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
           <a href="/" className="flex items-center gap-2.5">
-            <img src="/images/l2signals_logo.jpg" alt="L2 Signals Services" className="w-9 h-9 rounded-xl object-cover border" style={{ borderColor: 'var(--glass-border)' }} />
+            <img src="/images/l2-signals-logo-icon.png" alt="L2 Signals Services" className="w-9 h-9 rounded-xl object-cover border" style={{ borderColor: 'var(--glass-border)' }} />
             <div className="leading-tight">
               <p className="text-sm font-semibold tracking-tight text-text-primary">L2 Signals Services</p>
               <p className="text-[9px] tracking-[0.16em] text-text-muted uppercase">Software · Trading Technology</p>

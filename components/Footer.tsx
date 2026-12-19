@@ -12,19 +12,18 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-sm">
         <div className="space-y-3 sm:col-span-2">
           <div className="flex items-center gap-3">
-            <img src="/images/l2signals_logo.jpg" alt="L2 Signals Services" className="w-9 h-9 rounded-xl object-cover" />
+            <img src="/images/l2-signals-logo-icon.png" alt="L2 Signals Services" className="w-9 h-9 rounded-xl object-cover" />
             <div>
               <p className="font-bold text-accent-gold">{BUSINESS.name}</p>
               <p className="text-[10px] tracking-[0.18em] text-text-muted uppercase">Software development &amp; trading technology</p>
             </div>
           </div>
           <p className="text-xs text-text-muted leading-relaxed">
-            L2 Signals Services is a software development business. We build trading systems, signal engines,
-            Expert Advisors, indicators, dashboards, websites and mobile applications, and we support the systems
-            we build. L2 Signals is one private product of the business and its proof of work.
+            Custom software, IT support, algorithmic trading tools and technology consulting, scoped per project.
+            L2 Signals is our private XAU/USD product.
           </p>
           <p className="text-[10px] text-text-muted leading-relaxed">
-            We do not manage member funds and we do not trade on a member&rsquo;s account.
+            We do not manage member funds or trade on a member&rsquo;s account.
           </p>
           {REGISTRATION.registered && (
             <p className="text-[10px] text-text-muted leading-relaxed">{registrationLine()}</p>
@@ -39,7 +38,6 @@ export default function Footer() {
             <Link href="/services#systems" className={CARD_LINK}>Algorithmic trading tools</Link>
             <Link href="/services#advisory" className={CARD_LINK}>Technology consultancy</Link>
             <Link href="/quote" className={CARD_LINK}>Request a quote</Link>
-            <Link href="/dispatch" className={CARD_LINK}>Dispatch letter</Link>
           </div>
         </div>
 
@@ -99,14 +97,7 @@ export default function Footer() {
         className="max-w-6xl mx-auto px-4 py-4 border-t flex flex-col md:flex-row items-center justify-between gap-2 text-[11px] text-text-muted"
         style={{ borderColor: 'var(--glass-border)' }}
       >
-        <div className="flex flex-wrap items-center gap-3">
-          <Link href="/services" className="hover:text-accent-gold">Services</Link>
-          <Link href="/signals" className="hover:text-accent-gold">L2 Signals</Link>
-          <Link href="/dispatch" className="hover:text-accent-gold">Dispatch</Link>
-          <Link href="/legal" className="hover:text-accent-gold">Legal</Link>
-          <a href={`mailto:${BUSINESS.email}`} className="hover:text-accent-gold">Contact</a>
-        </div>
-        <p className="text-center md:text-right leading-relaxed">
+        <p className="text-center md:text-left leading-relaxed">
           © {year} {BUSINESS.name}. All rights reserved. Not financial advice.
         </p>
       </div>

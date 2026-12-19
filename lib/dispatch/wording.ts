@@ -12,10 +12,9 @@
 
 export const DISPATCH_CONSENT_WORDING =
   'I agree to receive emails from L2 Signals Services about company announcements, ' +
-  'trading-desk updates, product releases and the L2 Signals platform. I understand ' +
-  'I can unsubscribe at any time from any email, and that subscribing does not create ' +
-  'a membership, an invitation or a trading relationship.'
+  'desk updates, product releases and the L2 Signals platform. I can unsubscribe at any time. ' +
+  'Subscribing is not a membership or an invitation.'
 
 /** Shown under the form. Short because the consent box already carries the detail. */
 export const DISPATCH_PRIVACY_LINE =
-  'Your address is used for these emails only. It is kept by our email provider and never sold or shared for advertising.'
+  'Your address is used for these emails only and is never sold or shared for advertising.'

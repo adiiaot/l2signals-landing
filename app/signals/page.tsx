@@ -56,15 +56,13 @@ export default function SignalsPage() {
           <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:items-center">
             <div>
               <p className="text-[10px] sm:text-[11px] tracking-[0.16em] text-accent-gold uppercase">Request an invitation</p>
-              <h2 className="text-lg sm:text-xl font-bold mt-1">Written request, human answer</h2>
+              <h2 className="text-lg sm:text-xl font-bold mt-1">Request an invitation</h2>
               <p className="text-xs sm:text-sm text-text-muted mt-2 leading-relaxed">
-                Tell the business who you are, how you trade and what you want from the record. Invitations are
-                considered individually — there is no queue, no countdown and no public sign-up. If an invitation
-                is not offered, that is the answer; nothing is owed and no fee is taken.
+                Tell us who you are and how you trade. Invitations are reviewed individually. If an invitation is
+                not offered, no fee is taken.
               </p>
               <p className="text-[11px] text-text-muted mt-2 leading-relaxed">
-                Already invited? Access is activated on the payment page, after the risk disclosure and terms are
-                read and accepted.
+                Already invited? Activate access on the payment page after accepting the Terms and risk disclosure.
               </p>
             </div>
 
@@ -90,8 +88,7 @@ export default function SignalsPage() {
                 Open L2 Signals App
               </a>
               <p className="text-[10px] text-text-muted leading-relaxed">
-                No card details are handled by this site. Payments are processed by Paystack or verified by hand
-                from a transaction hash or bank reference.
+                Fees are shown on the payment page after the Terms and risk disclosure are accepted.
               </p>
             </div>
           </div>
