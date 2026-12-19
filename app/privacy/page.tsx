@@ -255,6 +255,13 @@ export default function PrivacyPage() {
           request that would require us to delete a record we must keep for a legal obligation may be limited
           to that extent, and we will explain why.
         </p>
+        <p>
+          If you use the L2 Signals App, you can also permanently delete your account yourself from{' '}
+          <b className="text-text-primary">Settings → Delete account</b> once any paid subscription has ended or
+          is not renewed. The app confirms your email and deletion intent before removing your account and
+          user-owned app data, revoking unused access codes issued to your email and anonymising code records.
+          Limited security, audit and accounting records may be retained where the law requires it.
+        </p>
       </section>
 
       <section>
