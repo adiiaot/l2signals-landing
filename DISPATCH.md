@@ -119,12 +119,27 @@ Brevo → **Campaigns → Templates → New template** (email). It must be a
 <a href="{{ doubleoptin }}">Confirm my subscription</a>
 ```
 
-> **Shipped template (2026-12-13): `L2 Dispatch - Double opt-in confirmation`,
-> id 5.** Created through `POST /v3/smtp/templates`, active, sender
-> `dispatch@l2signals.com`, subject *Confirm your L2 Dispatch subscription*,
-> using `{{ doubleoptin }}` in both the button and the plain-link fallback —
-> the same placeholder Brevo's own default DOI template uses. `BREVO_DOI_TEMPLATE_ID=5`
-> is set in `.env`. Never quote an id that was not read back from Brevo.
+The footer must also carry a visible one-click unsubscribe link using Brevo's
+`{{ unsubscribe }}` placeholder:
+
+```html
+<a href="{{ unsubscribe }}">Unsubscribe from L2 Dispatch</a>
+```
+
+Brevo replaces that placeholder with its hosted unsubscribe URL, which records
+the opt-out on the contact so the signup route refuses to add the address again.
+Any future DOI or campaign template edit must keep an unsubscribe link.
+
+> **Shipped template (2026-12-13; unsubscribe footer added 2026-12-19): `L2 Dispatch -
+> Double opt-in confirmation`, id 5.** Created through `POST /v3/smtp/templates`,
+> active, sender `dispatch@l2signals.com`, subject *Confirm your L2 Dispatch
+> subscription*, using `{{ doubleoptin }}` in both the button and the plain-link
+> fallback — the same placeholder Brevo's own default DOI template uses — and
+> `{{ unsubscribe }}` in the footer link **Unsubscribe from L2 Dispatch**.
+> Read back from Brevo after the update: template `active`, `tag: optin`,
+> `doiTemplate: true`, sender/subject unchanged, both placeholders present.
+> `BREVO_DOI_TEMPLATE_ID=5` is set in `.env`. Never quote an id that was not read
+> back from Brevo.
 
 Read the template id from the template's URL (`.../templates/17/edit` → `17`) and
 set `BREVO_DOI_TEMPLATE_ID` to that number. **Do not guess or invent an id** — an
@@ -393,6 +408,7 @@ few minutes, not that it comes “from a newsletter platform”.
 | An existing contact is not overwritten | **yes** — the test submitted `FIRSTNAME=Test`; the contact kept `Ayo`. The blank-only merge is proven, not just intended |
 | `L2_INTERESTS` was not written | **by design** — the account does not declare that attribute, so the schema gate skipped it instead of letting Brevo reject the whole request. Declare `L2_INTERESTS` (text) in Brevo if interest segmentation should be stored there; the selection is recorded in `dispatchConsents.interests` either way |
 | Redirect after confirmation lands on `/dispatch?confirmed=1` | **404 at the time of the test** — `/dispatch` was not deployed. Brevo confirms the address *before* redirecting, so the subscription succeeded and the visitor saw a 404 afterwards. The page was pushed the same day and `?confirmed=1` now serves 200 |
+| DOI email unsubscribe link | **added 2026-12-19** — Brevo template 5 footer now contains `<a href="{{ unsubscribe }}">Unsubscribe from L2 Dispatch</a>`; read-back from Brevo confirmed both `{{ unsubscribe }}` and `{{ doubleoptin }}` remain, with sender/subject/tag/active/`doiTemplate` unchanged |
 | Unsubscribed address refused end to end | not yet exercised |
 | Deliverability (SPF/DKIM/DMARC, spam placement) | not yet measured — the mail arrived, which is not the same as an audit |
 
