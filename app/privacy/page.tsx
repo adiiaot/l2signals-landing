@@ -62,8 +62,10 @@ export default function PrivacyPage() {
           </li>
           <li>
             <b className="text-text-primary">Technical and security data:</b> server logs, truncated or hashed IP
-            address, user agent, request time, rate-limit counters and error diagnostics. We use these to keep
-            the service available and to detect abuse.
+            address, user agent, request time, rate-limit counters, account-creation limits, temporary abuse-block
+            records, reCAPTCHA challenge results and error diagnostics. For sign-up limits we store only a keyed
+            hash of your IP address, never the raw address. We use these to keep the service available and to
+            detect abuse, including automated sign-ups and multiple fake accounts.
           </li>
           <li>
             <b className="text-text-primary">Communications:</b> the content of enquiries, support messages and
@@ -100,8 +102,9 @@ export default function PrivacyPage() {
           </li>
           <li>
             <b className="text-text-primary">To secure and improve the service</b> — preventing fraud, abuse,
-            duplicate payment claims and attacks; diagnosing errors; maintaining availability. This is based on
-            our legitimate interest in operating a safe service, balanced against your rights.
+            automated or duplicate account sign-ups, duplicate payment claims and attacks; diagnosing errors;
+            maintaining availability. This is based on our legitimate interest in operating a safe service,
+            balanced against your rights.
           </li>
           <li>
             <b className="text-text-primary">To meet legal and accounting obligations</b> — retaining payment
@@ -149,6 +152,13 @@ export default function PrivacyPage() {
             usage: page views, referrers, approximate location, device and browser, and interaction events. It
             uses cookies and is described in section 5. It is not linked to your payment, membership or contact
             records.
+          </li>
+          <li>
+            <b className="text-text-primary">Google reCAPTCHA (v2 checkbox)</b> — human-verification challenge on
+            the L2 Signals App registration page. Google receives the challenge response and technical signals
+            such as your IP address, browser information and cookies needed to tell people from automated
+            sign-ups. It is used only to protect account registration and is processed under Google&apos;s own
+            privacy terms.
           </li>
           <li>
             <b className="text-text-primary">Vercel and Render</b> — website hosting and background workers, which
@@ -216,7 +226,8 @@ export default function PrivacyPage() {
           Consent records are kept with the payment record they relate to, because their purpose is to evidence
           what was accepted. Support messages are kept while the issue is open and for a reasonable period
           afterwards. Technical logs are kept for a short operational period unless they are needed for a
-          security investigation.
+          security investigation. Sign-up rate-limit counters and temporary abuse-block records are kept for up
+          to 7 days; the IP address used for these limits is stored only as a keyed hash.
         </p>
         <p>
           When data is no longer needed, it is deleted or aggregated. Some records may need to be retained to
@@ -229,9 +240,12 @@ export default function PrivacyPage() {
         <h2 className="text-sm font-bold text-text-primary">8. How we protect data</h2>
         <p>
           We use encrypted transport (HTTPS), server-side access controls, least-privilege service credentials,
-          restricted administrative access and rate limiting on public payment routes. Payment secrets are kept
-          in server-side environment variables and are never included in browser code. Consent and payment
-          writes happen on the server; a browser flag alone is not accepted as proof.
+          restricted administrative access and rate limiting on public payment routes. Account registration is
+          additionally protected by a Google reCAPTCHA challenge and hashed-IP sign-up limits (at most three
+          successful accounts per network in 24 hours, with temporary blocks for abuse) to reduce automated and
+          duplicate accounts. Payment secrets are kept in server-side environment variables and are never
+          included in browser code. Consent and payment writes happen on the server; a browser flag alone is not
+          accepted as proof.
         </p>
         <p>
           No system is completely secure. If a personal-data breach occurs that is likely to result in a risk
