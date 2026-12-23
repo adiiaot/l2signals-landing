@@ -192,6 +192,13 @@ export default function PrivacyPage() {
           you can block or clear the cookies in your browser without affecting any part of the site.
         </p>
         <p>
+          The L2 Signals App (app.l2signals.com) loads Google Analytics through its own Google Tag Manager
+          container (<span className="font-mono">GTM-NWDBQJFF</span>) in the same way, to record aggregate app
+          usage separately from this website. It sets the same kind of analytics cookies, which likewise do not
+          carry your name, email, phone number, payment reference or journal contents, and you can block or clear
+          them in your browser without affecting the app.
+        </p>
+        <p>
           The site also stores display preferences, such as the light or dark theme, in your browser&apos;s local
           storage. Payment-consent evidence is stored server-side; it is not a browser cookie. When you leave
           this site for a payment provider, that provider may use its own storage under its privacy terms. The
